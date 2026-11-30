@@ -19,7 +19,7 @@
       --card-bg: #ffffff;
       --text-dark: #2c2c2c;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       font-family: 'Quicksand', sans-serif;
       background-color: var(--bg-cream);
@@ -81,11 +81,10 @@
     }
     .header-login-btn:hover { background: var(--accent-yellow); color: #1e3a8a; }
 
-    .lang-select {
-      background: rgba(255, 255, 255, 0.15); border: 2px solid var(--accent-yellow); color: white;
-      padding: 7px 10px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: 'Quicksand', sans-serif;
-    }
-    .lang-select option { background: #1e3a8a; color: white; }
+    .lang-switch { display: flex; align-items: center; gap: 5px; color: rgba(255,255,255,.75); font-weight: 700; }
+    .lang-option { border: 1px solid transparent; background: transparent; color: white; padding: 7px 9px; border-radius: 16px; font: inherit; font-weight: 700; cursor: pointer; }
+    .lang-option:hover, .lang-option.active { color: #1e3a8a; background: var(--accent-yellow); border-color: var(--accent-yellow); }
+    .lang-option:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 
     .user-profile-menu { position: relative; cursor: pointer; }
     .avatar-btn {
@@ -315,6 +314,34 @@
     .footer-brand { font-weight: bold; color: var(--primary); }
     .footer-credits { font-size: 0.76rem; color: #999; max-width: 900px; line-height: 1.4; }
 
+    .help-express { max-width: 1300px; margin: 1rem auto 0; padding: .85rem 2rem; position: relative; z-index: 1; }
+    .help-express-inner { background: #fff; border: 1px solid #fae1d2; border-left: 5px solid var(--accent-yellow); border-radius: 12px; padding: .8rem 1rem; color: #555; box-shadow: 0 3px 12px rgba(0,0,0,.04); }
+    .help-express strong { color: var(--primary); margin-right: .5rem; }
+    .help-express ol { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: .45rem 0 0; padding-left: 1.25rem; font-size: .86rem; }
+    .micro-stamp { font-size: .72rem; letter-spacing: .03em; color: #a4a0a0; }
+    .opinion-invite { position: fixed; right: 18px; bottom: 18px; z-index: 500; max-width: min(420px, calc(100vw - 36px)); background: #fff; border: 1px solid #f0d2c3; border-left: 5px solid var(--primary); border-radius: 14px; box-shadow: 0 12px 35px rgba(0,0,0,.2); padding: 1rem; }
+    .opinion-invite p { margin: 0 0 .8rem; line-height: 1.4; }
+    .opinion-invite-actions { display: flex; gap: .6rem; justify-content: flex-end; }
+    .opinion-invite button { border: 0; border-radius: 8px; padding: .6rem .85rem; cursor: pointer; font: inherit; font-weight: 700; }
+    .opinion-invite .invite-yes { background: var(--primary); color: white; }
+    .opinion-invite .invite-no { background: #eee; color: #333; }
+    @media (max-width: 768px) {
+      .help-express { padding: .75rem 1rem; }
+      .help-express ol { display: block; }
+      .header-top { gap: .6rem; }
+      .header-left { gap: .5rem; }
+      header h1 { font-size: 2rem; }
+      .header-right-actions { gap: 6px; }
+      .header-login-btn { padding: 7px 9px; font-size: .78rem; }
+      .container { padding: .55rem .75rem 1rem; }
+      .library-header-bar { margin-bottom: .45rem; }
+      .section-heading { font-size: 1.75rem; line-height: 1.05; }
+      .categoria-select { padding: 6px 9px; font-size: .82rem; }
+      .resena-box-dark { padding: .55rem .75rem; margin-bottom: .65rem; border-left-width: 4px; }
+      .resena-left h4 { font-size: 1rem; margin-bottom: 2px; }
+      .resena-left p { font-size: .78rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    }
+
     @media (max-width: 768px) {
       .library-header-bar { flex-direction: column; align-items: flex-start; }
       .main-layout { flex-direction: column; }
@@ -324,7 +351,66 @@
       .stats-title-text { opacity: 1; }
       .map-controls-bar { flex-direction: column; align-items: stretch; }
     }
-  </style>
+  
+    /* ENTREGA 05.1 — tarjetas mobile-first: portada y acciones en la primera franja */
+    .cuento-card { min-width: 0; }
+    .cuento-card-topline {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      padding: 12px 12px 0;
+    }
+    .cuento-card-topline .card-banner {
+      width: 76px;
+      height: 76px;
+      min-height: 76px;
+      border-radius: 12px;
+      flex: none;
+    }
+    .cuento-card-topline .card-banner span { font-size: 2.15rem; }
+    .cuento-card-topline .card-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cuento-card-topline .card-buttons button {
+      min-height: 48px;
+      min-width: 0;
+      padding: 9px 7px;
+      line-height: 1.15;
+      white-space: normal;
+      touch-action: manipulation;
+    }
+    .cuento-content { padding: 10px 14px 14px; }
+    .cuento-content .categoria-badge { margin-bottom: 5px; }
+    .cuento-content .autor-text { margin-bottom: 3px; }
+    .cuento-content h3 { min-height: 0; margin-bottom: 6px; }
+    .cuento-content .descripcion-corta { margin-bottom: 0; }
+    @media (max-width: 768px) {
+      header { padding-top: .55rem; padding-bottom: .55rem; }
+      .help-express { margin-top: .35rem; padding: .35rem .65rem; }
+      .help-express-inner { padding: .5rem .7rem; }
+      .help-express ol { margin-top: .2rem; font-size: .8rem; line-height: 1.25; }
+      .library-header-bar { padding-top: .35rem; padding-bottom: .35rem; gap: .45rem; }
+      .cuento-card-topline { grid-template-columns: 68px minmax(0, 1fr); gap: 9px; padding: 9px 9px 0; }
+      .cuento-card-topline .card-banner { width: 68px; height: 68px; min-height: 68px; }
+      .cuento-card-topline .card-banner span { font-size: 1.9rem; }
+      .cuento-card-topline .card-buttons { gap: 6px; }
+      .cuento-card-topline .card-buttons button { min-height: 48px; font-size: .82rem; padding: 7px 5px; }
+      .cuento-content { padding: 8px 11px 11px; }
+      .categoria-badge { font-size: .68rem; padding: 3px 8px; }
+      .cuentos-container { gap: .85rem; }
+    }
+    @media (min-width: 769px) {
+      .cuento-card-topline { grid-template-columns: 88px minmax(0, 1fr); }
+      .cuento-card-topline .card-banner { width: 88px; height: 88px; min-height: 88px; }
+      .cuento-card-topline .card-banner span { font-size: 2.5rem; }
+    }
+
+</style>
 </head>
 <body>
 
@@ -344,10 +430,11 @@
         <h1 id="headerTitle">¡Metidos en el Cuento!</h1>
       </div>
       <div class="header-right-actions">
-        <select class="lang-select" onchange="cambiarIdioma(this.value)">
-          <option value="es" selected>🇪🇸 ES</option>
-          <option value="en">🇬🇧 EN</option>
-        </select>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-option active" data-lang="es" aria-pressed="true" onclick="cambiarIdioma('es')">ES</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" class="lang-option" data-lang="en" aria-pressed="false" onclick="cambiarIdioma('en')">EN</button>
+        </div>
         <button id="headerLoginBtn" class="header-login-btn" onclick="abrirModalLogin()">
           🔑 <span data-i18n="ingresar">Ingresar (Socio)</span>
         </button>
@@ -368,6 +455,17 @@
       <span data-i18n="sub_destacado">Transformamos la lectura en una fiesta viva</span> - <span data-i18n="sub_texto">Relatos animados interactivos para inspirar a niños y familias en Colombia.</span>
     </div>
   </header>
+
+  <section class="help-express" aria-label="Ayuda Express">
+    <div class="help-express-inner">
+      <strong>Ayuda Express</strong>
+      <ol>
+        <li>Explora los cuentos disponibles.</li>
+        <li>Selecciona uno para comenzar a leer.</li>
+        <li>Comparte tu experiencia y participa.</li>
+      </ol>
+    </div>
+  </section>
 
   <div class="container">
     
@@ -557,7 +655,8 @@
   </div>
 
   <footer id="footerContainer">
-    <div class="footer-brand">© 2026 Club de Lectura · Metidos en el Cuento · Desarrollado por BlaCes Project</div>
+    <div class="footer-brand">© 2026 Club de Lectura · Metidos en el Cuento</div>
+    <div class="micro-stamp">by BlaCes Project Technologies</div>
   </footer>
 
   <script>
@@ -683,13 +782,18 @@
     };
 
     function cambiarIdioma(lang) {
+      if (!diccionarios[lang]) return;
       idiomaActual = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (diccionarios[lang] && diccionarios[lang][key]) {
-          el.innerText = diccionarios[lang][key];
-        }
+        if (diccionarios[lang][key]) el.textContent = diccionarios[lang][key];
       });
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.documentElement.lang = lang;
     }
 
     // Normalizador de coordenadas de la Sheet (Corrige valores mal formateados)
@@ -857,7 +961,7 @@
 
     function mostrarAlerta(titulo, mensaje) {
       document.getElementById('alertTitle').innerText = titulo || "Club de Lectura";
-      document.getElementById('alertMessage').innerHTML = mensaje;
+      document.getElementById('alertMessage').textContent = mensaje;
       document.getElementById('loginModal').classList.remove('active');
       document.getElementById('socioModal').classList.remove('active');
       document.getElementById('votoModal').classList.remove('active');
@@ -879,7 +983,43 @@
       try {
         await cargarPaisesYCiudades();
 
-        const response = await fetch(GOOGLE_SCRIPT_URL);
+        const anchoViewport = Math.max(0, Number(window.innerWidth) || 0);
+        const esTabletPorUA = /iPad|Tablet|PlayBook|Silk/i.test(navigator.userAgent || '');
+        const esMovilPorUA = /Mobi|Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent || '');
+        let dispositivo = 'Escritorio';
+        if (esTabletPorUA || (anchoViewport >= 768 && anchoViewport <= 1024 && navigator.maxTouchPoints > 0)) {
+          dispositivo = 'Tablet';
+        } else if (esMovilPorUA || anchoViewport <= 767) {
+          dispositivo = 'Movil';
+        }
+        // Metadata anónima y minimizada: nunca enviar la URL completa del referente.
+        const userAgent = navigator.userAgent || '';
+        let so = 'Otro';
+        if (/Android/i.test(userAgent)) so = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1)) so = 'iOS';
+        else if (/Windows/i.test(userAgent)) so = 'Windows';
+        else if (/Macintosh|Mac OS X/i.test(userAgent)) so = 'Mac';
+
+        const idioma = String(navigator.language || '');
+        let origen = 'Directo/WhatsApp';
+        try {
+          if (document.referrer) {
+            const hostOrigen = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+            if (hostOrigen === 'whatsapp.com' || hostOrigen.endsWith('.whatsapp.com') || hostOrigen === 'wa.me') {
+              origen = 'Directo/WhatsApp';
+            } else if (hostOrigen) {
+              origen = hostOrigen;
+            }
+          }
+        } catch (_) { origen = 'Directo/WhatsApp'; }
+
+        const urlCarga = new URL(GOOGLE_SCRIPT_URL);
+        urlCarga.searchParams.set('dispositivo', dispositivo);
+        urlCarga.searchParams.set('ancho', String(anchoViewport));
+        urlCarga.searchParams.set('so', so);
+        urlCarga.searchParams.set('idioma', idioma);
+        urlCarga.searchParams.set('origen', origen);
+        const response = await fetch(urlCarga.toString());
         if (!response.ok) throw new Error("Error en la red");
         const data = await response.json();
         
@@ -919,7 +1059,7 @@
 
       } catch (err) {
         console.error("Error al cargar datos:", err);
-        document.getElementById('contenedorCuentos').innerHTML = '<p style="text-align:center; color:red; grid-column: 1/-1;">Error al conectar con la base de datos.</p>';
+        const errorMessage = document.createElement('p'); errorMessage.style.cssText = 'text-align:center; color:red; grid-column:1/-1;'; errorMessage.textContent = 'Error al conectar con la base de datos.'; document.getElementById('contenedorCuentos').replaceChildren(errorMessage);
       }
     }
 
@@ -937,48 +1077,117 @@
 
     function renderizarFooterDinamico(herramientas) {
       const footer = document.getElementById('footerContainer');
-      let emisorFooter = configGlobal.colegio || "Club de Lectura";
-      let html = `<div class="footer-brand">© 2026 ${emisorFooter} · Desarrollado por BlaCes Project</div>`;
-      if (herramientas && herramientas.length > 0) {
-        html += `<div class="footer-credits">Ecosistema Tecnológico: `;
-        let arrText = herramientas.map(h => `${h.nombre} (${h.descripcion})`).join(' · ');
-        html += arrText + `</div>`;
+      footer.replaceChildren();
+      const brand = document.createElement('div');
+      brand.className = 'footer-brand';
+      brand.textContent = `© 2026 ${configGlobal.colegio || 'Club de Lectura'} · Metidos en el Cuento`;
+      footer.appendChild(brand);
+      if (Array.isArray(herramientas) && herramientas.length) {
+        const credits = document.createElement('div');
+        credits.className = 'footer-credits';
+        credits.textContent = 'Ecosistema Tecnológico: ' + herramientas.map(h => `${h.nombre || ''}${h.descripcion ? ' (' + h.descripcion + ')' : ''}`).join(' · ');
+        footer.appendChild(credits);
       }
-      footer.innerHTML = html;
+      const stamp = document.createElement('div');
+      stamp.className = 'micro-stamp';
+      stamp.textContent = 'by BlaCes Project Technologies';
+      footer.appendChild(stamp);
     }
 
     function poblarComboCategorias(cats) {
       const select = document.getElementById('categoriaSelect');
-      select.innerHTML = `<option value="todas">📖 Todas las historias</option>`;
-      
-      cats.forEach(cat => {
+      select.replaceChildren();
+      const allOption = document.createElement('option');
+      allOption.value = 'todas';
+      allOption.textContent = '📖 Todas las historias';
+      select.appendChild(allOption);
+      (Array.isArray(cats) ? cats : []).forEach(cat => {
+        if (!cat || typeof cat.nombre !== 'string') return;
         const opt = document.createElement('option');
         opt.value = cat.nombre;
-        opt.innerText = `${cat.emoji || '✨'} ${cat.nombre}`;
+        opt.textContent = `${cat.emoji || '✨'} ${cat.nombre}`;
         select.appendChild(opt);
       });
     }
 
+    // Lista cerrada de acciones locales: nunca se ejecuta código procedente de Sheets.
+    const actionMap = Object.freeze({
+      'abrirmodalvideo()': () => abrirModalVideo(),
+      'abrirmodallogin()': () => abrirModalLogin(),
+      'abrirmodalsocio()': () => abrirModalSocio(),
+      'abrirmodalvideo': () => abrirModalVideo(),
+      'abrirmodallogin': () => abrirModalLogin(),
+      'abrirmodalsocio': () => abrirModalSocio()
+    });
+
+    // Acepta exclusivamente alert('texto') o alert("texto"). No evalúa JavaScript.
+    function extraerMensajeAlertSeguro(accion) {
+      const source = String(accion || '').trim();
+      const start = source.match(/^alert\s*\(\s*(['\"])/i);
+      if (!start) return null;
+      const quote = start[1];
+      let value = '';
+      let escaped = false;
+      let closingIndex = -1;
+      for (let i = start[0].length; i < source.length; i++) {
+        const ch = source[i];
+        if (escaped) {
+          const escapes = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', '\\': '\\', "'": "'", '\"': '\"' };
+          value += Object.prototype.hasOwnProperty.call(escapes, ch) ? escapes[ch] : ch;
+          escaped = false;
+        } else if (ch === '\\') {
+          escaped = true;
+        } else if (ch === quote) {
+          closingIndex = i;
+          break;
+        } else {
+          value += ch;
+        }
+      }
+      if (escaped || closingIndex < 0) return null;
+      const remainder = source.slice(closingIndex + 1);
+      if (!/^\s*\)\s*;?\s*$/.test(remainder)) return null;
+      return value;
+    }
+
+    function obtenerUrlHttpsSegura(accion) {
+      const raw = String(accion || '').trim();
+      if (!/^https:\/\//i.test(raw)) return null;
+      try {
+        const parsed = new URL(raw);
+        if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) return null;
+        return parsed.href;
+      } catch (_) {
+        return null;
+      }
+    }
+
     function renderizarMenu(menuItems) {
       const container = document.getElementById('menuItemsContainer');
-      container.innerHTML = '';
-      
+      container.replaceChildren();
+      if (!Array.isArray(menuItems)) return;
       menuItems.forEach(item => {
+        if (!item || typeof item.texto !== 'string' || typeof item.accion !== 'string') return;
         const a = document.createElement('a');
         a.className = 'dropdown-link';
-        a.innerText = item.texto;
-        a.title = item.desc;
-        
-        if (item.accion.startsWith('http')) {
-          a.href = item.accion;
+        a.textContent = item.texto;
+        a.title = typeof item.desc === 'string' ? item.desc : '';
+        const action = item.accion.trim();
+        const safeUrl = obtenerUrlHttpsSegura(action);
+        if (safeUrl) {
+          a.href = safeUrl;
           a.target = '_blank';
+          a.rel = 'noopener noreferrer';
         } else {
+          const handler = actionMap[action.toLowerCase()];
+          const alertMessage = extraerMensajeAlertSeguro(action);
           a.href = '#';
-          a.onclick = (e) => {
-            e.preventDefault();
-            let emisor = configGlobal.colegio || "Club de Lectura";
-            try { eval(item.accion); } catch(ex) { mostrarAlerta(emisor, item.texto); }
-          };
+          a.addEventListener('click', event => {
+            event.preventDefault();
+            if (handler) handler();
+            else if (alertMessage !== null) mostrarAlerta(item.texto || configGlobal.colegio || 'Club de Lectura', alertMessage);
+            else mostrarAlerta(configGlobal.colegio || 'Club de Lectura', 'Esta opción del menú no está disponible.');
+          });
         }
         container.appendChild(a);
       });
@@ -1011,38 +1220,57 @@
 
     function renderizarCuentos(cuentos) {
       const contenedor = document.getElementById('contenedorCuentos');
-      contenedor.innerHTML = '';
+      contenedor.replaceChildren();
       const emojis = ['📖', '✨', '🌟', '🎨', '🚀', '💖'];
-
-      if (cuentos.length === 0) {
-        contenedor.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color:#888;">No hay cuentos publicados en esta categoría todavía.</p>';
+      if (!Array.isArray(cuentos) || cuentos.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'text-align:center; grid-column:1/-1; color:#888;';
+        empty.textContent = 'No hay cuentos publicados en esta categoría todavía.';
+        contenedor.appendChild(empty);
         return;
       }
-
       cuentos.forEach((cuento, index) => {
-        const idSeguro = cuento.id || cuento.titulo;
-        const autores = cuento.autores || 'Autores del Club';
-        const emojiRandom = emojis[index % emojis.length];
-        
+        const idSeguro = String(cuento.id || cuento.titulo || '');
         const card = document.createElement('div');
         card.className = 'cuento-card';
-        card.innerHTML = `
-          <div class="card-banner">
-            <span>${emojiRandom}</span>
-          </div>
-          <div class="cuento-content">
-            <div>
-              <span class="categoria-badge">${cuento.categoria || 'Mujeres con historia'}</span>
-              <p class="autor-text">Por: ${autores}</p>
-              <h3>${cuento.titulo}</h3>
-              <p class="descripcion-corta">${cuento.descripcion}</p>
-            </div>
-            <div class="card-buttons">
-              <button class="btn-leer" onclick="abrirLibro('${idSeguro}', '${cuento.titulo.replace(/'/g, "\\'")}')">📖 Leer</button>
-              <button class="btn-votar" onclick="abrirModalVoto('${cuento.titulo.replace(/'/g, "\\'")}')">💬 Opinión</button>
-            </div>
-          </div>
-        `;
+        const banner = document.createElement('div');
+        banner.className = 'card-banner';
+        const emoji = document.createElement('span');
+        emoji.textContent = emojis[index % emojis.length];
+        banner.appendChild(emoji);
+        const content = document.createElement('div');
+        content.className = 'cuento-content';
+        const details = document.createElement('div');
+        const category = document.createElement('span');
+        category.className = 'categoria-badge';
+        category.textContent = cuento.categoria || 'Mujeres con historia';
+        const author = document.createElement('p');
+        author.className = 'autor-text';
+        author.textContent = 'Por: ' + (cuento.autores || 'Autores del Club');
+        const title = document.createElement('h3');
+        title.textContent = cuento.titulo || 'Cuento sin título';
+        const description = document.createElement('p');
+        description.className = 'descripcion-corta';
+        description.textContent = cuento.descripcion || '';
+        details.append(category, author, title, description);
+        const buttons = document.createElement('div');
+        buttons.className = 'card-buttons';
+        const read = document.createElement('button');
+        read.className = 'btn-leer';
+        read.type = 'button';
+        read.textContent = '📖 Leer';
+        read.addEventListener('click', () => abrirLibro(idSeguro, String(cuento.titulo || 'Cuento')));
+        const vote = document.createElement('button');
+        vote.className = 'btn-votar';
+        vote.type = 'button';
+        vote.textContent = '💬 Opinar';
+        vote.addEventListener('click', () => abrirModalVoto(String(cuento.titulo || 'Cuento')));
+        buttons.append(read, vote);
+        const topLine = document.createElement('div');
+        topLine.className = 'cuento-card-topline';
+        topLine.append(banner, buttons);
+        content.append(details);
+        card.append(topLine, content);
         contenedor.appendChild(card);
       });
     }
@@ -1081,20 +1309,52 @@
 
     function renderizarReseñas(reseñas) {
       const container = document.getElementById('opinionesContainer');
-      if (reseñas.length === 0) {
-        container.innerHTML = '<p style="color:#888; font-size:0.9rem;">Sé el primero en dejar tu opinión sobre nuestros cuentos.</p>';
+      container.replaceChildren();
+      if (!Array.isArray(reseñas) || reseñas.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'color:#888; font-size:.9rem;';
+        empty.textContent = 'Sé el primero en dejar tu opinión sobre nuestros cuentos.';
+        container.appendChild(empty);
         return;
       }
-      container.innerHTML = '';
       reseñas.forEach(r => {
         const div = document.createElement('div');
         div.className = 'opinion-card';
-        div.innerHTML = `
-          <p>“${r.comentario}”</p>
-          <div class="opinion-author">⭐ ${r.voto} — ${r.lector} (${r.cuento})</div>
-        `;
+        const comment = document.createElement('p');
+        comment.textContent = '“' + (r.comentario || '') + '”';
+        const author = document.createElement('div');
+        author.className = 'opinion-author';
+        author.textContent = `⭐ ${r.voto || ''} — ${r.lector || ''} (${r.cuento || ''})`;
+        div.append(comment, author);
         container.appendChild(div);
       });
+    }
+
+    function mostrarInvitacionOpinion(tituloCuento) {
+      const anterior = document.getElementById('opinionInvite');
+      if (anterior) anterior.remove();
+      const panel = document.createElement('section');
+      panel.id = 'opinionInvite';
+      panel.className = 'opinion-invite';
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-label', 'Invitación para opinar');
+      const message = document.createElement('p');
+      message.textContent = `¡Esperamos que hayas disfrutado de “${tituloCuento}”! ¿Te gustaría dejar tu opinión y calificación en el club?`;
+      const actions = document.createElement('div');
+      actions.className = 'opinion-invite-actions';
+      const later = document.createElement('button');
+      later.className = 'invite-no';
+      later.type = 'button';
+      later.textContent = 'Ahora no';
+      later.addEventListener('click', () => panel.remove());
+      const yes = document.createElement('button');
+      yes.className = 'invite-yes';
+      yes.type = 'button';
+      yes.textContent = 'Dejar opinión';
+      yes.addEventListener('click', () => { panel.remove(); abrirModalVoto(tituloCuento); });
+      actions.append(later, yes);
+      panel.append(message, actions);
+      document.body.appendChild(panel);
     }
 
     function abrirLibro(id, tituloCuento) {
@@ -1111,13 +1371,16 @@
         body: JSON.stringify({ accion: 'clic', idCuento: id, cuento: cuento.titulo })
       }).catch(err => console.log("Estadística no registrada", err));
 
-      window.open(cuento.enlaceGemini, '_blank');
-
-      setTimeout(() => {
-        if(confirm(`¡Esperamos que hayas disfrutado de "${tituloCuento}"!\n\n¿Te gustaría dejarnos tu opinión y calificación en el club?`)) {
-          abrirModalVoto(tituloCuento);
-        }
-      }, 1500);
+      let enlaceSeguro;
+      try {
+        enlaceSeguro = new URL(cuento.enlaceGemini);
+        if (enlaceSeguro.protocol !== 'https:' || !['gemini.google', 'gemini.google.com', 'share.gemini.google'].includes(enlaceSeguro.hostname.toLowerCase())) throw new Error('Dominio no permitido');
+      } catch (_) {
+        mostrarAlerta(emisor, 'El enlace de lectura no es válido o no pertenece a Gemini.');
+        return;
+      }
+      window.open(enlaceSeguro.href, '_blank', 'noopener,noreferrer');
+      setTimeout(() => mostrarInvitacionOpinion(String(tituloCuento || 'nuestro cuento')), 1500);
     }
 
     function abrirModalVideo() { document.getElementById('videoModal').classList.add('active'); }
@@ -1143,13 +1406,13 @@
         });
         const resp = await res.json();
         if(resp.status === 'success') {
-          mostrarAlerta(emisor, `¡Bienvenido de nuevo, ${resp.nombre}!<br><br>Sesión iniciada correctamente como Socio VIP.`);
-          document.getElementById('headerLoginBtn').innerHTML = `👤 Hola, ${resp.nombre.split(' ')[0]}`;
+          mostrarAlerta(emisor, `¡Bienvenido de nuevo, ${resp.nombre}! Sesión iniciada correctamente como Socio VIP.`);
+          document.getElementById('headerLoginBtn').textContent = `👤 Hola, ${String(resp.nombre || '').split(' ')[0]}`;
         } else {
           mostrarAlerta(emisor, "Correo no encontrado en el Círculo VIP. Regístrate gratis para obtener tu membresía.");
         }
       } catch (err) {
-        mostrarAlerta(emisor, `¡Bienvenido de nuevo!<br><br>Acceso verificado para: ${token}`);
+        mostrarAlerta(emisor, 'No fue posible validar tu acceso en este momento. Verifica tu conexión e inténtalo nuevamente.');
       }
     }
 
@@ -1217,14 +1480,14 @@
         const resp = await response.json();
         
         if(resp.status === 'duplicado') {
-          mostrarAlerta(emisor, `El correo <b>${correoIngresado}</b> ya se encuentra registrado en el Círculo VIP.`);
+          mostrarAlerta(emisor, `El correo ${correoIngresado} ya se encuentra registrado en el Círculo VIP.`);
         } else {
-          mostrarAlerta(emisor, `¡Registro Exitoso!<br><br>Tu Token de Socio exclusivo es tu correo:<br><b>${correoIngresado}</b><br><br>Guárdalo bien, te otorgará acceso prioritario a eventos y beneficios.`);
+          mostrarAlerta(emisor, `¡Registro exitoso! Tu token de socio exclusivo es tu correo: ${correoIngresado}. Guárdalo bien; te otorgará acceso prioritario a eventos y beneficios.`);
           document.getElementById('formSocio').reset();
           cerrarModalSocio();
         }
       } catch (err) { 
-        mostrarAlerta(emisor, `¡Registro Exitoso!<br><br>Tu Token de Socio exclusivo es tu correo:<br><b>${correoIngresado}</b>`);
+        mostrarAlerta(emisor, `¡Registro exitoso! Tu token de socio exclusivo es tu correo: ${correoIngresado}.`);
         document.getElementById('formSocio').reset();
         cerrarModalSocio();
       }
