@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Consola Administrativa · ¡Metidos en el Cuento!</title>
+<style>
+:root{--ink:#25312d;--muted:#66736d;--paper:#f7f8f5;--card:#fff;--line:#dce3dc;--green:#315d49;--green2:#e9f1eb;--gold:#c39b52;--red:#a33d35;--amber:#8a5a13;--shadow:0 14px 38px rgba(27,48,37,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}header{background:linear-gradient(125deg,#244d3c,#3f7057);color:white;padding:28px 20px 25px}header .wrap,main{max-width:1080px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.82}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:7px 0}header p{margin:8px 0 0;color:#e1eee5}.micro{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e2d3ac;margin-top:18px}main{padding:24px 18px 40px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:18px;margin:0 0 14px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:650;font-size:13px}.hint,.subtle{color:var(--muted);font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5cc;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;min-width:0}.field textarea{resize:vertical;min-height:82px}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #dcebe0;border-color:var(--green)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;border-radius:9px;padding:10px 15px;font:650 14px system-ui;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#edf1ed;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}.status{margin-top:14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#f7f9f7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.status.ok{border-color:#b8d5c0;background:#eff7f0}.status.warn{border-color:#e5d2a9;background:#fff8e9}.status.err{border-color:#e5c1bd;background:#fff2f0}.preview{background:#fafbf9;border:1px solid var(--line);border-radius:12px;padding:14px}.preview .field:first-child{margin-top:0}.preview .field:last-child{margin-bottom:0}.preview textarea{min-height:94px}.help{margin-top:18px;border-left:3px solid var(--gold);padding:10px 13px;background:#fbf8f0;border-radius:0 9px 9px 0;font-size:13px}.help strong{display:block;margin-bottom:4px}.pill{display:inline-block;background:var(--green2);color:var(--green);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}.foot{text-align:center;color:var(--muted);font-size:12px;padding:22px 0 4px}.foot b{color:var(--green);font-weight:650}.hidden{display:none!important}.checkline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:10px}.checkline input{margin-top:3px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:22px 17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="eyebrow">Consola editorial · Publicación controlada</div>
+ <h1>¡Metidos en el Cuento!</h1>
+ <p>Recibe la ficha del Gem, revísala y envíala al registro del Club.</p>
+ <div class="micro">by BlaCes Project Technologies</div>
+</div></header>
+<main>
+ <div class="layout">
+  <section class="panel" aria-labelledby="connTitle">
+   <h2 id="connTitle">1. Conexión y bloque de Gemini</h2>
+   <div class="row">
+    <div class="field"><label for="environment">Entorno</label><select id="environment"><option value="sandbox">Sandbox QA</option><option value="production">Producción</option></select></div>
+    <div class="field"><label for="endpoint">URL Web App (/exec)</label><input id="endpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="url"><span class="hint" id="endpointHint">Pega aquí la URL /exec del Sandbox QA.</span></div>
+   </div>
+   <div class="field"><label for="token">Token administrativo de sesión</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Pega el ADMIN_PUBLISH_TOKEN"><span class="hint">Solo permanece en la memoria de esta página. No se guarda en código, almacenamiento local ni cookies.</span></div>
+   <div class="field"><label for="rawBlock">Respuesta de Gemini Storybook (con o sin marcadores)</label><textarea id="rawBlock" rows="12" spellcheck="false" placeholder="TÍTULO: ...&#10;CATEGORÍA: ...&#10;AUTORES: ...&#10;RESUMEN: ...&#10;ENLACE: (Recuérdame hacer clic en Compartir...)"></textarea></div>
+   <div class="actions"><button class="btn primary" id="parseBtn" type="button">Interpretar bloque</button><button class="btn secondary" id="copyPromptBtn" type="button">📋 Copiar Prompt de Storybook para Gemini</button><button class="btn secondary" id="clearBtn" type="button">Limpiar formulario</button></div>
+   <div class="help"><strong>Ayuda Express</strong>1. Pega el bloque completo que entregó el Gem.<br>2. Interpreta, revisa y corrige la vista previa.<br>3. Selecciona el entorno, pega el token y publica.</div>
+  </section>
+  <section class="panel" aria-labelledby="previewTitle">
+   <h2 id="previewTitle">2. Vista previa editable <span class="pill">Contrato v1.0</span></h2>
+   <div class="preview">
+    <div class="field"><label for="title">TITULO</label><input id="title" maxlength="180" placeholder="Título del cuento"></div>
+    <div class="field"><label for="category">CATEGORIA</label><input id="category" maxlength="100" placeholder="Categoría oficial del Club"></div>
+    <div class="field"><label for="authors">AUTORES</label><input id="authors" maxlength="180" placeholder="Autor o atribución"></div>
+    <div class="field"><label for="description">RESUMEN / DESCRIPCIÓN</label><textarea id="description" maxlength="1500" placeholder="Sinopsis breve del cuento"></textarea><span class="hint" id="descCount">0 / 1500</span></div>
+    <div class="field"><label for="geminiUrl">ENLACE / ENLACE_GEMINI</label><input id="geminiUrl" type="url" maxlength="1000" placeholder="Pega aquí el enlace público de Compartir"></div>
+   </div>
+   <div class="field"><label for="idemKey">idempotencyKey</label><div class="row"><input id="idemKey" readonly spellcheck="false"><button class="btn secondary" id="newKeyBtn" type="button">Nueva clave</button></div><span class="hint">Se genera automáticamente. Si el resultado de red es incierto, conserva esta clave y verifica Log_Accesos antes de reintentar.</span></div>
+   <label class="checkline"><input type="checkbox" id="confirmReview"><span>Confirmo que revisé los datos, que la categoría está autorizada y que el enlace de Gemini es real y compartible.</span></label>
+   <div class="actions"><button class="btn primary" id="publishBtn" type="button">Publicar cuento</button></div>
+   <div id="status" class="status" role="status" aria-live="polite">Esperando un bloque para interpretar.</div>
+  </section>
+ </div>
+ <div class="foot">La identidad del Club es la protagonista · <b>by BlaCes Project Technologies</b></div>
+</main>
+<script>
+'use strict';
+(function(){
+ const $=id=>document.getElementById(id);
+ const fields={titulo:$('title'),categoria:$('category'),autores:$('authors'),descripcion:$('description'),enlaceGemini:$('geminiUrl')};
+ const envs={sandbox:{label:'Sandbox QA',url:''},production:{label:'Producción',url:''}};
+ let activeRequest=false;
+ function setStatus(message,kind){const el=$('status');el.className='status'+(kind?' '+kind:'');el.textContent=message;}
+ function makeKey(){if(window.crypto&&typeof window.crypto.randomUUID==='function')return 'mec-'+window.crypto.randomUUID();const a=new Uint8Array(18);if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);return 'mec-'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');}
+ function renewKey(){$('idemKey').value=makeKey();}
+ function updateEnv(){const key=$('environment').value;$('endpoint').value=envs[key].url;$('endpointHint').textContent=key==='sandbox'?'Pega aquí la URL /exec del Sandbox QA.':'Pega aquí la URL /exec de Producción. Verifica dos veces antes de publicar.';$('confirmReview').checked=false;}
+ function normalizeGeminiUrl(value){
+  let v=String(value||'').trim().replace(/^<|>$/g,'').replace(/[),.;]+$/g,'');
+  if(!v)return '';
+  if(/^share\.gemini\.google\//i.test(v)||/^gemini\.google\//i.test(v))v='https://'+v;
+  return v;
+ }
+ function isGeminiReminder(value){
+  const v=String(value||'').trim();
+  return /^\(?\s*(?:recu[eé]rdame|recuerda|remember|haz clic|hacer clic|click).*(?:compartir|share|bot[oó]n|button).*\)?$/i.test(v) || /^\(.*(?:compartir|share).*(?:enlace|link).*$/.test(v.toLowerCase());
+ }
+ function parseBlock(text){
+  const markers=['===INICIO_CUENTO_BLACES===','---INICIO_CUENTO_PUBLICABLE---','===FIN_CUENTO_BLACES===','---FIN_CUENTO_PUBLICABLE---'];
+  let s=String(text||'').replace(/\r/g,'').trim();
+  for(const marker of markers)s=s.replaceAll(marker,'');
+  const labels={
+   'TITULO':'titulo','TÍTULO':'titulo','CATEGORIA':'categoria','CATEGORÍA':'categoria',
+   'AUTORES':'autores','RESUMEN':'descripcion','DESCRIPCION':'descripcion','DESCRIPCIÓN':'descripcion',
+   'ENLACE':'enlaceGemini','ENLACE_GEMINI':'enlaceGemini'
+  };
+  const result={titulo:'',categoria:'',autores:'',descripcion:'',enlaceGemini:''};
+  let current='';
+  for(const line of s.split('\n')){
+   const m=line.match(/^\s*(T[IÍ]TULO|CATEGOR[IÍ]A|AUTORES|RESUMEN|DESCRIPCI[ÓO]N|ENLACE(?:_GEMINI)?)\s*:\s*(.*)$/i);
+   if(m){
+    const label=m[1].toLocaleUpperCase('es');
+    current=labels[label] || labels[label.normalize('NFD').replace(/[\u0300-\u036f]/g,'')];
+    let value=(m[2]||'').trim();
+    if(current==='enlaceGemini' && isGeminiReminder(value))value='';
+    result[current]=value;
+   }else if(current){
+    const extra=line.trim();
+    if(extra){
+     if(current==='enlaceGemini' && isGeminiReminder(extra))continue;
+     result[current]+=(result[current]?'\n':'')+extra;
+    }
+   }
+  }
+  result.enlaceGemini=normalizeGeminiUrl(result.enlaceGemini);
+  const missing=Object.entries(result).filter(([k,v])=>k!=='enlaceGemini'&&!String(v).trim()).map(([k])=>k);
+  if(missing.length)throw new Error('Faltan campos o etiquetas: '+missing.join(', '));
+  result.needsGeminiLink=!result.enlaceGemini;
+  return result;
+ }
+
+ function populate(data){Object.entries(fields).forEach(([k,el])=>el.value=data[k]||'');updateDescCount();$('confirmReview').checked=false;if(data.needsGeminiLink){$('geminiUrl').value='';$('geminiUrl').focus();setStatus('Los datos del cuento están listos. Gemini dejó un recordatorio en ENLACE: pega aquí el enlace público que copiaste desde Compartir.','warn');}}
+ function updateDescCount(){$('descCount').textContent=$('description').value.length+' / 1500';}
+ function validate(){const data={};Object.entries(fields).forEach(([k,el])=>data[k]=el.value.trim());for(const [k,v] of Object.entries(data)){if(!v)throw new Error('Completa el campo '+k+'.');}
+  if(data.titulo.length>180||data.categoria.length>100||data.autores.length>180||data.descripcion.length>1500||data.enlaceGemini.length>1000)throw new Error('Uno o más campos superan la longitud admitida por el contrato.');
+  data.enlaceGemini=normalizeGeminiUrl(data.enlaceGemini);$('geminiUrl').value=data.enlaceGemini;let u;try{u=new URL(data.enlaceGemini);}catch(_){throw new Error('ENLACE_GEMINI no es una URL válida.');}
+  if(u.protocol!=='https:'||!['gemini.google','gemini.google.com','share.gemini.google'].includes(u.hostname.toLowerCase()))throw new Error('El enlace debe ser HTTPS y pertenecer a un dominio Gemini permitido por el backend.');
+  if(!/^[A-Za-z0-9:_-]{16,128}$/.test($('idemKey').value))throw new Error('La idempotencyKey no cumple el contrato.');
+  return data;
+ }
+ async function publish(){if(activeRequest)return;try{
+  const data=validate(),token=$('token').value.trim(),endpoint=$('endpoint').value.trim();
+  if(!endpoint)throw new Error('Configura la URL /exec del entorno seleccionado.');
+  const eu=new URL(endpoint);if(eu.protocol!=='https:'||!/(^|\.)script\.google\.com$/i.test(eu.hostname)||!eu.pathname.endsWith('/exec'))throw new Error('La URL debe ser HTTPS y corresponder al Web App de Apps Script terminado en /exec.');
+  if(!token)throw new Error('Pega el token administrativo para esta sesión.');
+  if(!$('confirmReview').checked)throw new Error('Confirma la revisión editorial antes de publicar.');
+  const payload={accion:'publicar_cuento',contrato:'club-lectura.publicar-cuento',version:'1.0',token:token,idempotencyKey:$('idemKey').value,datos:data};
+  activeRequest=true;$('publishBtn').disabled=true;setStatus('Enviando a '+envs[$('environment').value].label+'… No cierres esta página.', 'warn');
+  let response;
+  try{response=await fetch(endpoint,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});}
+  catch(networkError){setStatus('RESULTADO NO CONFIRMADO: el navegador no pudo leer la respuesta del Web App (posible restricción CORS o error de red). No generes otra clave ni reintentes a ciegas. Conserva esta idempotencyKey y verifica Log_Accesos y Registro_Cuentos en el entorno seleccionado. Si la clave aparece PENDING, requiere conciliación; si aparece OK, ya fue procesada. Detalle técnico: '+networkError.message,'warn');return;}
+  let body;try{body=await response.json();}catch(_){setStatus('RESPUESTA NO INTERPRETABLE (HTTP '+response.status+'). No se puede afirmar que la publicación haya fallado o tenido éxito. Conserva la clave y verifica Log_Accesos antes de reintentar.','warn');return;}
+  if(body&&body.ok){setStatus('PUBLICACIÓN CONFIRMADA\nCódigo: '+(body.codigo||'')+'\n'+(body.mensaje||'')+'\nID: '+(body.idRegistro||'')+'\nContrato: '+(body.versionContrato||''),'ok');renewKey();$('confirmReview').checked=false;}
+  else{setStatus('EL BACKEND NO CONFIRMÓ LA PUBLICACIÓN\nCódigo: '+(body&&body.codigo||'SIN_CODIGO')+'\n'+(body&&body.mensaje||'Respuesta sin detalle')+'\nID: '+(body&&body.idRegistro||'')+'\nClave conservada: '+$('idemKey').value,'err');}
+ }catch(err){setStatus(err.message,'err');}finally{activeRequest=false;$('publishBtn').disabled=false;}}
+
+ const storybookPrompt=`Actúa como el Gem creador de cuentos de ¡Metidos en el Cuento!, el club de lectura. Crea un cuento original, cálido, imaginativo y apropiado para niños y familias. Cuida la calidad literaria, la claridad, la coherencia, la sensibilidad cultural y un cierre significativo. No inventes autores reales ni afirmes que el enlace público ya existe. Presenta primero el cuento completo y, al final, entrega exactamente estos cinco campos, cada uno en su propia línea y sin comentarios adicionales dentro del bloque:\n\nTÍTULO: [título]\nCATEGORÍA: [categoría]\nAUTORES: [autor o atribución]\nRESUMEN: [sinopsis breve]\nENLACE: (Recuérdame hacer clic en el botón 'Compartir' arriba para generar el enlace público).\n\nNo inventes ni fabriques el enlace. Deja el recordatorio tal como aparece. La persona encargada copiará el enlace público desde Compartir y lo pegará en la consola administrativa.`;
+ async function copyStorybookPrompt(){
+  try{
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(storybookPrompt);
+   else{
+    const helper=document.createElement('textarea');helper.value=storybookPrompt;helper.setAttribute('readonly','');helper.style.position='fixed';helper.style.opacity='0';document.body.appendChild(helper);helper.select();const ok=document.execCommand('copy');helper.remove();if(!ok)throw new Error('El navegador no permitió copiar automáticamente.');
+   }
+   setStatus('Prompt de Storybook copiado. Pégalo en un chat nuevo de Gemini.','ok');
+  }catch(err){setStatus('No fue posible copiar automáticamente. Selecciona y copia el texto del prompt desde la ayuda del proyecto. '+err.message,'err');}
+ }
+
+ $('copyPromptBtn').addEventListener('click',copyStorybookPrompt);
+ $('environment').addEventListener('change',updateEnv);
+ $('parseBtn').addEventListener('click',()=>{try{const data=parseBlock($('rawBlock').value);populate(data);if(!data.needsGeminiLink)setStatus('Bloque interpretado. Revisa y edita los cinco campos antes de publicar.','ok');}catch(e){setStatus(e.message,'err');}});
+ $('clearBtn').addEventListener('click',()=>{$('rawBlock').value='';Object.values(fields).forEach(el=>el.value='');$('token').value='';$('confirmReview').checked=false;renewKey();updateDescCount();setStatus('Formulario limpio. El token de sesión también fue borrado.','');});
+ $('newKeyBtn').addEventListener('click',()=>{renewKey();setStatus('Se generó una nueva clave. Úsala solo para una nueva solicitud, no para repetir una publicación cuyo resultado sea incierto.','warn');});
+ $('publishBtn').addEventListener('click',publish);$('description').addEventListener('input',updateDescCount);
+ window.addEventListener('pagehide',()=>{$('token').value='';});
+ renewKey();updateEnv();
+})();
+</script>
+</body>
+</html>
