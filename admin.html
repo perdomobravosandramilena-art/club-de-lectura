@@ -97,7 +97,7 @@ const $=id=>document.getElementById(id),BASE='https://script.google.com/macros/s
 function restoreSession(){const t=sessionStorage.getItem('MEC_ADMIN_TOKEN')||'';$('token').value=t;$('sessionState').textContent=t?'Token restaurado en esta pestaña':'Sesión no iniciada';}
 function logout(){sessionStorage.removeItem('MEC_ADMIN_TOKEN');$('token').value='';$('sessionState').textContent='Sesión cerrada';$('connection').classList.remove('compact-hidden');$('activeSessionChip').classList.remove('active');$('headerLogout').style.display='none';setStatus('Token eliminado de la sesión de esta pestaña.','ok');}
 function activateAdminSession(){ $('connection').classList.add('compact-hidden');$('activeSessionChip').classList.add('active');$('headerLogout').style.display='inline-flex';$('sessionState').textContent='Sesión activa en esta pestaña';}
-function setStatus(m,k){$('status').className='status'+(k?' '+k:'');$('status').textContent=m;}
+function setStatus(m,k){const n=$('status');if(!n)return;n.className='status'+(k?' '+k:'');n.textContent=m;}
 // [HITO BLACES: EDITOR_FEEDBACK] Retroalimentación fija, inmediata y contextual junto a las acciones editoriales.
 let editorToastTimer=null;function editorFeedback(m,k){const n=$('editorFeedback');if(!n)return;n.className='editor-feedback toast-visible'+(k?' '+k:'');n.textContent=m;if(editorToastTimer)clearTimeout(editorToastTimer);editorToastTimer=setTimeout(()=>{n.classList.remove('toast-visible');editorToastTimer=null;},3800);}
 // [HITO BLACES: DRIVE_IMAGE_PREVIEW] Thumbnail de Drive con fallback directo si el navegador rechaza la miniatura.
@@ -116,7 +116,8 @@ function updatePublishState(){
 function endpoint(){const v=$('endpoint').value.trim();if(!v)throw Error('La URL /exec de Producción no está configurada.');const u=new URL(v);if(u.protocol!=='https:'||u.hostname!=='script.google.com'||!u.pathname.endsWith('/exec'))throw Error('La URL debe ser HTTPS y terminar en /exec de script.google.com.');return v;}
 function token(){const t=$('token').value.trim();if(!t)throw Error('Ingresa el token administrativo.');sessionStorage.setItem('MEC_ADMIN_TOKEN',t);$('sessionState').textContent='Sesión activa en esta pestaña';return t;}
 // [HITO BLACES: ADMIN_API_V1_1] Todas las operaciones administrativas viajan por POST y token validado en servidor.
-async function api(action,extra){if(busy)throw Error('Hay otra operación en curso.');const url=endpoint(),tok=token();busy=true;try{const r=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({contrato:CONTRACT,version:VERSION,accion:action,token:tok},extra||{}))});const data=await r.json();if(!data||data.ok!==true)throw Error((data&&data.mensaje)||('Backend no confirmó '+action+' ('+(data&&data.codigo||'sin código')+').'));return data.datos||{};}finally{busy=false;}}
+let apiQueue=Promise.resolve();
+function api(action,extra){const run=async()=>{const url=endpoint(),tok=token();busy=true;try{const r=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({contrato:CONTRACT,version:VERSION,accion:action,token:tok},extra||{}))});const data=await r.json();if(!data||data.ok!==true)throw Error((data&&data.mensaje)||('Backend no confirmó '+action+' ('+(data&&data.codigo||'sin código')+').'));return data.datos||{};}finally{busy=false;}};const pending=apiQueue.then(run,run);apiQueue=pending.catch(()=>{});return pending;}
 // [HITO BLACES: EDITOR_DOCK] La barra de acciones permanece anclada al viewport mientras se edita.
 function tab(name){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));['dashboard','library','editor','legacy'].forEach(id=>$(id).classList.toggle('hidden',id!==name));$('editorDock').classList.toggle('active',name==='editor');document.body.classList.toggle('editor-dock-open',name==='editor');}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;tab(target);if(target==='editor')loadCatalogs().catch(()=>{});}));
@@ -171,43 +172,37 @@ async function saveStory(){const kind=$('kind').value;let data;if(kind==='NATIVO
  const pages=[];for(let i=0;i<pageModels.length;i++){const p=pageModels[i];let rid=p.idRecurso;if(p.file){const up=await upload(p.file,id,'IMAGEN_PAGINA','Subiendo ilustración '+(i+1)+' de '+pageModels.length+' a Drive…');rid=up.idRecurso;p.idRecurso=rid;p.imagenUrl=up.url||'';p.imagenFallbackUrl=up.fallbackUrl||'';p.file=null;}pages.push({numeroPagina:i+1,texto:p.texto.trim(),textoAlt:p.textoAlt.trim(),idRecurso:rid||''});}
  editorFeedback('Guardando '+pages.length+' página(s) y verificando recursos…','warn');await api('guardar_paginas',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id,paginas:pages});draftSaved=true;editorDirty=false;$('confirmNative').disabled=false;$('confirmNative').checked=false;updatePublishState();editorFeedback('✓ Borrador guardado correctamente. ID_Cuento: '+id,'ok');await loadLibrary();renderStudio();}
 async function editStory(id){
+ const put=(key,fn)=>{const node=$(key);if(node)fn(node);return node;};
  if(!id)throw Error('La fila de Biblioteca no contiene ID_Cuento.');
+ // Los catálogos ya cargados se reutilizan; si aún no están listos, api() los serializa.
  if(!Array.isArray(catalogs.categories)||!catalogs.categories.length)await loadCatalogs();
  editorFeedback('Cargando cuento y recursos editoriales…','warn');
  const d=await api('admin_obtener_cuento',{idCuento:id});
  if(!d||String(d.idCuento||'')!==String(id))throw Error('El backend no devolvió el detalle del cuento solicitado.');
- if(!['NATIVO','LEGADO'].includes(String(d.tipoContenido||'').toUpperCase()))throw Error('Tipo de contenido no reconocido en el detalle.');
- $('storyId').value=d.idCuento;
- $('kind').value=String(d.tipoContenido).toUpperCase()==='NATIVO'?'NATIVO':'LEGADO';
- $('kind').disabled=true;
- $('title').value=d.titulo||'';
- if(d.categoria&&!Array.from($('category').options).some(o=>o.value===d.categoria)){const opt=document.createElement('option');opt.value=d.categoria;opt.textContent=d.categoria+' · histórica';$('category').appendChild(opt);}
- $('category').value=d.categoria||'';
- $('authors').value=d.autores||'';
- $('authorCatalog').value=catalogs.authors.includes(d.autores)?d.autores:'__new__';
+ const tipo=String(d.tipoContenido||'').toUpperCase();
+ if(!['NATIVO','LEGADO'].includes(tipo))throw Error('Tipo de contenido no reconocido en el detalle.');
+ put('storyId',n=>n.value=d.idCuento);put('kind',n=>{n.value=tipo;n.disabled=true;});
+ put('title',n=>n.value=d.titulo||'');
+ const category=$('category');if(category){if(d.categoria&&!Array.from(category.options).some(o=>o.value===d.categoria)){const opt=document.createElement('option');opt.value=d.categoria;opt.textContent=d.categoria+' · histórica';category.appendChild(opt);}category.value=d.categoria||'';}
+ put('authors',n=>n.value=d.autores||'');
  const authorIsCustom=!!d.autores&&!catalogs.authors.includes(d.autores);
- $('authors').classList.toggle('hidden',!authorIsCustom);
- $('addAuthorToCombo').classList.toggle('hidden',!authorIsCustom);
- $('authorRegistrationRow').classList.toggle('active',authorIsCustom);
- $('description').value=d.descripcion||'';
- $('gemini').value=d.enlaceGemini||'';
- $('pages').innerHTML='';
- pageModels=(d.paginas||[]).map(p=>({texto:p.texto||'',textoAlt:p.textoAlt||'',idRecurso:p.idRecurso||'',imagenUrl:p.imagenUrl||'',imagenFallbackUrl:p.imagenFallbackUrl||'',file:null}));
- if(d.tipoContenido==='NATIVO'&&!pageModels.length)pageModels.push({texto:'',textoAlt:'',idRecurso:'',imagenUrl:'',imagenFallbackUrl:'',file:null});
+ put('authorCatalog',n=>n.value=authorIsCustom?'__new__':(d.autores||''));
+ put('authors',n=>n.classList.toggle('hidden',!authorIsCustom));put('addAuthorToCombo',n=>n.classList.toggle('hidden',!authorIsCustom));put('authorRegistrationRow',n=>n.classList.toggle('active',authorIsCustom));
+ put('description',n=>n.value=d.descripcion||'');put('gemini',n=>n.value=d.enlaceGemini||'');
+ const pagesNode=$('pages');if(pagesNode)pagesNode.innerHTML='';
+ pageModels=(Array.isArray(d.paginas)?d.paginas:[]).map(p=>({texto:p.texto||'',textoAlt:p.textoAlt||'',idRecurso:p.idRecurso||'',imagenUrl:p.imagenUrl||'',imagenFallbackUrl:p.imagenFallbackUrl||'',file:null}));
+ if(tipo==='NATIVO'&&!pageModels.length)pageModels.push({texto:'',textoAlt:'',idRecurso:'',imagenUrl:'',imagenFallbackUrl:'',file:null});
  activePage=0;
- $('coverPreview').dataset.savedUrl=d.portadaUrl||'';
- $('coverPreview').dataset.fallback=d.portadaFallbackUrl||'';
- if(d.portadaUrl)setDrivePreview($('coverPreview'),d.portadaUrl,d.portadaFallbackUrl||'');else{$('coverPreview').removeAttribute('src');$('coverPreview').onerror=null;}
- $('coverPreview').style.display=d.portadaUrl?'block':'none';
- $('coverPlaceholder').style.display=d.portadaUrl?'none':'block';
- $('coverFileName').textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.';
- $('editorHeading').textContent='Editar '+d.tipoContenido+' · '+d.titulo;
- $('legacyEditorNote').classList.toggle('hidden',d.tipoContenido==='NATIVO');
+ put('coverPreview',n=>{n.dataset.savedUrl=d.portadaUrl||'';n.dataset.fallback=d.portadaFallbackUrl||'';if(d.portadaUrl)setDrivePreview(n,d.portadaUrl,d.portadaFallbackUrl||'');else{n.removeAttribute('src');n.onerror=null;}n.style.display=d.portadaUrl?'block':'none';});
+ put('coverPlaceholder',n=>n.style.display=d.portadaUrl?'none':'block');
+ put('coverFileName',n=>n.textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.');
+ put('editorHeading',n=>n.textContent='Editar '+tipo+' · '+(d.titulo||''));
+ put('legacyEditorNote',n=>n.classList.toggle('hidden',tipo==='NATIVO'));
  toggleKind();renderStudio();tab('editor');
  const published=String(d.estadoContenido||'').toUpperCase()==='PUBLICADO';
- $('saveStory').disabled=published;$('resetEditor').disabled=false;
+ put('saveStory',n=>n.disabled=published);put('resetEditor',n=>n.disabled=false);
  draftSaved=!published;editorDirty=false;
- $('confirmNative').checked=false;$('confirmNative').disabled=published;
+ put('confirmNative',n=>{n.checked=false;n.disabled=published;});
  updatePublishState();
  editorFeedback(published?'Este cuento está PUBLICADO y bloqueado para edición en este flujo.':'Borrador cargado. Revisa el contenido, confirma la revisión y publica cuando esté listo.','ok');
  return d;
