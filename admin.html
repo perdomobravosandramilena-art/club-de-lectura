@@ -145,7 +145,7 @@ async function loadCatalogs(){
 }
 function fillCategorySelect(id){const el=$(id),current=el.value;let opts=catalogs.categories.map(x=>'<option value="'+escapeHtml(x.nombre)+'">'+escapeHtml((x.emoji||'📖')+' '+x.nombre)+'</option>').join('');if(current&&!catalogs.categories.some(x=>x.nombre===current))opts+='<option value="'+escapeHtml(current)+'">'+escapeHtml(current)+' · histórica</option>';el.innerHTML='<option value="">'+(catalogs.categories.length?'Selecciona una categoría…':'Sin categorías en Parametros_Categorias')+'</option>'+opts;if(current)el.value=current;}
 function fillAuthorSelect(){const el=$('authorCatalog'),current=el.value;el.innerHTML='<option value="">Selecciona un autor existente…</option>'+catalogs.authors.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'<option value="__new__">＋ Registrar autor nuevo</option>';if(current&&catalogs.authors.includes(current))el.value=current;}
-function renderStories(){$('stories').innerHTML=stories.length?stories.map(s=>`<div class="story"><div class="meta"><b>${escapeHtml(s.titulo)}</b><span class="pill">${escapeHtml(s.tipoContenido)} · ${escapeHtml(s.estadoContenido)}</span><div class="muted">${escapeHtml(s.categoria)} · ${escapeHtml(s.autores)}</div></div><button class="btn secondary" data-edit="${escapeHtml(s.idCuento)}">Abrir / editar</button></div>`).join(''):'<p class="muted">No hay cuentos con ID_Cuento en el registro.</p>';document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editStory(b.dataset.edit)));}
+function renderStories(){$('stories').innerHTML=stories.length?stories.map(s=>`<div class="story"><div class="meta"><b>${escapeHtml(s.titulo)}</b><span class="pill">${escapeHtml(s.tipoContenido)} · ${escapeHtml(s.estadoContenido)}</span><div class="muted">${escapeHtml(s.categoria)} · ${escapeHtml(s.autores)}</div></div><button class="btn secondary" data-edit="${escapeHtml(s.idCuento)}">Abrir / editar</button></div>`).join(''):'<p class="muted">No hay cuentos con ID_Cuento en el registro.</p>';document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',async()=>{const id=b.dataset.edit;b.disabled=true;const prior=b.textContent;b.textContent='Abriendo…';try{await editStory(id);}catch(e){editorFeedback('No fue posible abrir el cuento: '+(e.message||e),'err');setStatus('Error al abrir cuento '+id+': '+(e.message||e),'err');}finally{b.disabled=false;b.textContent=prior;}}));}
 async function loadMetrics(){const d=await api('admin_metricas');const vals=[d.totalCuentos,d.totalAperturas,d.totalSocios,d.totalComentarios];const labels=['Cuentos registrados','Aperturas / lecturas iniciadas','Socios registrados','Comentarios'];$('kpis').innerHTML=vals.map((v,i)=>`<div class="kpi"><strong>${Number(v||0).toLocaleString('es-CO')}</strong><span>${labels[i]}</span></div>`).join('');$('ratings').innerHTML=(d.calificaciones||[]).map(x=>`<div>${escapeHtml(x.valor)}: <b>${x.total}</b></div>`).join('')||'<span class="muted">Sin calificaciones.</span>';$('devices').innerHTML=Object.entries(d.dispositivos||{}).map(([k,v])=>`<div>${escapeHtml(k)}: <b>${v}</b></div>`).join('');$('comments').innerHTML=(d.comentariosRecientes||[]).map(x=>`<div class="pagecard"><b>${escapeHtml(x.cuento)}</b><div>${escapeHtml(x.comentario)}</div><span class="hint">${escapeHtml(x.fecha)}</span></div>`).join('')||'<span class="muted">No hay comentarios registrados.</span>';$('storyMetrics').innerHTML=(d.porCuento||[]).map(x=>`<tr><td>${escapeHtml(x.titulo)}</td><td>${x.aperturas}</td><td>${x.votos}</td><td>${x.comentarios}</td></tr>`).join('')||'<tr><td colspan="4">Sin datos.</td></tr>';}
 // [HITO BLACES: EDITORIAL_STUDIO_TABS] Estado editorial separado de la vista; una sola página visible por pestaña.
 function clearEditor(){['storyId','title','category','authors','description','gemini'].forEach(id=>$(id).value='');$('kind').value='NATIVO';$('kind').disabled=false;$('authorCatalog').value='';$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');$('coverFile').value='';$('coverPreview').src='';$('coverPreview').style.display='none';$('coverPlaceholder').style.display='block';$('coverFileName').textContent='Aún no has seleccionado una imagen.';coverPreviewUrl='';pageModels=[];activePage=0;draftSaved=false;editorDirty=true;$('confirmNative').checked=false;$('confirmNative').disabled=false;$('saveStory').disabled=false;$('editorHeading').textContent='Crear cuento NATIVO';$('legacyEditorNote').classList.add('hidden');addPage();activePage=0;renderStudio();toggleKind();updateCoverPreview();updatePublishState();editorFeedback('Completa los datos editoriales y guarda el borrador para habilitar la publicación.');$('saveStory').disabled=false;}
@@ -170,7 +170,48 @@ async function saveStory(){const kind=$('kind').value;let data;if(kind==='NATIVO
  const cover=$('coverFile').files[0];if(cover){const up=await upload(cover,id,'PORTADA','Subiendo portada a Drive…');$('coverPreview').dataset.savedUrl=up.url||'';$('coverPreview').dataset.fallback=up.fallbackUrl||'';coverPreviewUrl='';$('coverFileName').textContent='Portada cargada y registrada en Drive.';$('coverFile').value='';}
  const pages=[];for(let i=0;i<pageModels.length;i++){const p=pageModels[i];let rid=p.idRecurso;if(p.file){const up=await upload(p.file,id,'IMAGEN_PAGINA','Subiendo ilustración '+(i+1)+' de '+pageModels.length+' a Drive…');rid=up.idRecurso;p.idRecurso=rid;p.imagenUrl=up.url||'';p.imagenFallbackUrl=up.fallbackUrl||'';p.file=null;}pages.push({numeroPagina:i+1,texto:p.texto.trim(),textoAlt:p.textoAlt.trim(),idRecurso:rid||''});}
  editorFeedback('Guardando '+pages.length+' página(s) y verificando recursos…','warn');await api('guardar_paginas',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id,paginas:pages});draftSaved=true;editorDirty=false;$('confirmNative').disabled=false;$('confirmNative').checked=false;updatePublishState();editorFeedback('✓ Borrador guardado correctamente. ID_Cuento: '+id,'ok');await loadLibrary();renderStudio();}
-async function editStory(id){const d=await api('admin_obtener_cuento',{idCuento:id});$('storyId').value=d.idCuento;$('kind').value=d.tipoContenido==='NATIVO'?'NATIVO':'LEGADO';$('kind').disabled=true;$('title').value=d.titulo;if(d.categoria&&!Array.from($('category').options).some(o=>o.value===d.categoria)){const opt=document.createElement('option');opt.value=d.categoria;opt.textContent=d.categoria+' · histórica';$('category').appendChild(opt);}$('category').value=d.categoria;$('authors').value=d.autores;$('authorCatalog').value=catalogs.authors.includes(d.autores)?d.autores:'__new__';const authorIsCustom=!catalogs.authors.includes(d.autores);$('authors').classList.toggle('hidden',!authorIsCustom);$('addAuthorToCombo').classList.toggle('hidden',!authorIsCustom);$('authorRegistrationRow').classList.toggle('active',authorIsCustom);$('description').value=d.descripcion;$('gemini').value=d.enlaceGemini;$('pages').innerHTML='';pageModels=(d.paginas||[]).map(p=>({texto:p.texto||'',textoAlt:p.textoAlt||'',idRecurso:p.idRecurso||'',imagenUrl:p.imagenUrl||'',imagenFallbackUrl:p.imagenFallbackUrl||'',file:null}));if(d.tipoContenido==='NATIVO'&&!pageModels.length)pageModels.push({texto:'',textoAlt:'',idRecurso:'',imagenUrl:'',file:null});activePage=0;$('coverPreview').dataset.savedUrl=d.portadaUrl||'';setDrivePreview($('coverPreview'),d.portadaUrl||'',d.portadaFallbackUrl||'');$('coverPreview').style.display=d.portadaUrl?'block':'none';$('coverPlaceholder').style.display=d.portadaUrl?'none':'block';$('coverFileName').textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.';$('editorHeading').textContent='Editar '+d.tipoContenido+' · '+d.titulo;$('legacyEditorNote').classList.toggle('hidden',d.tipoContenido==='NATIVO');toggleKind();renderStudio();tab('editor');const published=d.estadoContenido==='PUBLICADO';$('saveStory').disabled=published;$('resetEditor').disabled=false;draftSaved=!published;editorDirty=false;$('confirmNative').checked=false;$('confirmNative').disabled=published;updatePublishState();editorFeedback(published?'Este cuento está PUBLICADO y bloqueado para edición en este flujo.':'Borrador cargado. Revisa el contenido y guarda los cambios antes de publicar.','ok');}
+async function editStory(id){
+ if(!id)throw Error('La fila de Biblioteca no contiene ID_Cuento.');
+ if(!Array.isArray(catalogs.categories)||!catalogs.categories.length)await loadCatalogs();
+ editorFeedback('Cargando cuento y recursos editoriales…','warn');
+ const d=await api('admin_obtener_cuento',{idCuento:id});
+ if(!d||String(d.idCuento||'')!==String(id))throw Error('El backend no devolvió el detalle del cuento solicitado.');
+ if(!['NATIVO','LEGADO'].includes(String(d.tipoContenido||'').toUpperCase()))throw Error('Tipo de contenido no reconocido en el detalle.');
+ $('storyId').value=d.idCuento;
+ $('kind').value=String(d.tipoContenido).toUpperCase()==='NATIVO'?'NATIVO':'LEGADO';
+ $('kind').disabled=true;
+ $('title').value=d.titulo||'';
+ if(d.categoria&&!Array.from($('category').options).some(o=>o.value===d.categoria)){const opt=document.createElement('option');opt.value=d.categoria;opt.textContent=d.categoria+' · histórica';$('category').appendChild(opt);}
+ $('category').value=d.categoria||'';
+ $('authors').value=d.autores||'';
+ $('authorCatalog').value=catalogs.authors.includes(d.autores)?d.autores:'__new__';
+ const authorIsCustom=!!d.autores&&!catalogs.authors.includes(d.autores);
+ $('authors').classList.toggle('hidden',!authorIsCustom);
+ $('addAuthorToCombo').classList.toggle('hidden',!authorIsCustom);
+ $('authorRegistrationRow').classList.toggle('active',authorIsCustom);
+ $('description').value=d.descripcion||'';
+ $('gemini').value=d.enlaceGemini||'';
+ $('pages').innerHTML='';
+ pageModels=(d.paginas||[]).map(p=>({texto:p.texto||'',textoAlt:p.textoAlt||'',idRecurso:p.idRecurso||'',imagenUrl:p.imagenUrl||'',imagenFallbackUrl:p.imagenFallbackUrl||'',file:null}));
+ if(d.tipoContenido==='NATIVO'&&!pageModels.length)pageModels.push({texto:'',textoAlt:'',idRecurso:'',imagenUrl:'',imagenFallbackUrl:'',file:null});
+ activePage=0;
+ $('coverPreview').dataset.savedUrl=d.portadaUrl||'';
+ $('coverPreview').dataset.fallback=d.portadaFallbackUrl||'';
+ if(d.portadaUrl)setDrivePreview($('coverPreview'),d.portadaUrl,d.portadaFallbackUrl||'');else{$('coverPreview').removeAttribute('src');$('coverPreview').onerror=null;}
+ $('coverPreview').style.display=d.portadaUrl?'block':'none';
+ $('coverPlaceholder').style.display=d.portadaUrl?'none':'block';
+ $('coverFileName').textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.';
+ $('editorHeading').textContent='Editar '+d.tipoContenido+' · '+d.titulo;
+ $('legacyEditorNote').classList.toggle('hidden',d.tipoContenido==='NATIVO');
+ toggleKind();renderStudio();tab('editor');
+ const published=String(d.estadoContenido||'').toUpperCase()==='PUBLICADO';
+ $('saveStory').disabled=published;$('resetEditor').disabled=false;
+ draftSaved=!published;editorDirty=false;
+ $('confirmNative').checked=false;$('confirmNative').disabled=published;
+ updatePublishState();
+ editorFeedback(published?'Este cuento está PUBLICADO y bloqueado para edición en este flujo.':'Borrador cargado. Revisa el contenido, confirma la revisión y publica cuando esté listo.','ok');
+ return d;
+}
 async function publishNative(){
  const id=String($('storyId').value||'').trim();
  if(!id)throw Error('Guarda primero el borrador: todavía no existe ID_Cuento.');
