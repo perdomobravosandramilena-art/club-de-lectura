@@ -237,6 +237,19 @@
     @media (hover:none) { .header-quick-action { width:auto; min-width:44px; padding:0 10px; } .header-quick-action .quick-label { opacity:1; width:auto; font-size:10px; } }
 
 
+    /* [O2-07.1] Apertura controlada de enlaces LEGADO (Gemini). */
+    .legacy-open-modal { display:none; position:fixed; inset:0; z-index:3200; background:rgba(12,24,48,.72); align-items:center; justify-content:center; padding:1rem; }
+    .legacy-open-modal.active { display:flex; }
+    .legacy-open-panel { width:min(100%,520px); max-height:90vh; overflow:auto; background:#fffdf8; border:2px solid var(--accent-yellow); border-radius:18px; padding:1.5rem; box-shadow:0 18px 50px rgba(0,0,0,.3); }
+    .legacy-open-panel h2 { margin:0 2rem .75rem 0; color:#1e3a8a; font-family:'Caveat',cursive; font-size:2rem; line-height:1.1; }
+    .legacy-open-summary { color:#4b5563; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .legacy-open-actions { display:grid; gap:.7rem; margin-top:1.25rem; }
+    .legacy-open-actions a,.legacy-open-actions button { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.75rem 1rem; border:0; border-radius:10px; font:700 .95rem 'Quicksand',sans-serif; text-align:center; text-decoration:none; cursor:pointer; }
+    .legacy-open-primary { background:#1e3a8a; color:#fff; }
+    .legacy-open-copy { background:#f4c430; color:#252525; }
+    .legacy-open-note { margin:1rem 0 0; padding:.8rem; border-radius:10px; background:#eef3ff; color:#334155; font-size:.85rem; line-height:1.45; }
+    .legacy-open-feedback { min-height:1.3em; margin:.55rem 0 0; color:#176b3a; font-weight:700; text-align:center; }
+    .legacy-open-close { float:right; border:0; background:transparent; color:#555; font-size:1.5rem; cursor:pointer; }
 
     .modal-voto, .modal-socio, .modal-video, .modal-login, .modal-custom-alert {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -577,6 +590,19 @@
   </div>
 
 
+  <div id="legacyOpenModal" class="legacy-open-modal" role="dialog" aria-modal="true" aria-labelledby="legacyOpenTitle" aria-hidden="true">
+    <div class="legacy-open-panel">
+      <button type="button" class="legacy-open-close" aria-label="Cerrar" onclick="cerrarAperturaLegacy()">✕</button>
+      <h2 id="legacyOpenTitle">Abrir cuento en Gemini</h2>
+      <p id="legacyOpenSummary" class="legacy-open-summary"></p>
+      <div class="legacy-open-actions">
+        <a id="legacyOpenLink" class="legacy-open-primary" href="#" target="_blank" rel="noopener noreferrer">🌐 Abrir cuento en Gemini</a>
+        <button id="legacyCopyLink" class="legacy-open-copy" type="button" onclick="copiarEnlaceLegacy()">📋 Copiar enlace para abrir en Safari/Chrome</button>
+      </div>
+      <p class="legacy-open-note">Si tu celular abre la app de Gemini y muestra un error de vínculo, usa “Copiar enlace” y pégalo en una pestaña nueva del navegador.</p>
+      <p id="legacyOpenFeedback" class="legacy-open-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <div id="videoModal" class="modal-video">
     <div class="modal-video-content">
@@ -1473,42 +1499,52 @@
         mostrarAlerta(emisor, 'El enlace de lectura no es válido o no pertenece a Gemini.');
         return;
       }
-      // La apertura ocurre sincrónicamente dentro del gesto original de [Leer].
-      const abiertaEnNuevaPestana = abrirLegadoEnPestana(enlaceSeguro.href);
-      if (abiertaEnNuevaPestana) {
-        setTimeout(() => mostrarInvitacionOpinion(String(cuento.titulo || 'nuestro cuento')), 1500);
-      }
+      abrirModalAperturaLegacy(cuento, enlaceSeguro.href);
     }
 
-    // [O2-07.2] Apertura directa LEGADO en pestaña independiente.
-    // Si el popup es bloqueado, el fallback navega la pestaña actual al cuento.
-    function abrirLegadoEnPestana(url) {
-      let parsed = null;
+    // [O2-07.1] Diálogo de apertura segura para LEGADO; no interviene NATIVO ni votaciones.
+    let enlaceLegacyActual = '';
+    function abrirModalAperturaLegacy(cuento, enlace) {
+      enlaceLegacyActual = enlace;
+      document.getElementById('legacyOpenTitle').textContent = String(cuento.titulo || 'Abrir cuento en Gemini');
+      document.getElementById('legacyOpenSummary').textContent = String(cuento.descripcion || 'Abre este cuento interactivo en Gemini.');
+      const link = document.getElementById('legacyOpenLink');
+      link.href = enlace;
+      link.onclick = () => {
+        cerrarAperturaLegacy();
+        setTimeout(() => mostrarInvitacionOpinion(String(cuento.titulo || 'nuestro cuento')), 1500);
+      };
+      document.getElementById('legacyOpenFeedback').textContent = '';
+      const modal = document.getElementById('legacyOpenModal');
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.getElementById('legacyCopyLink').focus();
+    }
+
+    function cerrarAperturaLegacy() {
+      const modal = document.getElementById('legacyOpenModal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    async function copiarEnlaceLegacy() {
+      const feedback = document.getElementById('legacyOpenFeedback');
       try {
-        parsed = new URL(url);
-        if (
-          parsed.protocol !== 'https:' ||
-          !['gemini.google', 'gemini.google.com', 'share.gemini.google'].includes(parsed.hostname.toLowerCase())
-        ) {
-          throw new Error('URL LEGADO no autorizada');
-        }
-
-        // Debe ejecutarse directamente dentro del evento click de [Leer].
-        const destino = window.open('about:blank', '_blank');
-        if (!destino) throw new Error('El navegador bloqueó la nueva pestaña');
-
-        destino.opener = null;
-        destino.location.replace(parsed.href);
-        return true;
-      } catch (error) {
-        console.warn('Apertura LEGADO en pestaña independiente:', error);
-        if (parsed && parsed.protocol === 'https:' && ['gemini.google', 'gemini.google.com', 'share.gemini.google'].includes(parsed.hostname.toLowerCase())) {
-          // Fallback explícito: prioriza abrir el cuento en la pestaña actual.
-          window.location.assign(parsed.href);
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(enlaceLegacyActual);
         } else {
-          mostrarAlerta(configGlobal.colegio || 'Club de Lectura', 'No fue posible abrir este enlace de lectura.');
+          const auxiliar = document.createElement('textarea');
+          auxiliar.value = enlaceLegacyActual;
+          auxiliar.setAttribute('readonly', '');
+          auxiliar.style.position = 'fixed'; auxiliar.style.opacity = '0';
+          document.body.appendChild(auxiliar); auxiliar.select();
+          const copiado = document.execCommand('copy');
+          auxiliar.remove();
+          if (!copiado) throw new Error('El navegador no permitió copiar el enlace.');
         }
-        return false;
+        feedback.textContent = '✓ Enlace copiado';
+      } catch (error) {
+        feedback.textContent = 'No fue posible copiar automáticamente. Mantén pulsado el enlace para copiarlo.';
       }
     }
 
