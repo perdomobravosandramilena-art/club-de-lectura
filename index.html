@@ -432,6 +432,61 @@
     .native-reader-controls.native-reader-toolbar>button{min-width:90px}
     @media(max-width:600px){.native-reading-options{gap:4px}.native-reading-options button{padding:7px}.native-speed-label{display:none}.native-reader-controls{gap:6px}}
 
+
+    /* AJUSTE QUIRÚRGICO MÓVIL — max-width:768px. Escritorio conserva el layout previo. */
+    .native-options-wrap { display:contents; }
+    .native-options-toggle { display:none; }
+    .mobile-header-actions-slot { display:none; }
+    @media (max-width:768px) {
+      /* Cabecera pública compacta; las acciones secundarias viven dentro del menú M. */
+      header { padding:7px 10px; min-height:60px; height:60px; flex-direction:row; text-align:left; }
+      .header-top { height:44px; min-height:44px; flex-wrap:nowrap; gap:8px; }
+      .header-left { min-width:0; flex:1 1 auto; gap:7px; order:1; }
+      header img { width:36px; height:36px; flex:0 0 36px; }
+      header h1 { min-width:0; max-width:100%; font-size:clamp(1.2rem,5vw,1.65rem); line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .header-subtitle { display:none !important; }
+      .header-quick-actions { display:none; }
+      .header-right-actions { flex:0 0 auto; order:2; gap:5px; margin-left:auto; }
+      .lang-switch { gap:1px; white-space:nowrap; }
+      .lang-option { padding:5px 4px; font-size:.78rem; }
+      .header-login-btn { display:none !important; }
+      .user-profile-menu { flex:0 0 36px; }
+      .avatar-btn { width:36px; height:36px; font-size:.95rem; }
+      .profile-dropdown { top:43px; right:0; width:min(310px,calc(100vw - 20px)); max-height:calc(100dvh - 76px); overflow-y:auto; padding:12px; }
+      .profile-dropdown .mobile-header-actions-slot { display:flex; flex-direction:column; gap:8px; padding:4px 0 10px; }
+      .profile-dropdown .header-quick-actions { display:flex; flex-direction:column; gap:7px; padding:0; width:100%; }
+      .profile-dropdown .header-quick-action { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:40px; height:auto; padding:8px 10px; }
+      .profile-dropdown .header-quick-action .quick-label { display:inline; opacity:1; width:auto; font-size:.88rem; }
+      .profile-dropdown .header-login-btn { display:flex !important; width:100%; min-height:40px; justify-content:center; }
+      .mobile-header-actions-slot .header-login-btn { display:flex !important; }
+
+      /* Visor: cabecera de 44px, una línea y solo título + controles gráficos. */
+      .native-reader-header { min-height:44px; height:44px; flex:0 0 44px; gap:6px; padding:3px 8px; }
+      .native-reader-cover, .native-reader-cover-fallback, .native-reader-heading p { display:none !important; }
+      .native-reader-heading { min-width:0; flex:1 1 auto; }
+      .native-reader-heading h2 { font-size:1.15rem; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal; }
+      .native-reader-icon-btn { min-width:36px; width:36px; min-height:36px; height:36px; padding:4px; flex:0 0 36px; border-radius:8px; }
+      .native-reader-page { min-height:0; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:7px; padding:8px 10px; overflow:hidden; }
+      .native-reader-page img.native-page-image { width:100%; height:auto; min-height:0; max-height:34dvh; flex:0 1 auto; object-fit:contain; }
+      .native-reader-text { width:100%; flex:1 1 0; min-height:0; max-height:none; font-size:clamp(.82rem,3.5vw,1.02rem); line-height:1.4; overflow-y:auto; }
+      .native-reader-controls.native-reader-toolbar { position:relative; flex:0 0 auto; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:4px; padding:5px 7px; min-height:48px; }
+      .native-reader-controls.native-reader-toolbar > button { min-width:0; min-height:36px; width:36px; height:36px; flex:0 0 36px; padding:0; border-radius:8px; font-size:0; line-height:1; }
+      .native-reader-controls.native-reader-toolbar > button::before { font-size:17px; }
+      #nativePrevBtn::before { content:"◀"; }
+      #nativeNextBtn::before { content:"▶"; }
+      #nativeSpeakBtn::before { content:attr(data-mobile-icon); }
+      #nativePauseBtn::before { content:attr(data-mobile-icon); }
+      #nativeStopBtn::before { content:"⏹"; }
+      .native-page-count { min-width:42px; flex:0 0 42px; font-size:.82rem; }
+      .native-options-wrap { position:relative; display:block; flex:0 0 36px; order:7; }
+      .native-options-toggle { display:block; width:36px; height:36px; min-height:36px; padding:0; border:0; border-radius:8px; background:#1e3a8a; color:#fff; font:700 .85rem 'Quicksand',sans-serif; }
+      .native-reading-options { display:none; position:absolute; right:0; bottom:calc(100% + 8px); z-index:5; width:min(320px,calc(100vw - 20px)); padding:9px; gap:6px; justify-content:center; flex-wrap:wrap; background:#fff; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.2); }
+      .native-options-wrap.open .native-reading-options { display:flex; }
+      .native-reading-options button, .native-reading-options select { min-height:36px; padding:7px 9px; }
+      .native-reading-options .native-speed-label { display:inline; font-size:.76rem; }
+      .native-reader-status { min-height:0; max-height:20px; overflow:hidden; padding:0 8px 3px; font-size:.68rem; line-height:1.2; }
+    }
+
 </style>
 </head>
 <body>
@@ -443,6 +498,7 @@
         <h1 id="headerTitle">¡Metidos en el Cuento!</h1>
       </div>
       <!-- [HITO BLACES: HEADER_QUICK_ACTIONS] Acciones globales en la barra superior; sin flotantes inferiores. -->
+      <div id="mobileQuickActionsHome" hidden></div>
       <div class="header-quick-actions" aria-label="Acciones del Club">
         <button type="button" class="header-quick-action video-quick-action" onclick="abrirModalVideo()" title="Ver Presentación" aria-label="Ver Presentación"><span class="quick-icon">🎥</span><span class="quick-label" data-i18n="ver_pres">Ver Presentación</span></button>
         <a id="whatsappBtn" href="#" class="header-quick-action whatsapp-quick-action" target="_blank" rel="noopener" title="Charla con Nosotros" aria-label="Charla con Nosotros"><span class="quick-icon">💬</span><span class="quick-label" data-i18n="charla">Charla con Nosotros</span></a>
@@ -453,6 +509,7 @@
           <span aria-hidden="true">|</span>
           <button type="button" class="lang-option" data-lang="en" aria-pressed="false" onclick="cambiarIdioma('en')">EN</button>
         </div>
+        <span id="mobileLoginHome" hidden></span>
         <button id="headerLoginBtn" class="header-login-btn" onclick="abrirModalLogin()">
           🔑 <span data-i18n="ingresar">Ingresar (Socio)</span>
         </button>
@@ -464,6 +521,7 @@
             <hr>
             <a class="dropdown-link" onclick="abrirModalSocio()">✨ <span data-i18n="registro_vip">Regístrate - Círculo VIP</span></a>
             <hr>
+            <div id="mobileHeaderActionsSlot" class="mobile-header-actions-slot"></div>
             <div id="menuItemsContainer"></div>
           </div>
         </div>
@@ -690,20 +748,23 @@
         <div class="native-reader-text" id="nativeReaderText" aria-live="polite">Cargando cuento…</div>
       </main>
       <div class="native-reader-controls native-reader-toolbar">
-        <div class="native-reading-options" aria-label="Opciones de lectura">
+        <div class="native-options-wrap">
+          <button type="button" id="nativeOptionsToggle" class="native-options-toggle" aria-label="Abrir opciones de lectura" aria-expanded="false" aria-controls="nativeReadingOptions">Aa</button>
+          <div class="native-reading-options" id="nativeReadingOptions" aria-label="Opciones de lectura">
           <button type="button" id="nativeThemeDay" aria-label="Tema día" title="Día">☀️</button>
           <button type="button" id="nativeThemeSepia" aria-label="Tema sepia" title="Sepia">📜</button>
           <button type="button" id="nativeThemeNight" aria-label="Tema noche" title="Noche">🌙</button>
           <button type="button" id="nativeFontDown" aria-label="Reducir letra">A−</button>
           <button type="button" id="nativeFontUp" aria-label="Aumentar letra">A+</button>
           <label class="native-speed-label" for="nativeSpeed">Velocidad</label><select id="nativeSpeed" aria-label="Velocidad de narración"><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option></select>
+          </div>
         </div>
-        <button type="button" id="nativePrevBtn" onclick="accionAnteriorNativa()">✕ Salir</button>
+        <button type="button" id="nativePrevBtn" aria-label="Página anterior o salir" onclick="accionAnteriorNativa()">✕ Salir</button>
         <span class="native-page-count" id="nativePageCount" aria-live="polite">0/0</span>
-        <button type="button" class="voice-btn" id="nativeSpeakBtn" onclick="narrarPaginaNativa()">🔊 Escuchar todo</button>
-        <button type="button" id="nativePauseBtn" onclick="pausarNarracionNativa()" hidden>⏸ Pausar</button>
-        <button type="button" id="nativeStopBtn" onclick="detenerNarracionNativa()" hidden>⏹ Detener</button>
-        <button type="button" id="nativeNextBtn" onclick="accionSiguienteNativa()">✓ Finalizar</button>
+        <button type="button" class="voice-btn" id="nativeSpeakBtn" aria-label="Narrar cuento" data-mobile-icon="🔊" onclick="narrarPaginaNativa()">🔊 Escuchar todo</button>
+        <button type="button" id="nativePauseBtn" aria-label="Pausar narración" data-mobile-icon="⏸" onclick="pausarNarracionNativa()" hidden>⏸ Pausar</button>
+        <button type="button" id="nativeStopBtn" aria-label="Detener narración" data-mobile-icon="⏹" onclick="detenerNarracionNativa()" hidden>⏹ Detener</button>
+        <button type="button" id="nativeNextBtn" aria-label="Página siguiente o finalizar" onclick="accionSiguienteNativa()">✓ Finalizar</button>
       </div>
       <div class="native-reader-status" id="nativeReaderStatus" role="status"></div>
     </div>
@@ -893,9 +954,9 @@
       if (!mapInstance) {
         mapInstance = L.map('mapaComunidades').setView([4.5709, -74.2973], 6);
         L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
           subdomains: 'abcd',
-          maxZoom: 20,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          maxZoom: 19
         }).addTo(mapInstance);
         marcadoresLayer = L.layerGroup().addTo(mapInstance);
       }
@@ -1518,7 +1579,7 @@
     // [HITO BLACES: VISOR_NATIVO_O2_05_2]
     function ajustarTextoNativo(){
       const el=document.getElementById('nativeReaderText'); if(!el)return;
-      const mobile=window.matchMedia('(max-width:700px)').matches;
+      const mobile=window.matchMedia('(max-width:768px)').matches;
       let size=mobile?16:20; const min=mobile?12:14;
       el.style.fontSize=size+'px';
       while(size>min && el.scrollHeight>el.clientHeight+2){size-=1;el.style.fontSize=size+'px';}
@@ -1529,7 +1590,12 @@
       const prev=document.getElementById('nativePrevBtn'),next=document.getElementById('nativeNextBtn');
       prev.textContent=paginaNativaActual===0?'✕ Salir':'← Anterior'; prev.disabled=false;
       next.textContent=last?'✓ Finalizar':'Siguiente →'; next.disabled=false;
-      document.getElementById('nativeSpeakBtn').textContent=nativeVoiceAuto?'🔊 Narrando…':'🔊 Escuchar todo';
+      prev.setAttribute('aria-label',paginaNativaActual===0?'Salir del visor':'Página anterior');
+      next.setAttribute('aria-label',last?'Finalizar lectura':'Página siguiente');
+      const speak=document.getElementById('nativeSpeakBtn');
+      speak.textContent=nativeVoiceAuto?'🔊 Narrando…':'🔊 Escuchar todo';
+      speak.dataset.mobileIcon='🔊';
+      speak.setAttribute('aria-label',nativeVoiceAuto?'Narración en curso':'Iniciar narración');
       document.getElementById('nativePauseBtn').hidden=!nativeVoiceAuto;
       document.getElementById('nativeStopBtn').hidden=!nativeVoiceAuto;
     }
@@ -1573,8 +1639,8 @@
       utterance.onerror=()=>{if(speechUtteranceActual!==utterance)return;speechUtteranceActual=null;nativeVoiceAuto=false;actualizarControlesNativos();document.getElementById('nativeReaderStatus').textContent='La narración se detuvo o no pudo completarse.';};
       window.speechSynthesis.speak(utterance);
     }
-    function pausarNarracionNativa(){if(!('speechSynthesis' in window)||!nativeVoiceAuto)return;if(nativeVoicePaused){nativeVoicePaused=false;window.speechSynthesis.resume();document.getElementById('nativePauseBtn').textContent='⏸ Pausar';if(!speechUtteranceActual&&!nativeVoiceTimer){nativeVoiceTimer=setTimeout(()=>{nativeVoiceTimer=null;if(!nativeVoiceAuto||nativeVoicePaused)return;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');nativeTransitionTimer=setTimeout(()=>{nativeTransitionTimer=null;page.classList.remove('native-page-transition');if(!nativeVoiceAuto||nativeVoicePaused)return;paginaNativaActual++;pintarPaginaNativa(true);narrarPaginaNativa(true);},260);},1500);}}else{nativeVoicePaused=true;window.speechSynthesis.pause();if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;document.getElementById('nativeReaderPage').classList.remove('native-page-transition');}document.getElementById('nativePauseBtn').textContent='▶ Reanudar';}}
-    function detenerNarracionNativa(){nativeVoiceAuto=false;nativeVoicePaused=false;if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;}if('speechSynthesis' in window)window.speechSynthesis.cancel();speechUtteranceActual=null;const pause=document.getElementById('nativePauseBtn'),stop=document.getElementById('nativeStopBtn');if(pause){pause.hidden=true;pause.textContent='⏸ Pausar';}if(stop)stop.hidden=true;const speak=document.getElementById('nativeSpeakBtn');if(speak)speak.textContent='🔊 Escuchar todo';}
+    function pausarNarracionNativa(){if(!('speechSynthesis' in window)||!nativeVoiceAuto)return;if(nativeVoicePaused){nativeVoicePaused=false;window.speechSynthesis.resume();document.getElementById('nativePauseBtn').textContent='⏸ Pausar';document.getElementById('nativePauseBtn').dataset.mobileIcon='⏸';document.getElementById('nativePauseBtn').setAttribute('aria-label','Pausar narración');if(!speechUtteranceActual&&!nativeVoiceTimer){nativeVoiceTimer=setTimeout(()=>{nativeVoiceTimer=null;if(!nativeVoiceAuto||nativeVoicePaused)return;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');nativeTransitionTimer=setTimeout(()=>{nativeTransitionTimer=null;page.classList.remove('native-page-transition');if(!nativeVoiceAuto||nativeVoicePaused)return;paginaNativaActual++;pintarPaginaNativa(true);narrarPaginaNativa(true);},260);},1500);}}else{nativeVoicePaused=true;window.speechSynthesis.pause();if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;document.getElementById('nativeReaderPage').classList.remove('native-page-transition');}document.getElementById('nativePauseBtn').textContent='▶ Reanudar';document.getElementById('nativePauseBtn').dataset.mobileIcon='▶';document.getElementById('nativePauseBtn').setAttribute('aria-label','Reanudar narración');}}
+    function detenerNarracionNativa(){nativeVoiceAuto=false;nativeVoicePaused=false;if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;}if('speechSynthesis' in window)window.speechSynthesis.cancel();speechUtteranceActual=null;const pause=document.getElementById('nativePauseBtn'),stop=document.getElementById('nativeStopBtn');if(pause){pause.hidden=true;pause.textContent='⏸ Pausar';pause.dataset.mobileIcon='⏸';pause.setAttribute('aria-label','Pausar narración');}if(stop)stop.hidden=true;const speak=document.getElementById('nativeSpeakBtn');if(speak)speak.textContent='🔊 Escuchar todo';}
 
     // [HITO BLACES: PRESENTATION_MODE]
     async function alternarPresentacionNativa() {
@@ -1747,6 +1813,50 @@
       page.addEventListener('touchend',e=>{if(!startX||!e.changedTouches||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;startX=0;startY=0;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)accionSiguienteNativa();else cambiarPaginaNativa(-1);}},{passive:true});
       setTheme('day');
     })();
+
+    // AJUSTE MÓVIL: mover acciones secundarias al menú M sin alterar el DOM de escritorio.
+    (function setupResponsiveHeaderAndReaderOptions(){
+      const quick=document.querySelector('.header-quick-actions');
+      const login=document.getElementById('headerLoginBtn');
+      const slot=document.getElementById('mobileHeaderActionsSlot');
+      const quickHome=document.getElementById('mobileQuickActionsHome');
+      const loginHome=document.getElementById('mobileLoginHome');
+      const menu=document.getElementById('profileDropdown');
+      const toggle=document.getElementById('nativeOptionsToggle');
+      const optionsWrap=document.querySelector('.native-options-wrap');
+      const mq=window.matchMedia('(max-width:768px)');
+      function placeHeaderActions(){
+        if(!quick||!login||!slot||!quickHome||!loginHome)return;
+        if(mq.matches){
+          if(quick.parentElement!==slot)slot.appendChild(quick);
+          if(login.parentElement!==slot)slot.appendChild(login);
+        }else{
+          if(quick.parentElement!==quickHome)quickHome.appendChild(quick);
+          if(login.parentElement!==loginHome)loginHome.appendChild(login);
+          const headerTop=document.querySelector('.header-top');
+          const right=document.querySelector('.header-right-actions');
+          if(headerTop&&right&&quickHome.parentElement===headerTop)headerTop.insertBefore(quick, right);
+          if(right&&loginHome.parentElement===right)right.insertBefore(login, right.querySelector('.user-profile-menu'));
+        }
+      }
+      placeHeaderActions();
+      if(mq.addEventListener)mq.addEventListener('change',placeHeaderActions);
+      else if(mq.addListener)mq.addListener(placeHeaderActions);
+      toggle?.addEventListener('click',()=>{
+        if(!optionsWrap)return;
+        const open=optionsWrap.classList.toggle('open');
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.setAttribute('aria-label',open?'Cerrar opciones de lectura':'Abrir opciones de lectura');
+      });
+      document.addEventListener('click',event=>{
+        if(!optionsWrap||!optionsWrap.classList.contains('open'))return;
+        if(!optionsWrap.contains(event.target)){optionsWrap.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&optionsWrap){optionsWrap.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}
+      });
+    })();
+
     cargarDatos();
   </script>
 </body>
