@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Consola Administrativa v1.1.1 · ¡Metidos en el Cuento!</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"><title>Consola Administrativa v1.1.1 · ¡Metidos en el Cuento!</title>
 <style>
-:root{--ink:#25312d;--muted:#66736d;--paper:#f5f7f4;--card:#fff;--line:#dce3dc;--green:#315d49;--green2:#e9f1eb;--gold:#c39b52;--red:#a33d35;--amber:#8a5a13;--shadow:0 12px 32px rgba(27,48,37,.07)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}header{background:linear-gradient(125deg,#244d3c,#3f7057);color:white;padding:25px 18px}header .wrap,main{max-width:1160px;margin:auto}header .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}h1{font-size:clamp(25px,4vw,35px);margin:6px 0}header p{margin:0;color:#e1eee5}.micro{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e2d3ac;margin-top:13px}main{padding:20px 16px 42px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.panel h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-weight:650;font-size:13px}.hint,.muted{color:var(--muted);font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5cc;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit;min-width:0}.field textarea{resize:vertical;min-height:76px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:150px}.btn{border:0;border-radius:9px;padding:10px 14px;font:650 13px system-ui;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#edf1ed;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff1ef;color:#8e302a;border:1px solid #e9c7c2}.btn:disabled{opacity:.5;cursor:not-allowed}.status{padding:11px;border-radius:9px;background:#f6f8f6;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:12px}.status.ok{background:#eff7f0;border-color:#b8d5c0}.status.warn{background:#fff8e9;border-color:#e5d2a9}.status.err{background:#fff2f0;border-color:#e5c1bd}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-weight:650;cursor:pointer}.tab[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.hidden{display:none!important}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{background:#f9fbf9;border:1px solid var(--line);border-radius:12px;padding:13px}.kpi strong{font-size:25px;display:block;color:var(--green);line-height:1.2}.kpi span{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.scroll{overflow:auto}.story{border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.story .meta{min-width:0}.story b{display:block}.pill{display:inline-block;background:var(--green2);color:var(--green);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted)}.pages{border:1px dashed #b8c7bb;padding:12px;border-radius:10px;margin:10px 0}.pagecard{background:#fafcf9;border:1px solid var(--line);padding:10px;border-radius:10px;margin:8px 0}.pagecard textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.pagecard input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;margin:4px 0}.small{font-size:11px}@media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.story{align-items:flex-start;flex-direction:column}header{padding:21px 16px}}
+:root{--ink:#25312d;--muted:#66736d;--paper:#f5f7f4;--card:#fff;--line:#dce3dc;--green:#315d49;--green2:#e9f1eb;--gold:#c39b52;--red:#a33d35;--amber:#8a5a13;--shadow:0 12px 32px rgba(27,48,37,.07)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}header{background:linear-gradient(125deg,#244d3c,#3f7057);color:white;padding:25px 18px}header .wrap,main{width:100%;max-width:none;margin:0}header .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}h1{font-size:clamp(25px,4vw,35px);margin:6px 0}header p{margin:0;color:#e1eee5}.micro{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e2d3ac;margin-top:13px}main{padding:20px 16px 42px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.panel h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-weight:650;font-size:13px}.hint,.muted{color:var(--muted);font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5cc;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit;min-width:0}.field textarea{resize:vertical;min-height:76px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:150px}.btn{border:0;border-radius:9px;padding:10px 14px;font:650 13px system-ui;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#edf1ed;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff1ef;color:#8e302a;border:1px solid #e9c7c2}.btn:disabled{opacity:.5;cursor:not-allowed}.status{padding:11px;border-radius:9px;background:#f6f8f6;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:12px}.status.ok{background:#eff7f0;border-color:#b8d5c0}.status.warn{background:#fff8e9;border-color:#e5d2a9}.status.err{background:#fff2f0;border-color:#e5c1bd}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-weight:650;cursor:pointer}.tab[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.hidden{display:none!important}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{background:#f9fbf9;border:1px solid var(--line);border-radius:12px;padding:13px}.kpi strong{font-size:25px;display:block;color:var(--green);line-height:1.2}.kpi span{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.scroll{overflow:auto}.story{border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.story .meta{min-width:0}.story b{display:block}.pill{display:inline-block;background:var(--green2);color:var(--green);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted)}.pages{border:1px dashed #b8c7bb;padding:12px;border-radius:10px;margin:10px 0}.pagecard{background:#fafcf9;border:1px solid var(--line);padding:10px;border-radius:10px;margin:8px 0}.pagecard textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.pagecard input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;margin:4px 0}.small{font-size:11px}@media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.story{align-items:flex-start;flex-direction:column}header{padding:21px 16px}}
 
 /* [HITO BLACES: EDITORIAL_STUDIO_TABS] Estudio editorial de una sola página visible. */
-.eyebrow-dark{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--gold)}.editor-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.editor-heading-row h2{margin:3px 0}.draft-id{font:600 11px ui-monospace,monospace;color:var(--green);background:var(--green2);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere;max-width:44%;}.editor-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.editor-meta-grid .field{margin:7px 0}.description-field{margin:4px 0 10px}.description-field textarea{min-height:48px}.native-studio{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#f8faf7}.page-tabs{display:flex;align-items:center;gap:7px;padding:9px;background:#edf2ed;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}.page-tab{flex:0 0 auto;border:1px solid #cbd7cd;background:white;color:var(--ink);border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}.page-tab.active{background:var(--green);color:#fff;border-color:var(--green)}.page-tab.add-page-tab{border-style:dashed;color:var(--green)}.studio-stage{padding:14px;min-height:340px}.cover-editor,.page-editor{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;align-items:stretch}.book-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:320px;background:white;border:1px solid #d5ddd5;border-radius:11px;overflow:hidden;box-shadow:0 7px 18px rgba(32,54,40,.08)}.book-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;background:linear-gradient(145deg,#e9efe9,#dbe6dc);color:#6d8373;text-align:center;font-size:19px;font-weight:700}.book-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f7f3}.book-art img[src=""]{display:none}.book-art span{position:relative;pointer-events:none;line-height:1.6}.book-copy{padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:13px;background:linear-gradient(90deg,#fff,#fbfcfa)}.book-kicker{font-size:9px;letter-spacing:.17em;color:var(--gold);font-weight:800}.book-copy h3{font:700 clamp(22px,3vw,34px)/1.15 Georgia,serif;color:var(--green);margin:0}.book-copy p{font-size:13px;color:var(--muted);margin:0}.book-copy small{font-size:11px;color:var(--muted)}.page-preview-text{font:16px/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;color:#34443a}.page-form-fields{display:flex;flex-direction:column;gap:7px;min-width:0}.page-form-fields h3,.studio-fields h3{margin:0 0 4px}.page-form-fields label{font-size:12px;font-weight:700}.page-form-fields textarea{min-height:100px;resize:vertical;border:1px solid #cbd5cc;border-radius:8px;padding:9px;font:inherit;width:100%}.page-form-fields input:not([type=file]){width:100%;border:1px solid #cbd5cc;border-radius:8px;padding:9px;font:inherit}.studio-field-head{justify-content:space-between}.studio-field-head>*{flex:0 1 auto;min-width:0}.file-drop{border:1px dashed #9caf9f;border-radius:10px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;color:var(--green);cursor:pointer;text-align:center}.file-drop span{font-size:24px}.file-drop small{font-size:10px;color:var(--muted)}#coverFile,#pageFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.compact-drop{padding:9px;flex-direction:row;flex-wrap:wrap}.compact-drop span{font-size:18px}.compact-drop small{width:100%}.studio-footnote{padding:9px 13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);background:#fff}.legacy-editor-note{padding:10px;background:#f7f4ec;border-radius:9px;font-size:12px}.editor-dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1600;padding:0 12px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(25,45,33,.13);backdrop-filter:blur(12px)}.editor-dock.active{display:block}.editor-dock-inner{max-width:1160px;margin:auto}.editor-feedback{padding:8px 11px;margin:8px 0;border-radius:9px;background:#f3f6f3;border:1px solid var(--line);font-size:12px;line-height:1.35;min-height:35px}.editor-feedback.ok{background:#eff7f0;border-color:#b8d5c0;color:#28543b}.editor-feedback.warn{background:#fff8e9;border-color:#e5d2a9;color:#76500e}.editor-feedback.err{background:#fff2f0;border-color:#e5c1bd;color:#8b302b}.editor-dock-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.editor-confirm{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:650;max-width:330px}.editor-confirm input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}.editor-actions{display:flex;align-items:center;gap:8px}.editor-actions .btn{white-space:nowrap;min-width:0}.publish-btn{background:#dcebe0;color:#244b36;border:1px solid #a8c5b1}.publish-btn:disabled{background:#eef1ee;color:#87918a;border-color:#dce3dc;opacity:1;cursor:not-allowed}.small-btn{padding:7px 9px}
+.eyebrow-dark{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--gold)}.editor-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.editor-heading-row h2{margin:3px 0}.draft-id{font:600 11px ui-monospace,monospace;color:var(--green);background:var(--green2);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere;max-width:44%;}.editor-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.editor-meta-grid .field{margin:7px 0}.description-field{margin:4px 0 10px}.description-field textarea{min-height:48px}.native-studio{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#f8faf7}.page-tabs{display:flex;align-items:center;gap:7px;padding:9px;background:#edf2ed;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}.page-tab{flex:0 0 auto;border:1px solid #cbd7cd;background:white;color:var(--ink);border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}.page-tab.active{background:var(--green);color:#fff;border-color:var(--green)}.page-tab.add-page-tab{border-style:dashed;color:var(--green)}.studio-stage{padding:14px;min-height:340px}.cover-editor,.page-editor{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;align-items:stretch}.book-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:320px;background:white;border:1px solid #d5ddd5;border-radius:11px;overflow:hidden;box-shadow:0 7px 18px rgba(32,54,40,.08)}.book-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;background:linear-gradient(145deg,#e9efe9,#dbe6dc);color:#6d8373;text-align:center;font-size:19px;font-weight:700}.book-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f7f3}.book-art img[src=""]{display:none}.book-art span{position:relative;pointer-events:none;line-height:1.6}.book-copy{padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:13px;background:linear-gradient(90deg,#fff,#fbfcfa)}.book-kicker{font-size:9px;letter-spacing:.17em;color:var(--gold);font-weight:800}.book-copy h3{font:700 clamp(22px,3vw,34px)/1.15 Georgia,serif;color:var(--green);margin:0}.book-copy p{font-size:13px;color:var(--muted);margin:0}.book-copy small{font-size:11px;color:var(--muted)}.page-preview-text{font:16px/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;color:#34443a}.page-form-fields{display:flex;flex-direction:column;gap:7px;min-width:0}.page-form-fields h3,.studio-fields h3{margin:0 0 4px}.page-form-fields label{font-size:12px;font-weight:700}.page-form-fields textarea{min-height:100px;resize:vertical;border:1px solid #cbd5cc;border-radius:8px;padding:9px;font:inherit;width:100%}.page-form-fields input:not([type=file]){width:100%;border:1px solid #cbd5cc;border-radius:8px;padding:9px;font:inherit}.studio-field-head{justify-content:space-between}.studio-field-head>*{flex:0 1 auto;min-width:0}.file-drop{border:1px dashed #9caf9f;border-radius:10px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;color:var(--green);cursor:pointer;text-align:center}.file-drop span{font-size:24px}.file-drop small{font-size:10px;color:var(--muted)}#coverFile,#pageFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.compact-drop{padding:9px;flex-direction:row;flex-wrap:wrap}.compact-drop span{font-size:18px}.compact-drop small{width:100%}.studio-footnote{padding:9px 13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);background:#fff}.legacy-editor-note{padding:10px;background:#f7f4ec;border-radius:9px;font-size:12px}.editor-dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1600;padding:0 12px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(25,45,33,.13);backdrop-filter:blur(12px)}.editor-dock.active{display:block}.editor-dock-inner{max-width:none;width:100%;margin:0 auto}.editor-feedback{padding:8px 11px;margin:8px 0;border-radius:9px;background:#f3f6f3;border:1px solid var(--line);font-size:12px;line-height:1.35;min-height:35px}.editor-feedback.ok{background:#eff7f0;border-color:#b8d5c0;color:#28543b}.editor-feedback.warn{background:#fff8e9;border-color:#e5d2a9;color:#76500e}.editor-feedback.err{background:#fff2f0;border-color:#e5c1bd;color:#8b302b}.editor-dock-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.editor-confirm{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:650;max-width:330px}.editor-confirm input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}.editor-actions{display:flex;align-items:center;gap:8px}.editor-actions .btn{white-space:nowrap;min-width:0}.publish-btn{background:#dcebe0;color:#244b36;border:1px solid #a8c5b1}.publish-btn:disabled{background:#eef1ee;color:#87918a;border-color:#dce3dc;opacity:1;cursor:not-allowed}.small-btn{padding:7px 9px}
 /* [HITO BLACES: ADMIN_COMPACT_SESSION] */
-.admin-topbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.session-chip{display:none;align-items:center;gap:8px;background:#e9f1eb;color:#244b36;border:1px solid #b8d5c0;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.session-chip.active{display:inline-flex}#connection.compact-hidden{display:none!important}.admin-header{padding:12px 18px!important}.admin-header h1{font-size:clamp(21px,3vw,29px);margin:2px 0}.admin-header p{font-size:12px}.admin-nav{position:sticky;top:0;z-index:120;background:rgba(245,247,244,.96);padding:7px 0;margin:0 0 8px;backdrop-filter:blur(10px)}.field.invalid input,.field.invalid select,.field.invalid textarea{border:2px solid #b33d35!important;box-shadow:0 0 0 3px rgba(179,61,53,.12)}.page-number-stamp{position:absolute;right:12px;bottom:10px;font-size:10px;color:#6b756d;background:rgba(255,255,255,.86);padding:3px 7px;border-radius:99px}.book-art{position:relative}.compact-drop{padding:8px}.editor-panel{padding-bottom:18px}body.editor-dock-open{padding-bottom:128px}
+.admin-topbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.session-chip{display:none;align-items:center;gap:8px;background:#e9f1eb;color:#244b36;border:1px solid #b8d5c0;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.session-chip.active{display:inline-flex}#connection.compact-hidden{display:none!important}.ui-icon{display:inline-block;width:17px;height:17px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.ui-icon-lg{width:25px;height:25px;vertical-align:middle}.ui-icon-placeholder{width:40px;height:40px;opacity:.62;vertical-align:middle}.file-drop>span{display:flex;align-items:center;justify-content:center}
+.admin-header{padding:12px 18px!important}.admin-header h1{font-size:clamp(21px,3vw,29px);margin:2px 0}.admin-header p{font-size:12px}.admin-nav{position:sticky;top:0;z-index:120;background:rgba(245,247,244,.96);padding:7px 0;margin:0 0 8px;backdrop-filter:blur(10px)}.field.invalid input,.field.invalid select,.field.invalid textarea{border:2px solid #b33d35!important;box-shadow:0 0 0 3px rgba(179,61,53,.12)}.page-number-stamp{position:absolute;right:12px;bottom:10px;font-size:10px;color:#6b756d;background:rgba(255,255,255,.86);padding:3px 7px;border-radius:99px}.book-art{position:relative}.compact-drop{padding:8px}.editor-panel{padding-bottom:18px}body.editor-dock-open{padding-bottom:128px}
 @media(max-width:900px){.editor-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover-editor,.page-editor{grid-template-columns:1fr 1fr;gap:10px}.book-preview{min-height:280px}.book-art{min-height:260px}}
 @media(max-width:650px){.editor-heading-row{display:block}.draft-id{display:inline-block;max-width:100%;margin:6px 0}.editor-meta-grid{grid-template-columns:1fr 1fr;gap:7px}.editor-meta-grid .field{margin:4px 0}.studio-stage{padding:8px;min-height:0}.cover-editor,.page-editor{grid-template-columns:1fr}.book-preview{min-height:230px}.book-art{min-height:220px}.book-copy{padding:14px}.page-preview-text{max-height:130px}.editor-dock{padding-left:8px;padding-right:8px}.editor-dock-row{align-items:stretch;flex-direction:column;gap:7px}.editor-confirm{max-width:none}.editor-actions{display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:5px}.editor-actions .btn{font-size:10px;padding:10px 5px;white-space:normal;line-height:1.12;min-height:42px}.editor-feedback{margin:6px 0;padding:7px 9px}.editor-panel{margin-bottom:8px}body.editor-dock-open{padding-bottom:170px}}
 
@@ -39,96 +40,826 @@
 @media(max-width:900px){.editor-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.author-registration-row{grid-template-columns:minmax(180px,1fr) auto}}
 @media(max-width:650px){.editor-meta-grid{grid-template-columns:1fr 1fr}.author-registration-row{grid-template-columns:minmax(0,1fr) auto}.editor-confirm{white-space:normal}.editor-confirm span{white-space:normal;line-height:1.25}}
 
-.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}.library-card{background:#fff;border:1px solid #e7e4dc;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #17221a0b;display:flex;flex-direction:column}.library-cover{height:150px;background:#f1efe8;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px}.library-cover img{width:100%;height:100%;object-fit:cover}.library-card-body{padding:14px;display:flex;flex:1;flex-direction:column;gap:8px}.library-card .library-title{font-size:17px;font-weight:700}.library-card .library-summary{font-size:13px;color:#656b63;line-height:1.45;flex:1}.library-badges{display:flex;gap:6px;flex-wrap:wrap}.library-badges span{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1f0eb}.library-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.legacy-editor-tools{padding:14px;border:1px dashed #c8c2b2;border-radius:14px;margin:12px 0;background:#fbfaf6}.legacy-editor-tools h3{margin:0 0 8px}
-</style></head><body>
-<header class="admin-header"><div class="wrap admin-header-wrap"><div class="admin-brand"><h1>¡Metidos en el Cuento!</h1><div class="admin-brand-subtitle">BlaCes Project Technologies · Estudio Editorial</div></div><div class="admin-header-right"><div class="admin-topbar"><button class="btn secondary small-btn editorial-create-btn" id="createNativeTop" type="button">＋ Crear NATIVO</button><button class="btn secondary small-btn editorial-create-btn" id="createLegacyTop" type="button">＋ Crear LEGADO</button><span id="activeSessionChip" class="session-chip">● Sesión activa</span><button class="btn secondary small-btn" id="headerLogout" type="button" style="display:none">Cerrar sesión</button></div><nav class="tabs admin-nav" aria-label="Secciones administrativas"><button class="tab" data-tab="dashboard" aria-selected="true">Tablero ejecutivo</button><button class="tab" data-tab="library" aria-selected="false">Biblioteca y edición</button><button class="tab" data-tab="editor" aria-selected="false">Crear / Editar cuento</button></nav></div></div></header>
-<main>
-<section class="panel" id="connection"><h2>Conexión segura · Producción</h2><div class="grid"><div class="field"><label for="endpoint">URL Web App Producción (/exec)</label><input id="endpoint" type="url" placeholder="Pegar URL Web App de Producción" autocomplete="url"><span class="hint">Usa exclusivamente la implementación Web App de Producción autorizada.</span></div><div class="field"><label for="token">Token administrativo</label><input id="token" type="password" autocomplete="off" placeholder="ADMIN_PUBLISH_TOKEN"><span class="hint">Se conserva solo en sessionStorage de esta pestaña. El servidor valida cada operación.</span></div></div><div class="row"><button class="btn primary" id="connect">Conectar y cargar datos</button><button class="btn secondary" id="logout">Cerrar sesión y borrar token</button><span class="muted" id="sessionState">Sesión no iniciada</span></div><div id="status" class="status" role="status" aria-live="polite">Configura la URL /exec de Producción e ingresa el token administrativo para conectar.</div></section>
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}.library-card{background:#fff;border:1px solid #e7e4dc;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #17221a0b;display:flex;flex-direction:column}.library-cover{height:104px;min-height:104px;background:#f1efe8;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px}.library-cover img{width:100%;height:100%;object-fit:cover}.library-card-body{padding:10px;display:flex;flex:1;flex-direction:column;gap:8px}.library-card .library-title{font-size:17px;font-weight:700}.library-card .library-summary{font-size:12px;color:#656b63;line-height:1.45;flex:1}.library-badges{display:flex;gap:6px;flex-wrap:wrap}.library-badges span{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1f0eb}.library-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.library-actions .btn{min-height:34px;padding:6px 9px;font-size:12px}.legacy-editor-tools{padding:14px;border:1px dashed #c8c2b2;border-radius:14px;margin:12px 0;background:#fbfaf6}.legacy-editor-tools h3{margin:0 0 8px}
 
-<section id="dashboard" class="panel"><div class="row"><h2 style="flex:1">Tablero Ejecutivo</h2><button class="btn secondary" id="refreshMetrics">Actualizar indicadores</button></div><div class="kpis" id="kpis"><div class="kpi"><strong>—</strong><span>Cuentos</span></div><div class="kpi"><strong>—</strong><span>Aperturas / lecturas iniciadas</span></div><div class="kpi"><strong>—</strong><span>Socios registrados</span></div><div class="kpi"><strong>—</strong><span>Comentarios</span></div></div><div class="grid" style="margin-top:14px"><div><h3>Calificaciones registradas</h3><div id="ratings" class="muted">Conecta para consultar.</div></div><div><h3>Accesos por dispositivo</h3><div id="devices" class="muted">Conecta para consultar.</div></div></div><h3>Comentarios recientes</h3><div id="comments" class="muted">Conecta para consultar.</div><h3>Aperturas por cuento</h3><div class="scroll"><table><thead><tr><th>Cuento</th><th>Aperturas</th><th>Votos</th><th>Comentarios</th></tr></thead><tbody id="storyMetrics"><tr><td colspan="4">Sin datos.</td></tr></tbody></table></div><p class="hint">Las aperturas provienen de Estadisticas_Clics: no demuestran lectura completada. Calificaciones y comentarios se agrupan por título porque la hoja histórica de votos no contiene ID_Cuento.</p></section>
+#ola3IngestPanel{display:none!important}
+#publishNative{display:none!important}
+#legacyEditorNote,#legacyCoverNote,#geminiField,#legacyTools{display:none!important}
+.lid-asset-tray{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-height:18px}
+.lid-asset{width:112px;border:1px solid #d8deea;border-radius:10px;padding:6px;background:#fff;cursor:grab;text-align:left}
+.lid-asset img{width:100%;height:78px;object-fit:cover;border-radius:6px;display:block}
+.lid-asset small{display:block;overflow-wrap:anywhere;font-size:11px;margin-top:5px;color:#43516a}
+.lid-asset.assigned{outline:2px solid #4b7c58}
+.lid-drop-active{outline:3px dashed #416b9b;outline-offset:3px}
+
+/* NC-OLA3-05 · identidad institucional y mesa editorial en tres zonas */
+:root{--ink:#252b35;--muted:#586273;--paper:#fdfbf7;--card:#fff;--line:#e6e1d8;--green:#24734a;--green2:#e8f5ec;--gold:#f4c430;--blue:#1e3a8a;--terra:#c85a32;--shadow:0 8px 24px rgba(37,43,53,.06)}
+html,body{min-height:100%;background:#fdfbf7;color:#252b35}body{font-size:15px;line-height:1.45}
+header .wrap,main{width:100%;max-width:none;margin:0}.admin-header{background:#1e3a8a!important;color:#fff}.admin-header .wrap{max-width:none!important;width:100%!important}
+.admin-brand h1{font-size:24px!important}.admin-brand-subtitle{font-size:14px!important}main{padding:12px 16px 18px!important}
+.panel{background:#fff;border:1px solid #e6e1d8;border-radius:12px;box-shadow:0 6px 20px rgba(37,43,53,.05)}
+.field label,.editor-data-zone summary,.zone-heading{font-size:14px!important;font-weight:650}
+.field input,.field select,.field textarea{font-size:16px!important;min-height:42px;border-color:#d8d5cf}.field textarea{min-height:92px}
+.hint,.muted,.small,.status,.editor-feedback,.draft-id,.micro,.admin-nav .tab,.book-copy small,.book-kicker,.page-number-stamp{font-size:14px!important}.draft-id{font-family:inherit!important;letter-spacing:0!important}.btn{font-size:14px!important;min-height:40px}
+.btn.primary,.publish-btn,.editor-actions .btn.primary{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important}
+.btn.primary:hover,.publish-btn:hover{background:#172f70!important}.btn.secondary{background:#fff!important;color:#1e3a8a!important;border:1px solid #b8c4e1!important}
+.btn.danger{background:#fff5f1!important;color:#9d3f20!important;border:1px solid #e6b6a3!important}
+.status.ok,.editor-feedback.ok,.session-chip.active{color:#24734a!important}
+.editor-heading-row{align-items:center;margin:0 0 8px!important}.editor-heading-row h2{font-size:28px!important;line-height:1.15;margin:2px 0!important}
+.eyebrow-dark{display:inline-block;color:#1e3a8a;font-size:13px!important;letter-spacing:.09em}
+.environment-badge{display:inline-flex;margin-left:8px;padding:3px 9px;border:1px solid #d9c4ae;border-radius:20px;background:#fff8ed;color:#8d4b2d;font-size:12px;font-weight:700}
+#editor.panel{padding:10px 12px!important;margin:0!important;display:flex;flex-direction:column;gap:7px;min-height:0}
+#editor .editor-heading-row{flex:0 0 auto}
+#editor .ola3-panel{flex:0 0 auto;max-height:min(190px,22dvh);overflow:auto;margin:0 0 4px;padding:9px 12px;border:1px solid #e6e1d8;border-radius:10px;background:#fff}
+#editor .ola3-panel h3{font-size:15px;margin:0 0 4px}#editor .ola3-panel p{font-size:14px;margin:0 0 6px}
+#editor .ola3-grid{display:grid;grid-template-columns:1.1fr 1fr 1.15fr;gap:8px}
+#editor .ola3-step{padding:7px;border:1px solid #ece8e0;border-radius:8px;background:#fdfbf7}
+#editor .ola3-step label{font-size:14px}#editor .ola3-step select{font-size:14px;min-height:34px}#editor .file-drop{padding:7px 10px;min-height:42px}
+#editor .editor-workspace{display:grid;grid-template-columns:minmax(250px,26fr) minmax(0,50fr) minmax(220px,24fr);gap:10px;flex:1 1 0;min-height:0;overflow:hidden}
+#editor .editor-data-zone,#editor .editor-pages-zone,#editor .editor-images-zone{min-width:0;min-height:0;background:#fff;border:1px solid #e6e1d8;border-radius:10px;padding:10px;overflow:hidden}
+#editor .editor-data-zone{display:flex;flex-direction:column}
+#editor .editor-data-zone summary{list-style:none;cursor:default;color:#1e3a8a;margin:0 0 8px}#editor .editor-data-zone summary::-webkit-details-marker{display:none}
+#editor .editor-data-fields{min-height:0;overflow:auto;padding-right:3px}
+#editor .editor-meta-grid{display:flex;flex-direction:column;gap:2px}#editor .editor-meta-grid .field{margin:4px 0}
+#editor .description-field textarea{min-height:130px;max-height:30dvh;resize:vertical}#editor .author-registration-row{margin:2px 0!important}
+#editor .editor-pages-zone{display:flex;flex-direction:column;gap:6px}
+#editor .zone-heading{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;color:#1e3a8a;padding:0 2px}
+#editor .zone-heading span{font-size:14px!important;font-weight:600;color:#6b7280}
+#editor #nativeFields{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+#editor .page-tabs{flex:0 0 auto;display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:2px 1px 7px}
+#editor .page-tab{font-size:14px!important;min-height:38px;padding:7px 11px;border:1px solid #dedbd4;border-radius:8px;background:#fff;color:#374151}
+#editor .page-tab.active{border:3px solid #c85a32!important;color:#8e3b20;background:#fff8f4;font-weight:750}
+#editor .studio-stage{flex:1 1 0;min-height:0;height:auto;overflow:hidden;padding:5px;background:#fdfbf7;border:1px solid #ece8e0;border-radius:9px}
+#editor .cover-editor,#editor .page-editor{height:100%;min-height:0;grid-template-columns:minmax(0,1fr) minmax(220px,.78fr);gap:10px}
+#editor .book-preview{height:100%;min-height:0;max-height:100%;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden}
+#editor .book-art{height:100%;min-height:0;background:#f6f1e8}#editor .book-art img{width:100%;height:100%;object-fit:contain}
+#editor .book-copy{min-height:0;overflow:auto;padding:clamp(10px,1.3vw,22px);gap:9px}
+#editor .book-copy h3{font-size:clamp(22px,1.9vw,32px);line-height:1.15;overflow-wrap:anywhere}
+#editor .book-copy p,#editor .page-preview-text{font:16px/1.5 Georgia,serif;color:#333;max-height:none;overflow:auto}
+#editor .page-preview-text{flex:1;min-height:0}
+#editor .studio-fields{min-height:0;overflow:auto;padding:8px;background:#fff;border:1px solid #ece8e0;border-radius:9px}
+#editor .studio-fields h3{font-size:17px}#editor .page-form-fields{display:flex;flex-direction:column;gap:7px}
+#editor .page-form-fields label{font-size:14px}#editor .page-form-fields textarea{font-size:16px;min-height:160px;flex:1 1 auto;resize:vertical}
+#editor .page-form-fields input{font-size:16px;min-height:42px}#editor .studio-footnote{flex:0 0 auto;font-size:13px;padding:3px 0 0}
+#editor .editor-images-zone{display:flex;flex-direction:column;gap:8px}
+#editor .lid-asset-tray{position:static!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;flex:1 1 0;min-height:0;overflow:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;padding:2px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#editor .lid-asset{min-width:0;width:100%;padding:5px;border:1px solid #dedbd4!important;border-radius:9px;background:#fff;box-shadow:none}
+#editor .lid-asset img{display:block;width:100%;height:clamp(64px,10vh,112px)!important;object-fit:contain;background:#f5f2ec;border-radius:6px}
+#editor .lid-asset-label{display:block;font-size:14px!important;line-height:1.2;color:#283044;margin-top:4px}
+#editor .lid-asset-state{display:block;font-size:14px!important;line-height:1.2;color:#667085;margin-top:3px}
+#editor .lid-asset.assigned{border:1px solid #d8d5cf!important}
+#editor .lid-asset.active{border:3px solid #c85a32!important}#editor .lid-asset:focus-visible{outline:2px solid #c85a32;outline-offset:1px}
+#editor .images-empty{font-size:14px;color:#697386;padding:8px;background:#fdfbf7;border:1px dashed #dedbd4;border-radius:8px}
+.editor-dock{background:#fff!important;border-top:1px solid #e6e1d8!important;box-shadow:0 -6px 20px rgba(37,43,53,.07)!important}
+.editor-dock-inner{max-width:none!important;width:100%;padding:7px 16px!important}
+.editor-dock-row{display:flex;align-items:center;gap:14px}
+.editor-confirm{display:flex;align-items:center;gap:8px;max-width:440px!important;white-space:normal!important;font-size:14px!important}
+.editor-confirm span{white-space:normal!important;line-height:1.25}
+.editor-confirm input{width:18px;height:18px;accent-color:#1e3a8a;flex:0 0 auto}
+.editor-state{font-size:14px;color:#667085;white-space:nowrap}
+.editor-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.editor-actions .btn{font-size:14px!important;min-height:42px;padding:8px 18px}
+.more-actions{position:relative}.more-actions summary{list-style:none;cursor:pointer;border:1px solid #dedbd4;border-radius:8px;padding:10px 13px;color:#344054;font-size:14px;min-height:42px}
+.more-actions summary::-webkit-details-marker{display:none}
+.more-actions>div{position:absolute;right:0;bottom:calc(100% + 6px);background:#fff;border:1px solid #dedbd4;border-radius:9px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:1500}
+.compat-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+.mobile-step-nav{display:none}
+@media(min-width:1280px){
+ body.editor-dock-open{padding-bottom:0!important;overflow:hidden}
+ body.editor-dock-open main{height:calc(100dvh - var(--admin-top-offset,68px) - 72px)!important;max-width:none!important;width:100%!important;margin:0!important;overflow:hidden!important;padding:8px 12px!important}
+ body.editor-dock-open #editor{height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important}
+}
+@media(min-width:768px) and (max-width:1279px){
+ body.editor-dock-open{overflow:auto!important;padding-bottom:84px!important}
+ body.editor-dock-open main{height:auto!important;overflow:visible!important;padding:12px!important}
+ body.editor-dock-open #editor{height:auto!important;overflow:visible!important}
+ #editor .editor-workspace{display:flex!important;flex-direction:column!important;overflow:visible!important}
+ #editor .editor-pages-zone{order:1;min-height:620px}
+ #editor .editor-data-zone{order:2;overflow:visible}
+ #editor .editor-data-zone summary{cursor:pointer}
+ #editor .editor-data-fields{max-height:360px}
+ #editor .editor-images-zone{order:3;min-height:180px}
+ #editor .lid-asset-tray{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #editor .studio-stage{min-height:480px}
+}
+@media(max-width:767px){
+ .mobile-step-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .mobile-step{min-height:44px;border:1px solid #dedbd4;border-radius:8px;background:#fff;color:#344054;font-size:14px}
+ .mobile-step.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+ #editor .editor-workspace{display:block;overflow:visible}
+ #editor .editor-data-zone,#editor .editor-pages-zone,#editor .editor-images-zone{display:none;min-height:55vh;overflow:visible}
+ #editor .editor-data-zone.mobile-step-active,#editor .editor-pages-zone.mobile-step-active,#editor .editor-images-zone.mobile-step-active{display:flex}
+ #editor .editor-data-zone.mobile-step-active{flex-direction:column}
+ #editor .editor-pages-zone.mobile-step-active{min-height:65vh}
+ #editor .studio-stage{min-height:55vh;overflow:visible}
+ #editor .cover-editor,#editor .page-editor{height:auto;grid-template-columns:1fr}
+ #editor .book-preview{height:auto;min-height:360px}
+ #editor .book-art{min-height:250px}
+ #editor .page-form-fields textarea{min-height:180px}
+ #editor .lid-asset-tray{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .editor-dock{position:sticky!important;bottom:0!important}
+ .editor-dock-row{align-items:stretch;flex-direction:column;gap:8px}
+ .editor-actions{display:grid;grid-template-columns:1fr 1fr auto;margin:0}
+ .editor-actions .btn{min-height:44px}
+ .editor-confirm{max-width:none!important}
+}
+
+
+/* NC-OLA3-06 · FASE A — Sistema visual único + cabecera común */
+:root{
+ --ink:#2E2A25;--muted:#5A5348;--paper:#FBF5EA;--card:#FFFFFF;--line:#E6DCC8;
+ --blue:#1e3a8a;--blue-hover:#172f70;--terra:#c85a32;--terra-contrast:#b04a26;
+ --gold:#f4c430;--green:#237447;--green-soft:#e8f4ec;--amber:#8a5a13;
+ --shadow:0 8px 24px rgba(46,42,37,.07);
+}
+html,body{background:var(--paper)!important;color:var(--ink)!important;font-family:'Quicksand',Arial,sans-serif!important;font-size:14px}
+body{line-height:1.45}
+.admin-header{
+ background:var(--blue)!important;color:#fff!important;padding:10px 22px!important;
+ min-height:76px;border-bottom:1px solid rgba(255,255,255,.16)
+}
+.admin-header .admin-header-wrap{
+ width:100%!important;max-width:none!important;margin:0!important;
+ display:grid!important;grid-template-columns:minmax(260px,1fr) auto auto;
+ align-items:center;gap:clamp(14px,2vw,32px);min-height:54px
+}
+.admin-brand{min-width:0!important;display:flex;flex-direction:column;gap:0}
+.admin-brand h1{
+ font-family:'Caveat','Segoe Print',cursive!important;font-size:30px!important;
+ font-weight:700;line-height:1.05;white-space:nowrap;margin:0!important;color:#fff
+}
+.admin-brand-subtitle{
+ font-family:'Quicksand',Arial,sans-serif!important;font-size:14px!important;
+ font-weight:500;line-height:1.25;letter-spacing:0;color:#fff!important;white-space:nowrap
+}
+.admin-header .admin-nav{
+ display:flex!important;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,24px);
+ flex-wrap:nowrap!important;overflow:visible!important;margin:0!important;padding:0!important;
+ position:static!important;background:transparent!important;backdrop-filter:none!important
+}
+.admin-header .admin-nav .tab{
+ position:relative;min-height:44px;padding:10px 4px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;font-family:'Quicksand',Arial,sans-serif!important;
+ font-size:14px!important;font-weight:600;white-space:nowrap;opacity:.94
+}
+.admin-header .admin-nav .tab:hover{opacity:1;background:transparent!important}
+.admin-header .admin-nav .tab[aria-selected=true]{
+ color:#fff!important;background:transparent!important;border:0!important;opacity:1
+}
+.admin-header .admin-nav .tab[aria-selected=true]::after{
+ content:"";position:absolute;left:0;right:0;bottom:2px;height:4px;border-radius:4px;background:var(--gold)
+}
+.admin-topbar{
+ display:flex!important;align-items:center;justify-content:flex-end;gap:14px;
+ margin:0!important;white-space:nowrap
+}
+.admin-greeting{font-size:14px!important;font-weight:600;color:#fff!important}
+.admin-header .header-logout{
+ display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 12px!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:8px!important;
+ background:transparent!important;color:#fff!important;font:600 14px 'Quicksand',Arial,sans-serif!important;
+ cursor:pointer
+}
+.admin-header .header-logout:hover:not(:disabled){background:rgba(255,255,255,.12)!important}
+.admin-header .header-logout:disabled{opacity:.68;cursor:not-allowed}
+.admin-header button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,summary:focus-visible{
+ outline:3px solid var(--gold)!important;outline-offset:3px!important
+}
+body,main{font-family:'Quicksand',Arial,sans-serif!important}
+main{background:var(--paper)!important}
+.panel,.kpi,.story,.pagecard,.native-studio,.book-preview{
+ background:var(--card);border-color:var(--line)
+}
+.btn.primary,.publish-btn,.editor-actions .btn.primary{
+ background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important
+}
+.btn.primary:hover,.publish-btn:hover:not(:disabled){background:var(--blue-hover)!important}
+.btn.secondary{
+ background:#fff!important;color:var(--blue)!important;border:1px solid var(--blue)!important
+}
+.btn.danger{color:var(--terra-contrast)!important;border-color:#e4b8a4!important}
+.field label,.page-form-fields label{font-size:14px!important;font-weight:600!important;color:var(--ink)}
+input,select,textarea{font-family:'Quicksand',Arial,sans-serif}
+.field input,.field select,.field textarea{font-size:16px!important}
+.status.ok,.editor-feedback.ok{color:var(--green)!important;background:var(--green-soft)!important}
+.status.warn,.editor-feedback.warn{color:var(--amber)!important}
+@media(max-width:980px){
+ .admin-header .admin-header-wrap{grid-template-columns:minmax(0,1fr) auto;gap:8px 18px}
+ .admin-header .admin-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;order:3}
+ .admin-topbar{grid-column:2;grid-row:1}
+}
+@media(max-width:650px){
+ .admin-header{padding:8px 10px!important}
+ .admin-header .admin-header-wrap{grid-template-columns:1fr;gap:7px}
+ .admin-brand h1{font-size:27px!important}
+ .admin-brand-subtitle{font-size:14px!important;white-space:normal}
+ .admin-header .admin-nav{grid-column:1;grid-row:2;gap:16px;overflow-x:auto!important;max-width:100%}
+ .admin-topbar{grid-column:1;grid-row:3;justify-content:space-between}
+ .admin-header .admin-nav .tab{font-size:14px!important}
+}
+
+
+/* NC-OLA3-07 Fase 1: selector inicial y mesa excluyente */
+#createEntry{min-height:calc(100dvh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;max-width:640px;margin:0 auto;padding:42px 34px;background:#fff;border:1px solid #E6DCC8;border-radius:18px;text-align:center;box-sizing:border-box}
+#createEntry[hidden],#guideModal[hidden],#editorWorkspace[hidden],#worktableTopline[hidden]{display:none!important}
+.entry-folder-icon{width:64px;height:64px;border-radius:18px;background:#eef2fb;display:grid;place-items:center;margin-bottom:18px}
+.entry-folder-icon svg{width:32px;height:32px;fill:none;stroke:#1e3a8a;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#createEntry h2{font-size:28px;margin:0 0 10px;color:#2E2A25}
+#createEntry p{font-size:16px;line-height:1.55;color:#5A5348;max-width:470px;margin:0 0 24px}
+.help-round{position:absolute;right:18px;top:18px;width:44px;height:44px;border:1.5px solid #1e3a8a;border-radius:50%;background:#fff;color:#1e3a8a;font-size:22px;font-weight:700;cursor:pointer}
+.entry-primary{min-width:190px;min-height:48px;font-size:16px}
+.entry-manual{margin-top:18px;min-height:44px;padding:8px 14px;border:0;background:transparent;color:#1e3a8a;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:700;cursor:pointer}
+.guide-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(24,34,55,.58);display:grid;place-items:center;padding:20px}
+.guide-dialog{position:relative;width:min(100%,560px);background:#fff;border:1px solid #E6DCC8;border-radius:18px;padding:30px;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.guide-dialog h2{margin:0 0 18px;font-size:24px}.guide-dialog ol{padding-left:28px;margin:0 0 22px}.guide-dialog li{padding:7px 0;font-size:15px;line-height:1.45}.guide-close{position:absolute;right:14px;top:12px;border:1px solid #1e3a8a;border-radius:50%;width:40px;height:40px;background:white;color:#1e3a8a;font-size:24px;cursor:pointer}.guide-copy{min-height:44px}.guide-done{float:right;min-height:44px}
+.worktable-topline{height:54px;display:flex;align-items:center;gap:14px;padding:0 12px;margin:0 0 8px;border-bottom:1px solid #E6DCC8;box-sizing:border-box;min-width:0}
+.worktable-topline strong{font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}.worktable-state{font-size:14px;color:#5A5348;white-space:nowrap}.worktable-topline button{margin-left:auto;min-height:44px;white-space:nowrap}
+#editor .legacy-editor-heading,#editor #lidStudioPanel{display:none!important}
+#editor.editor-entry-mode #editorWorkspace{display:none!important}#editor.editor-entry-mode #editorDock{display:none!important}
+#editor.editor-work-mode #createEntry{display:none!important}#editor.editor-work-mode #editorWorkspace{display:grid!important}#editor.editor-work-mode #editorDock{display:block!important}
+#editor.editor-work-mode{padding-top:0!important}
+#editor.editor-work-mode .editor-workspace{height:calc(100dvh - 220px);min-height:440px;overflow:hidden}
+#editor.editor-work-mode .editor-dock{position:fixed;bottom:0;left:0;right:0;z-index:50}
+#editor.editor-work-mode .editor-dock-inner{max-width:none;width:100%;box-sizing:border-box}
+#editor.editor-work-mode .editor-data-zone input,#editor.editor-work-mode .editor-data-zone select,#editor.editor-work-mode .editor-data-zone textarea{box-sizing:border-box;width:100%;font-size:16px}
+#editor.editor-work-mode .editor-data-zone textarea{min-height:180px;height:calc(100% - 240px);resize:none}
+#editor.editor-work-mode .editor-images-zone{min-width:0}
+#editor.editor-work-mode .lid-asset-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;max-height:calc(100% - 60px)}
+#editor.editor-work-mode .lid-asset{min-width:0;overflow:hidden}
+#editor.editor-work-mode .lid-asset img{width:100%;height:84px;object-fit:cover}
+#editor.editor-work-mode .lid-asset-label,#editor.editor-work-mode .lid-asset-state{overflow-wrap:anywhere;word-break:normal;white-space:normal}
+#editor.editor-work-mode .editor-pages-zone{min-width:0;min-height:0}
+#editor.editor-work-mode .studio-stage{min-height:0;height:calc(100% - 76px);overflow:auto}
+#editor.editor-work-mode .book-preview{max-height:100%;}
+@media(max-width:900px){#createEntry{min-height:calc(100dvh - 130px);padding:30px 20px}.worktable-topline strong{font-size:19px}#editor.editor-work-mode .editor-workspace{height:auto;min-height:0;overflow:visible}#editor.editor-work-mode .editor-data-zone textarea{height:auto;min-height:120px}}
+
+
+/* NC-OLA3-07 Fase 1B — panel dinámico, bandeja vertical y controles compactos */
+#editor.editor-work-mode .editor-workspace{
+  --images-panel-width:240px;
+  grid-template-columns:minmax(250px,26fr) minmax(0,50fr) minmax(0,var(--images-panel-width));
+  gap:10px; height:auto; flex:1 1 0; min-height:0;
+}
+#editor.editor-work-mode.no-package-images .editor-workspace{grid-template-columns:minmax(250px,26fr) minmax(0,74fr)}
+#editor.editor-work-mode.images-collapsed .editor-workspace{grid-template-columns:minmax(250px,26fr) minmax(0,1fr) 64px}
+#editor.editor-work-mode.no-package-images #editorImagesZone{display:none!important}
+#editor.editor-work-mode.images-collapsed #editorImagesZone{padding:7px 4px;overflow:hidden}
+#editor.editor-work-mode.images-collapsed #editorImagesZone .zone-heading,
+#editor.editor-work-mode.images-collapsed #editorImagesZone #lidAssetTray,
+#editor.editor-work-mode.images-collapsed #editorImagesZone #imagesEmpty,
+#editor.editor-work-mode.images-collapsed #editorImagesZone .images-resizer{display:none!important}
+#editor.editor-work-mode.images-collapsed #editorImagesZone .images-expand{display:flex}
+#editor.editor-work-mode #editorImagesZone{position:relative;display:flex;flex-direction:column;min-width:0}
+#editor #editorImagesZone .zone-heading{gap:6px;min-height:34px}
+#editor #editorImagesZone .images-collapse{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #d8d0c0;border-radius:7px;background:#fff;color:#1e3a8a;font-size:22px;cursor:pointer}
+#editor #editorImagesZone .images-expand{display:none;position:absolute;inset:5px 3px;writing-mode:vertical-rl;align-items:center;justify-content:flex-start;gap:10px;border:1px solid #d8d0c0;border-radius:8px;background:#fff;color:#1e3a8a;font-size:13px;font-weight:650;cursor:pointer;padding:8px 5px}
+#editor #editorImagesZone .lid-asset-tray{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:4px 3px 8px}
+#editor #editorImagesZone .lid-asset{display:grid;grid-template-columns:1fr;gap:5px;width:100%;padding:7px;background:#fff;border:1px solid #E6DCC8;border-radius:9px;text-align:left;cursor:grab;min-width:0}
+#editor #editorImagesZone .lid-asset.active{border:2px solid #c85a32;box-shadow:0 0 0 1px rgba(200,90,50,.12)}
+#editor #editorImagesZone .lid-asset img{width:100%;height:clamp(94px,15dvh,150px);object-fit:contain;background:#f7f4ed;border-radius:5px}
+#editor #editorImagesZone .lid-asset-label{font-size:13px;line-height:1.25;color:#302d28;overflow-wrap:anywhere}
+#editor #editorImagesZone .lid-asset-state{font-size:11px!important;color:#756f65;line-height:1.2}
+#editor #editorImagesZone .images-resizer{position:absolute;left:0;top:0;bottom:0;width:10px;z-index:5;cursor:col-resize;touch-action:none}
+#editor #editorImagesZone .images-resizer:after{content:"";position:absolute;left:4px;top:45%;height:48px;width:2px;border-radius:2px;background:#c9c1b3}
+#editor #editorImagesZone .images-resizer:hover:after{background:#c85a32;width:3px}
+#editor #editorImagesZone .images-empty{font-size:13px;color:#766f63}
+#editor .editor-state,#editorDock .editor-state{display:none!important}
+body.editor-dock-open main>.foot{display:none!important}
+#editor .more-signature{margin:8px 2px 2px;font-size:11px;color:#756f65;white-space:normal}
+#editor .worktable-topline{flex:0 0 48px;height:48px;margin:0 0 5px}
+#editor .worktable-topline strong{font-size:25px}
+#editor .worktable-topline .worktable-state{margin-left:4px}
+#editor .studio-footnote{display:none!important}
+#editor .editor-workspace{margin-bottom:0}
+#editor .editor-data-zone,#editor .editor-pages-zone,#editor .editor-images-zone{border-color:#E6DCC8}
+#editor .cover-preview{min-height:0;height:100%;max-height:100%;overflow:hidden}
+#editor .cover-preview .book-art{min-height:0;height:100%;max-height:100%}
+#editor .cover-preview .book-copy{min-height:0;overflow:hidden;gap:clamp(5px,1.1dvh,12px);padding:clamp(10px,1.5vw,22px)}
+#editor .cover-preview .book-copy h3{font-size:clamp(19px,2vw,30px);line-height:1.08}
+#editor .cover-preview .book-copy p{font-size:clamp(12px,1.05vw,16px);line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:unset;overflow:hidden}
+#editor .cover-editor{min-height:0;height:100%;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:12px}
+#editor .cover-editor .studio-fields{min-height:0;overflow:auto}
+#editor .asset-chooser{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin-top:8px;padding:8px;border:1px solid #E6DCC8;border-radius:9px;background:#fff}
+#editor .asset-chooser img{display:none;width:64px;height:56px;object-fit:contain;background:#f7f4ed;border-radius:5px}
+#editor .asset-chooser img[src]:not([src=""]){display:block}
+#editor .asset-chooser-name{font-size:12px;color:#655f55;overflow-wrap:anywhere}
+#editor .asset-chooser label{grid-column:2;justify-self:start;cursor:pointer;margin:0}
+#editor #coverFile,#editor #pageFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#editor .page-editor{min-height:0;height:100%;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:12px}
+#editor .page-editor .book-preview{min-height:0;height:100%;overflow:hidden}
+#editor .page-preview-text{max-height:none;overflow:hidden}
+#editor .editor-dock{padding-top:4px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+#editor .editor-feedback{display:none!important}
+#editor .editor-dock-row{min-height:48px}
+#editor .editor-confirm{max-width:none}
+#editor .worktable-topline .btn{min-height:36px}
+#editor .retry-catalogs{white-space:nowrap}
+@media(max-width:1279px){
+ #editor.editor-work-mode .editor-workspace{height:auto;flex:1 1 0;min-height:0;grid-template-columns:minmax(220px,28fr) minmax(0,72fr)}
+ #editor.editor-work-mode #editorImagesZone{display:none!important}
+ #editor.editor-work-mode.images-collapsed .editor-workspace{grid-template-columns:minmax(220px,28fr) minmax(0,72fr)}
+}
+@media(max-width:767px){
+ #editor.editor-work-mode .editor-workspace{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+ #editor.editor-work-mode .editor-data-zone,#editor.editor-work-mode .editor-pages-zone{min-height:320px}
+ #editor.editor-work-mode .worktable-topline{flex-wrap:wrap;height:auto;min-height:48px}
+ #editor .cover-editor,#editor .page-editor{display:flex;flex-direction:column}
+ #editor .cover-preview,#editor .page-editor .book-preview{min-height:360px;height:360px}
+ #editor .editor-dock-row{flex-wrap:wrap}
+}
+
+
+/* NC-OLA3-07 HOTFIX PRE-PRODUCCIÓN — 5 ajustes definitivos */
+#editor.editor-work-mode .editor-workspace{
+  display:grid!important;
+  grid-template-columns:360px minmax(0,1fr)!important;
+  gap:12px!important;
+  width:100%; min-width:0; height:calc(100dvh - 220px)!important;
+  min-height:440px!important; overflow:hidden!important; box-sizing:border-box;
+}
+#editor.editor-work-mode #editorImagesZone{display:none!important}
+#editor.editor-work-mode #editorDataZone{width:100%;min-width:0;height:100%;box-sizing:border-box;overflow:auto;}
+#editor.editor-work-mode #editorDataZone .editor-data-fields{display:flex;flex-direction:column;min-height:100%;height:100%;gap:10px;box-sizing:border-box;}
+#editor.editor-work-mode #editorDataZone .editor-meta-grid{display:grid;grid-template-columns:1fr!important;gap:9px;width:100%;}
+#editor.editor-work-mode #editorDataZone .field{min-width:0;width:100%;}
+#editor.editor-work-mode #editorDataZone .author-registration-row{width:100%;min-width:0;}
+#editor.editor-work-mode #editorDataZone .author-new-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;}
+#editor.editor-work-mode #editorDataZone .author-new-row input{flex:1 1 180px;min-width:0;}
+#editor.editor-work-mode #editorDataZone .author-new-row button{flex:0 0 auto;white-space:nowrap;}
+#editor.editor-work-mode #editorDataZone .description-field{display:flex;flex:1 1 auto;flex-direction:column;min-height:180px;width:100%;}
+#editor.editor-work-mode #editorDataZone .description-field textarea{flex:1 1 auto;width:100%;min-height:180px;height:auto!important;resize:none;}
+#editor.editor-work-mode #editorDock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;}
+#editor.editor-work-mode #editorDock .editor-dock-inner{width:100%!important;max-width:none!important;box-sizing:border-box!important;}
+.editor-dock .editor-feedback.toast-visible{display:block!important;position:fixed;left:12px;right:12px;bottom:calc(100% + 8px);z-index:2500;width:min(620px,calc(100vw - 24px));margin:0 auto;background:#fff;border:1px solid #d8d0c0;border-left:4px solid #c85a32;border-radius:8px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);color:#302d28;pointer-events:auto;}
+.editor-dock .editor-feedback.toast-visible.ok{border-left-color:#2f855a;}
+.editor-dock .editor-feedback.toast-visible.err{border-left-color:#c53030;background:#fff2f0;color:#8b302b;}
+.editor-dock .editor-feedback.toast-visible.warn{border-left-color:#c85a32;}
+#editor.editor-work-mode #publishAction{min-width:140px!important;}
+@media(max-width:767px){#editor.editor-work-mode .editor-workspace{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important;}#editor.editor-work-mode #editorDataZone,#editor.editor-work-mode #editorPagesZone{width:100%;min-height:320px;}#editor.editor-work-mode #editorDataZone .editor-data-fields{height:auto;min-height:0;}#editor.editor-work-mode #editorDataZone .description-field textarea{min-height:180px;}}
+
+
+/* NC-OLA3-07 · Cierre final GOLPE 1: microajustes visuales */
+#editor.editor-work-mode #editorDock{width:100%!important;left:0!important;right:0!important;box-sizing:border-box!important;}
+#editor.editor-work-mode #editorDock .editor-dock-inner{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;}
+#connectionProgress{bottom:0!important;}
+</style><style>
+/* OLA 3: el flujo de creación manual LEGADO queda retirado de la interfaz. */
+#createLegacyTop,#legacyTools,#legacyCoverNote,#legacyEditorNote,#legacyRaw,#parseLegacy,#copyStoryPrompt,#legacyPublish,#legacyEditor,#legacyTab{display:none!important}
+.ola3-panel{margin:22px 0;padding:22px;border:1px solid #d8deea;border-radius:18px;background:linear-gradient(135deg,#fbfcff,#f4f7fc);color:#18243a}
+.ola3-panel h2{margin:0 0 8px;font-size:1.35rem}.ola3-panel p{color:#536179}.ola3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.ola3-panel label{display:block;font-weight:650;margin:9px 0 5px}.ola3-panel input,.ola3-panel select,.ola3-panel textarea{width:100%;padding:10px;border:1px solid #cbd3e1;border-radius:9px;background:white}.ola3-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.ola3-actions button{border:0;border-radius:9px;padding:11px 16px;background:#243c67;color:white;font-weight:700;cursor:pointer}.ola3-actions button.secondary{background:#e5eaf2;color:#243c67}.ola3-status{margin-top:12px;min-height:24px;font-size:.92rem}.ola3-step{padding:12px;border-radius:10px;background:#fff;border:1px solid #e0e5ee}.ola3-help{font-size:.85rem;color:#64718a}
+
+/* NC-OLA3-03 · Estudio editorial compacto, panel LID auto-colapsable y bandeja flotante */
+.editor-heading-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+#lidReopenPanel{white-space:nowrap}
+#lidStudioPanel[hidden]{display:none!important}
+#lidStudioPanel{margin:8px 0 10px;padding:12px 14px}
+#lidStudioPanel h3{margin:0 0 5px;font-size:15px}
+#lidStudioPanel>p{margin:0 0 8px;font-size:11px}
+#lidStudioPanel .ola3-grid{gap:9px}
+#lidStudioPanel .ola3-step{padding:9px}
+#lidStudioPanel .ola3-step label{margin:3px 0;font-size:11px}
+#lidStudioPanel .ola3-step select{padding:6px 8px;min-height:32px}
+#lidStudioPanel .file-drop{padding:8px;gap:3px}
+#lidStudioPanel .file-drop span{font-size:18px}
+#lidStudioPanel .file-drop small{font-size:9px}
+#lidAssetTray{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:1500;width:104px;max-height:min(72dvh,620px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px;padding:8px;background:rgba(248,250,247,.96);border:1px solid #cbd7cd;border-radius:13px;box-shadow:0 8px 28px rgba(24,45,31,.18);backdrop-filter:blur(10px)}
+#lidAssetTray:empty{display:none}
+#lidAssetTray .lid-asset{width:100%;min-width:0;padding:5px;border-radius:8px;cursor:grab}
+#lidAssetTray .lid-asset img{height:66px}
+#lidAssetTray .lid-asset small{font-size:10px;line-height:1.2}
+#lidAssetTray .lid-asset .lid-asset-name{font-size:9px;color:#68746c;overflow-wrap:anywhere}
+#editor{box-sizing:border-box}
+body.editor-dock-open{padding-bottom:0!important;overflow:hidden}
+body.editor-dock-open main{box-sizing:border-box;height:calc(100dvh - var(--admin-top-offset,80px) - 88px);min-height:0;overflow:hidden;padding:0 12px!important;margin:0 auto}
+body.editor-dock-open #editor{height:100%;max-height:100%;min-height:0;overflow:hidden;box-sizing:border-box;margin:0;padding:7px 124px 7px 10px;display:flex;flex-direction:column;gap:4px}
+body.editor-dock-open .foot{display:none!important}
+body.editor-dock-open #editor .editor-heading-row{flex:0 0 auto;align-items:center;min-height:36px}
+body.editor-dock-open #editor .editor-heading-row h2{font-size:18px;line-height:1.1;margin:0}
+body.editor-dock-open #editor .editor-heading-row .hint{font-size:10px;margin:2px 0}
+body.editor-dock-open #editor .draft-id{padding:4px 7px;font-size:9px}
+body.editor-dock-open #editor .editor-meta-grid{flex:0 0 auto;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.editor-dock-open #editor .editor-meta-grid .field{margin:1px 0}
+body.editor-dock-open #editor .field label{font-size:10px;margin:0 0 3px}
+body.editor-dock-open #editor .editor-meta-grid input,
+body.editor-dock-open #editor .editor-meta-grid select{min-height:30px;padding:5px 8px;font-size:12px}
+body.editor-dock-open #editor .description-field{flex:0 0 auto;margin:0}
+body.editor-dock-open #editor .description-field textarea{height:34px;min-height:34px;max-height:42px;padding:5px 8px;font-size:11px;line-height:1.25}
+body.editor-dock-open #editor .native-studio{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.editor-dock-open #editor .page-tabs{flex:0 0 auto;padding:5px;gap:5px}
+body.editor-dock-open #editor .page-tab{padding:5px 9px;font-size:11px}
+body.editor-dock-open #editor .studio-stage{flex:1 1 auto;min-height:0;padding:7px;overflow:hidden}
+body.editor-dock-open #editor .cover-editor,
+body.editor-dock-open #editor .page-editor{height:100%;min-height:0;grid-template-columns:minmax(0,1.12fr) minmax(230px,.88fr);gap:9px}
+body.editor-dock-open #editor .book-preview{height:100%;min-height:0;max-height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.editor-dock-open #editor .book-art{min-height:0;height:100%}
+body.editor-dock-open #editor .book-copy{min-height:0;padding:clamp(8px,1.1vw,16px);gap:6px;overflow:auto}
+body.editor-dock-open #editor .book-copy h3{font-size:clamp(14px,1.25vw,20px);margin:2px 0}
+body.editor-dock-open #editor .book-copy p,
+body.editor-dock-open #editor .page-preview-text{font-size:clamp(11px,.9vw,14px);line-height:1.35}
+body.editor-dock-open #editor .studio-fields{min-height:0;overflow:auto;padding:8px}
+body.editor-dock-open #editor .studio-fields h3{font-size:13px;margin:0 0 5px}
+body.editor-dock-open #editor .studio-fields textarea{min-height:54px;max-height:100px;padding:6px;font-size:11px}
+body.editor-dock-open #editor .studio-fields .hint{font-size:9px;margin:3px 0}
+body.editor-dock-open #editor .editor-dock{display:block}
+body.editor-dock-open .editor-dock{padding:5px 10px max(5px,env(safe-area-inset-bottom))}
+body.editor-dock-open .editor-feedback{min-height:0;padding:4px 8px;margin:2px 0;font-size:10px}
+body.editor-dock-open .editor-dock-row{gap:8px}
+body.editor-dock-open .editor-confirm{font-size:9px;max-width:210px}
+body.editor-dock-open .editor-confirm input{width:14px;height:14px}
+body.editor-dock-open .editor-actions .btn{padding:7px 10px;font-size:11px}
+@media(max-width:900px){
+ #lidAssetTray{right:5px;width:78px;max-height:55dvh;padding:5px}
+ #lidAssetTray .lid-asset img{height:48px}
+ body.editor-dock-open main{height:auto;overflow:visible}
+ body.editor-dock-open #editor{height:auto;max-height:none;overflow:visible;padding:8px}
+ body.editor-dock-open #editor .native-studio{display:block}
+ body.editor-dock-open #editor .studio-stage{overflow:visible}
+ body.editor-dock-open #editor .cover-editor,
+ body.editor-dock-open #editor .page-editor{height:auto;grid-template-columns:1fr}
+ body.editor-dock-open #editor .book-preview{min-height:250px}
+ body.editor-dock-open{overflow:auto}
+}
+@media(min-width:901px) and (max-height:820px){
+ body.editor-dock-open #editor .editor-heading-row .hint{display:none}
+ body.editor-dock-open #editor .book-art{min-height:0}
+ body.editor-dock-open #editor .page-preview-text{max-height:28dvh;overflow:auto}
+}
+
+body.editor-dock-open #editor .author-registration-row{margin:0!important;padding:0!important}
+body.editor-dock-open #editor .author-registration-row.active{min-height:0}
+body.editor-dock-open #editor .editor-meta-grid .author-catalog-field{min-width:0}
+body.editor-dock-open #editor .editor-meta-grid select,
+body.editor-dock-open #editor .editor-meta-grid input{width:100%;box-sizing:border-box}
+body.editor-dock-open #editor .description-field label{display:block}
+@media(min-width:901px){
+ body.editor-dock-open #editor .description-field textarea{width:100%;box-sizing:border-box}
+ body.editor-dock-open #editor .native-studio{margin-bottom:0}
+}
+
+/* NC-OLA3-04 · ancho fluido, metadatos en una franja y bandeja lateral ampliada */
+@media(min-width:901px){
+ body.editor-dock-open main{
+  width:calc(100vw - 230px);max-width:none;margin:0;
+  padding:0 12px!important;
+ }
+ body.editor-dock-open #editor{
+  width:100%;max-width:none;margin:0;
+  padding:8px 10px 8px 12px;
+ }
+ body.editor-dock-open #editor .editor-meta-grid{
+  display:grid;grid-template-columns:minmax(210px,1.15fr) minmax(145px,.72fr) minmax(190px,1fr) minmax(260px,1.45fr);
+  gap:10px;align-items:end;width:100%;
+ }
+ body.editor-dock-open #editor .editor-meta-grid>.field{min-width:0;margin:0}
+ body.editor-dock-open #editor .description-field{min-width:0;margin:0}
+ body.editor-dock-open #editor .description-field textarea{
+  height:42px;min-height:42px;max-height:68px;resize:vertical;
+  padding:6px 9px;font-size:12px;line-height:1.35;
+ }
+ body.editor-dock-open #editor .native-studio{width:100%;min-width:0}
+ body.editor-dock-open #editor .studio-stage{padding:10px;}
+ body.editor-dock-open #editor .cover-editor,
+ body.editor-dock-open #editor .page-editor{
+  grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:14px;
+ }
+ body.editor-dock-open #editor .book-preview{min-height:390px}
+ body.editor-dock-open #editor .book-art{min-height:360px}
+ body.editor-dock-open #editor .book-copy{padding:clamp(16px,1.7vw,30px);gap:12px}
+ body.editor-dock-open #editor .book-copy h3{font-size:clamp(22px,1.8vw,34px);line-height:1.15}
+ body.editor-dock-open #editor .book-copy p,
+ body.editor-dock-open #editor .page-preview-text{font-size:clamp(14px,1.05vw,17px);line-height:1.55}
+ body.editor-dock-open #editor .page-preview-text{max-height:none;overflow:auto}
+ body.editor-dock-open #editor .studio-fields{padding:12px;}
+ body.editor-dock-open #editor .studio-fields textarea,
+ body.editor-dock-open #editor .page-form-fields textarea{min-height:130px;max-height:220px;font-size:13px;line-height:1.45;padding:9px}
+ #lidAssetTray{
+  right:12px;width:204px;max-height:min(80dvh,680px);padding:9px;gap:7px;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;
+ }
+ #lidAssetTray .lid-asset{
+  display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:8px;align-items:center;padding:5px;min-height:70px;
+ }
+ #lidAssetTray .lid-asset img{grid-column:1;grid-row:1 / span 2;width:64px;height:58px;object-fit:cover}
+ #lidAssetTray .lid-asset small{grid-column:2;font-size:10px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+ #lidAssetTray .lid-asset .lid-asset-name{font-size:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ body.editor-dock-open .editor-dock{left:0;right:230px;width:calc(100vw - 230px)}
+ body.editor-dock-open .editor-dock-inner{max-width:none;width:100%}
+}
+@media(max-width:900px){
+ #lidAssetTray{right:5px;width:78px;max-height:55dvh;padding:5px}
+ #lidAssetTray .lid-asset img{height:48px}
+ body.editor-dock-open #editor .editor-meta-grid{grid-template-columns:1fr}
+ body.editor-dock-open #editor .description-field textarea{height:auto;min-height:70px;max-height:none}
+}
+
+/* NC-OLA3-07 · Cierre Mesa de Trabajo — tres ajustes autorizados */
+#editor.editor-work-mode .editor-meta-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+#editor.editor-work-mode .editor-meta-grid>.field{grid-column:1/-1!important;width:100%;min-width:0}
+#editor.editor-work-mode .editor-meta-grid .field input,
+#editor.editor-work-mode .editor-meta-grid .field select{width:100%;min-width:0}
+#editor.editor-work-mode .author-registration-row{width:100%;margin:3px 0 7px!important;padding:6px 8px!important}
+#editor.editor-work-mode .author-registration-row.active{display:block!important}
+#editor.editor-work-mode .author-new-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px;align-items:center;width:100%}
+#editor.editor-work-mode .author-new-row input{width:100%;min-width:0}
+#editor.editor-work-mode .author-new-row .btn{flex:0 0 auto;min-width:112px;white-space:nowrap}
+#editor.editor-work-mode .description-field{width:100%;margin:3px 0 7px!important}
+#editor.editor-work-mode .description-field textarea{width:100%;min-height:86px;height:86px;max-height:22dvh;resize:vertical;font-size:16px;line-height:1.35}
+#editor.editor-work-mode .editor-workspace{--images-panel-width:128px!important;grid-template-columns:minmax(250px,26fr) minmax(0,50fr) 128px!important}
+#editor.editor-work-mode.no-package-images .editor-workspace{grid-template-columns:minmax(250px,26fr) minmax(0,74fr)!important}
+#editor.editor-work-mode.images-collapsed .editor-workspace{grid-template-columns:minmax(250px,26fr) minmax(0,1fr) 64px!important}
+#editor #editorImagesZone .images-resizer{display:none!important}
+#editor #editorImagesZone .lid-asset{position:relative;display:block;width:100%;min-height:0;padding:4px!important;border:1px solid #E6DCC8!important;border-radius:8px;background:#fff;overflow:hidden}
+#editor #editorImagesZone .lid-asset img{display:block;width:100%;height:76px!important;object-fit:contain;background:#f7f4ed;border-radius:4px}
+#editor #editorImagesZone .lid-asset .lid-asset-label,
+#editor #editorImagesZone .lid-asset .lid-asset-state{display:none!important}
+#editor #editorImagesZone .lid-asset.assigned{border-color:#c85a32!important}
+#editor #editorImagesZone .lid-asset.assigned::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#c85a32;box-shadow:0 0 0 2px #fff}
+#editor #editorImagesZone .lid-asset.active{border:2px solid #c85a32!important}
+#editorDock #publishAction{min-width:140px!important;padding-left:20px;padding-right:20px}
+@media(max-width:650px){#editor.editor-work-mode .editor-workspace{grid-template-columns:minmax(0,1fr) 128px!important}#editor.editor-work-mode.no-package-images .editor-workspace{grid-template-columns:minmax(0,1fr)!important}#editor.editor-work-mode.images-collapsed .editor-workspace{grid-template-columns:minmax(0,1fr) 64px!important}#editorDock #publishAction{min-width:140px!important}}
+/* NC-OLA3-07 · overrides finales: dos columnas y sin bandeja lateral */
+#editor.editor-work-mode .editor-workspace,
+#editor.editor-work-mode.no-package-images .editor-workspace,
+#editor.editor-work-mode.images-collapsed .editor-workspace{
+  grid-template-columns:minmax(280px,32fr) minmax(0,68fr)!important;
+  gap:12px!important;
+}
+#editor.editor-work-mode #editorImagesZone{display:none!important}
+#editor.editor-work-mode #editorDataZone{position:relative!important;height:100%!important;box-sizing:border-box!important;}
+#editor.editor-work-mode .editor-data-fields{
+  display:flex!important;flex-direction:column!important;position:absolute!important;top:38px!important;right:10px!important;bottom:10px!important;left:10px!important;min-height:0!important;overflow:hidden!important;
+}
+#editor.editor-work-mode .description-field{
+  display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:180px!important;
+  width:100%!important;margin:4px 0 0!important;
+}
+#editor.editor-work-mode .description-field textarea{
+  display:block!important;flex:1 1 auto!important;width:100%!important;min-height:180px!important;
+  height:auto!important;max-height:none!important;box-sizing:border-box!important;resize:none!important;overflow:auto!important;
+}
+@media(max-width:767px){
+  #editor.editor-work-mode .editor-workspace,
+  #editor.editor-work-mode.no-package-images .editor-workspace{
+    display:flex!important;flex-direction:column!important;overflow:visible!important;
+  }
+  #editor.editor-work-mode .editor-data-zone,
+  #editor.editor-work-mode .editor-pages-zone{width:100%;min-height:320px;}
+  #editor.editor-work-mode .description-field{min-height:180px!important;}
+  #editor.editor-work-mode .description-field textarea{min-height:180px!important;}
+}
+</style>
+<style id="nc-ola3-07-final-layout">
+#editor.editor-work-mode .editor-workspace{display:grid!important;grid-template-columns:360px minmax(0,1fr)!important;gap:12px!important;width:100%;min-width:0;height:calc(100dvh - 220px)!important;min-height:440px!important;overflow:hidden!important;box-sizing:border-box}
+#editor.editor-work-mode #editorImagesZone{display:none!important}
+#editor.editor-work-mode #editorDataZone{width:100%;min-width:0;height:100%;box-sizing:border-box;overflow:auto}
+#editor.editor-work-mode #editorDataZone .editor-data-fields{display:flex;flex-direction:column;min-height:100%;height:100%;gap:10px;box-sizing:border-box}
+#editor.editor-work-mode #editorDataZone .editor-meta-grid{display:grid;grid-template-columns:1fr!important;gap:9px;width:100%}
+#editor.editor-work-mode #editorDataZone .field,#editor.editor-work-mode #editorDataZone .author-registration-row{min-width:0;width:100%}
+#editor.editor-work-mode #editorDataZone .author-new-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+#editor.editor-work-mode #editorDataZone .author-new-row input{flex:1 1 180px;min-width:0}
+#editor.editor-work-mode #editorDataZone .author-new-row button{flex:0 0 auto;white-space:nowrap}
+#editor.editor-work-mode #editorDataZone .description-field{display:flex;flex:1 1 auto;flex-direction:column;min-height:180px;width:100%}
+#editor.editor-work-mode #editorDataZone .description-field textarea{flex:1 1 auto;width:100%;min-height:180px;height:auto!important;resize:none}
+#editor.editor-work-mode #editorDock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#editor.editor-work-mode #editorDock .editor-dock-inner{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+.editor-dock .editor-feedback.toast-visible{display:block!important;position:fixed;left:12px;right:12px;bottom:calc(100% + 8px);z-index:2500;width:min(620px,calc(100vw - 24px));margin:0 auto;background:#fff;border:1px solid #d8d0c0;border-left:4px solid #c85a32;border-radius:8px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);color:#302d28;pointer-events:auto}
+.editor-dock .editor-feedback.toast-visible.ok{border-left-color:#2f855a}
+.editor-dock .editor-feedback.toast-visible.err{border-left-color:#c53030;background:#fff2f0;color:#8b302b}
+.editor-dock .editor-feedback.toast-visible.warn{border-left-color:#c85a32}
+#editor.editor-work-mode #publishAction{min-width:140px!important}
+@media(max-width:767px){#editor.editor-work-mode .editor-workspace{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important}#editor.editor-work-mode #editorDataZone,#editor.editor-work-mode #editorPagesZone{width:100%;min-height:320px}#editor.editor-work-mode #editorDataZone .editor-data-fields{height:auto;min-height:0}#editor.editor-work-mode #editorDataZone .description-field textarea{min-height:180px}}
+
+/* NC-OLA3-07 · Flujo único de publicación y navegación */
+#editorDock{display:none!important}
+#editorDock.active{display:block!important}
+#editorDock .editor-actions #editorPrimaryAction{min-width:190px;min-height:46px;font-weight:750;transition:background .18s ease,opacity .18s ease}
+#editorDock .editor-actions #editorPrimaryAction:disabled{opacity:.58;cursor:not-allowed}
+#editorDock .editor-actions #editorPrimaryAction.state-save{background:#15803d!important;border-color:#15803d!important;color:#fff!important}
+#editorDock .editor-actions #editorPrimaryAction.state-publish{background:#15803d!important;border-color:#15803d!important;color:#fff!important}
+#editorDock .editor-actions #editorPrimaryAction.state-published{background:#1e3a8a!important;border-color:#1e3a8a!important;color:#fff!important}
+.editor-progress{position:fixed;z-index:3000;left:0;right:0;bottom:var(--editor-dock-height,74px);padding:10px 18px 12px;background:rgba(255,255,255,.97);border-top:1px solid #E6DCC8;box-shadow:0 -5px 18px rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;box-sizing:border-box}
+.editor-progress[hidden]{display:none!important}
+.editor-progress-label{font-weight:700;color:#1e3a8a;white-space:nowrap}
+.editor-progress-track{height:7px;flex:1;overflow:hidden;border-radius:99px;background:#e8edf7}
+.editor-progress-track span{display:block;width:35%;height:100%;border-radius:99px;background:#15803d;animation:editorProgressMove 1.15s ease-in-out infinite}
+@keyframes editorProgressMove{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){.editor-progress-track span{animation:none;width:100%}}
+
+/* GOLPE 3 — Pulso del Club; estilos limitados al dashboard, sin intervenir Mesa Editorial */
+.pulse-dashboard{padding:clamp(16px,2.4vw,28px)}
+.pulse-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pulse-heading h2{font-size:clamp(22px,3vw,30px);margin:3px 0 5px;color:var(--ink)}
+.pulse-eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--terra)}
+.pulse-intro,.pulse-section-head p{margin:0;color:var(--muted);font-size:13px}
+.pulse-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pulse-kpi,.pulse-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.pulse-kpi{background:linear-gradient(160deg,#fff 0%,#fbf7ef 100%)}
+.pulse-kpi-label{display:block;color:var(--muted);font-size:12px;font-weight:700;min-height:34px}
+.pulse-kpi strong{display:block;color:var(--green);font-size:clamp(23px,3vw,31px);line-height:1.15;margin:7px 0;overflow-wrap:anywhere}
+.pulse-kpi small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.pulse-summary-grid,.pulse-lower-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.pulse-card h3{font-size:15px;margin:0 0 12px}
+.pulse-attention{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pulse-attention-item{background:#f7f8f5;border-radius:10px;padding:10px;min-width:0}
+.pulse-attention-item strong{display:block;font-size:22px;color:var(--green)}
+.pulse-attention-item span{display:block;font-size:11px;color:var(--muted)}
+.pulse-device-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pulse-device{padding:10px;border-radius:10px;background:#f7f8f5}
+.pulse-device strong{display:block;font-size:20px;color:var(--green)}
+.pulse-device span{font-size:11px;color:var(--muted)}
+.pulse-ranking{margin-top:14px}
+.pulse-section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.pulse-section-head h3{margin:0 0 3px}
+.pulse-tag{font-size:10px;letter-spacing:.08em;color:var(--green);background:var(--green-soft);padding:5px 8px;border-radius:99px;font-weight:800;white-space:nowrap}
+.pulse-footnote{font-size:11px;color:var(--muted);line-height:1.45;margin:10px 0 0}
+.pulse-integrity{padding:11px 13px;background:#f8f6ef;border-radius:10px;margin-top:14px}
+.pulse-comments-status{padding:11px;background:#f7f8f5;border-radius:10px;font-size:13px}
+@media(max-width:760px){.pulse-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pulse-summary-grid,.pulse-lower-grid{grid-template-columns:1fr}.pulse-heading .btn{width:100%}.pulse-attention{grid-template-columns:repeat(2,minmax(0,1fr))}.pulse-device-list{grid-template-columns:repeat(3,minmax(0,1fr))}.pulse-ranking table{min-width:560px}}
+@media(max-width:390px){.pulse-kpi{padding:11px}.pulse-kpi strong{font-size:22px}.pulse-device-list{grid-template-columns:1fr}.pulse-attention{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="admin-header"><div class="wrap admin-header-wrap"><div class="admin-brand"><h1>¡Metidos en el Cuento!</h1><div class="admin-brand-subtitle">Estudio Editorial · BlaCes Project Technologies</div></div><nav class="tabs admin-nav" aria-label="Secciones administrativas"><button class="tab" data-tab="dashboard" aria-selected="true">Tablero</button><button class="tab" data-tab="library" aria-selected="false">Biblioteca</button><button class="tab" data-tab="editor" aria-selected="false">Crear</button></nav><div class="admin-topbar"><span class="admin-greeting">Hola, Equipo Editorial</span><button class="btn header-logout" id="headerLogout" type="button" disabled>Cerrar sesión</button></div></div></header>
+<main>
+<section class="panel" id="connection"><h2>Conexión segura · Sandbox OLA 3</h2><div class="grid"><div class="field"><label for="endpoint">URL Web App Sandbox (/exec)</label><input id="endpoint" type="url" placeholder="Pegar URL Web App del Sandbox OLA 3" autocomplete="url"><span class="hint">Usa exclusivamente el despliegue Web App del Sandbox OLA 3. No pegues aquí la URL productiva.</span></div><div class="field"><label for="token">Token administrativo</label><input id="token" type="password" autocomplete="off" placeholder="ADMIN_PUBLISH_TOKEN"><span class="hint">Se conserva solo en sessionStorage de esta pestaña. El servidor valida cada operación.</span></div></div><div class="row"><button class="btn primary" id="connect">Conectar y cargar datos</button><button class="btn secondary" id="logout">Cerrar sesión y borrar token</button><span class="muted" id="sessionState">Sesión no iniciada</span></div><div class="editor-progress" id="connectionProgress" hidden role="status" aria-live="polite"><span class="editor-progress-label" id="connectionProgressLabel">Conectando y cargando datos…</span><span class="editor-progress-track"><span></span></span></div><div id="status" class="status" role="status" aria-live="polite">Configura la URL /exec del Sandbox OLA 3 e ingresa el token administrativo para conectar.</div></section>
+
+<section id="dashboard" class="panel pulse-dashboard">
+  <div class="pulse-heading"><div><span class="pulse-eyebrow">PULSO DEL CLUB</span><h2>El Club en un vistazo</h2><p class="pulse-intro">Indicadores verificables del catálogo NATIVO publicado. Las aperturas y las lecturas efectivas se presentan por separado.</p></div><button class="btn secondary" id="refreshMetrics" type="button">Actualizar indicadores</button></div>
+  <div class="pulse-kpis" id="kpis" aria-live="polite">
+    <article class="pulse-kpi"><span class="pulse-kpi-label">Cuentos NATIVO publicados</span><strong>—</strong><small>Meta de portada: 100%</small></article>
+    <article class="pulse-kpi"><span class="pulse-kpi-label">Aperturas</span><strong>—</strong><small>Meta mensual: pendiente de parametrizar</small></article>
+    <article class="pulse-kpi"><span class="pulse-kpi-label">Lecturas efectivas</span><strong>No disponible</strong><small>El endpoint administrativo actual no expone Log_Accesos</small></article>
+    <article class="pulse-kpi"><span class="pulse-kpi-label">Tasa de opinión</span><strong>—</strong><small>Meta: pendiente de parametrizar</small></article>
+  </div>
+  <div class="pulse-summary-grid">
+    <article class="pulse-card"><h3>Requiere atención</h3><div class="pulse-attention" id="attentionMetrics">Conecta para consultar los pendientes.</div></article>
+    <article class="pulse-card"><h3>Accesos por dispositivo</h3><div id="devices" class="pulse-device-list">Conecta para consultar.</div><p class="pulse-footnote" id="deviceNote">Los registros históricos sin clasificación se informarán aparte; no se reasignan sin evidencia.</p></article>
+  </div>
+  <article class="pulse-card pulse-ranking"><div class="pulse-section-head"><div><h3>Ranking de cuentos</h3><p>Ordenado por aperturas verificadas y asociado por ID_Cuento (UUID).</p></div><span class="pulse-tag">NATIVO · PUBLICADO</span></div><div class="scroll"><table><thead><tr><th>Cuento</th><th>Aperturas</th><th>Lecturas efectivas</th><th>Votos</th></tr></thead><tbody id="storyMetrics"><tr><td colspan="4">Sin datos.</td></tr></tbody></table></div><p class="pulse-footnote">Las aperturas provienen de Estadisticas_Clics. Lecturas efectivas corresponden a lectura_50 / lectura_fin; su consulta agregada requiere que el backend las exponga. No se sustituyen por aperturas.</p></article>
+  <div class="pulse-lower-grid"><article class="pulse-card"><h3>Calificaciones</h3><div id="ratings" class="muted">Conecta para consultar.</div></article><article class="pulse-card"><h3>Comentarios recibidos</h3><div id="comments" class="muted">Conecta para consultar.</div><p class="pulse-footnote">Los comentarios permanecen en revisión editorial y no se publican en la vitrina.</p></article></div>
+  <p class="pulse-footnote pulse-integrity">Metas provisionales: cobertura de portada del 100% (objetivo editorial). Las metas de aperturas y tasa de opinión quedan pendientes de definición en Parametros_Institucionales. Los cuentos de prueba se excluyen del ranking; los accesos históricos “No especificado” se conservan en la nota de calidad.</p>
+</section>
 <section id="library" class="panel hidden"><div class="row"><h2 style="flex:1">Biblioteca · cuentos existentes</h2><button class="btn secondary" id="refreshLibrary">Actualizar lista</button></div><div id="libraryStatus" class="status" role="status" aria-live="polite">Selecciona un cuento para abrirlo en el Estudio Editorial.</div><div id="stories"><p class="muted">Conecta para cargar los cuentos.</p></div></section>
 <section id="editor" class="panel hidden editor-panel">
-  <div class="editor-heading-row"><div><span class="eyebrow-dark">ESTUDIO EDITORIAL · PRODUCCIÓN</span><h2 id="editorHeading">Crear cuento NATIVO</h2><p class="hint">Diseña la portada y cada página como aparecerán en el Visor Nativo.</p></div><span class="draft-id" id="draftIdentity">Sin borrador guardado</span></div>
+  <section id="createEntry" class="create-entry" aria-label="Crear un cuento">
+    <button type="button" class="help-round" id="openGuide" aria-label="Abrir guía de cuatro pasos">?</button>
+    <div class="entry-folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5h7l2 2H21v11H3z"/><path d="M3 7.5V5h7l2 2"/></svg></div>
+    <h2>Crear tu cuento</h2>
+    <p>Elige cómo quieres comenzar. Puedes importar una carpeta completa o construir tu cuento paso a paso.</p>
+    <button type="button" class="btn primary entry-primary" id="entryChooseFolder">Elegir carpeta</button>
+    <button type="button" class="entry-manual" id="entryManual">Crear manualmente paso a paso</button>
+  </section>
+  <div id="guideModal" class="guide-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="guide-dialog"><button type="button" class="guide-close" id="closeGuide" aria-label="Cerrar guía">×</button>
+      <h2 id="guideTitle">Guía de 4 pasos</h2>
+      <ol><li><b>Prepara tu cuento.</b> Pide a tu asistente IA que organice el texto y las ilustraciones.</li><li><b>Guarda el paquete.</b> Coloca el manifiesto y las imágenes en una misma carpeta.</li><li><b>Elige la carpeta.</b> El Estudio leerá el manifiesto y organizará las páginas y sus imágenes.</li><li><b>Revisa y publica.</b> Comprueba portada, textos e ilustraciones; guarda un borrador o publica.</li></ol>
+      <button type="button" class="btn secondary guide-copy" id="guideCopyPrompt">Copiar instrucciones del asistente IA</button>
+      <button type="button" class="btn primary guide-done" id="guideDone">Entendido</button>
+    </div>
+  </div>
+  <div class="worktable-topline" id="worktableTopline"><strong id="worktableTitle">Nuevo cuento</strong><span class="worktable-state" id="worktableState">Sin guardar</span><button type="button" class="btn secondary small-btn" id="retryCatalogs" hidden>Reintentar catálogos</button><button type="button" class="btn secondary" id="worktableChangePackage">Cambiar carpeta</button></div>
+  <div class="editor-heading-row legacy-editor-heading"><div><span class="eyebrow-dark">ESTUDIO EDITORIAL</span><span class="environment-badge">Sandbox</span><h2 id="editorHeading">Crear cuento NATIVO</h2><p class="hint">Diseña la portada y cada página como aparecerán en el Visor Nativo.</p></div><div class="editor-heading-tools"><button type="button" class="btn secondary small-btn" id="lidReopenPanel" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h7l2 2H21v9H3z"/><path d="M3 7.5V5h7l2 2"/></svg> Importar / Reemplazar paquete LID</button><span class="draft-id" id="draftIdentity">Sin borrador guardado</span></div></div>
   <input type="hidden" id="storyId">
-<div id="legacyTools" class="legacy-editor-tools hidden"><h3>LEGADO · Pegado rápido / Parser de Gemini</h3><div class="field"><label for="legacyRaw">Bloque de respuesta de Storybook / Gemini</label><textarea id="legacyRaw" rows="6" placeholder="TÍTULO: …&#10;CATEGORÍA: …&#10;AUTORES: …&#10;RESUMEN: …&#10;ENLACE: …"></textarea></div><div class="row"><button class="btn secondary" id="parseLegacy" type="button">Interpretar bloque</button><button class="btn secondary" id="copyStoryPrompt" type="button">Copiar Prompt de storybook</button></div><p class="hint">El enlace se valida en servidor y la portada es opcional.</p></div>
-  <div class="editor-meta-grid">
-    <div class="field"><label for="kind">Tipo de contenido</label><select id="kind"><option value="NATIVO">NATIVO · páginas propias</option><option value="LEGADO">LEGADO · enlace Gemini</option></select></div>
+<section class="ola3-panel hidden" id="lidStudioPanel" aria-label="Importación LID integrada" aria-expanded="false">
+<h3>Importar desde LID v2.4</h3>
+<p>Crear un cuento nuevo o reemplazar el contenido de uno existente conservando su ID_Cuento, votos y estadísticas.</p>
+<div class="ola3-grid">
+<div class="ola3-step"><label for="lidOperation">Operación editorial</label><select id="lidOperation"><option value="nuevo">Crear Cuento Nuevo</option><option value="actualizar">Actualizar / Reemplazar Cuento Existente</option></select><label for="lidExisting">Cuento del catálogo</label><select id="lidExisting" disabled><option value="">Selecciona un cuento existente…</option></select></div>
+<div class="ola3-step"><strong>Asistente editorial</strong><div class="ola3-actions"><button type="button" id="ola3CopyLid"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg> Copiar Instrucción Maestra LID v2.4</button><button type="button" class="secondary" id="ola3Guide"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg> Ver guía de 4 pasos</button></div><div id="ola3GuideText" hidden class="ola3-step"><ol><li>Genera el Contrato Editorial JSON v1.0 con LID v2.4.</li><li>Guarda JSON e ilustraciones originales en una carpeta.</li><li>Selecciona la carpeta completa o todos los archivos.</li><li>Revisa las pestañas y publica o guarda como borrador.</li></ol></div></div>
+<div class="ola3-step"><strong>Archivos del cuento</strong><label class="file-drop" for="lidFolderFiles"><span><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h7l2 2H21v9H3z"/><path d="M3 7.5V5h7l2 2"/></svg></span><b>Cargar Carpeta / Archivos LID</b><small>JSON + imágenes · DOCX ignorados</small></label><input id="lidFolderFiles" type="file" accept=".json,.jpg,.jpeg,.png,.webp,image/*" multiple webkitdirectory directory><input id="lidMultiFiles" type="file" accept=".json,.jpg,.jpeg,.png,.webp,image/*" multiple hidden><button type="button" class="btn secondary small-btn" id="lidChooseFiles">O seleccionar todos los archivos</button><div class="ola3-help" id="lidImportStatus">Aún no se han cargado archivos.</div></div>
+</div>
+</section>
+<div class="mobile-step-nav" role="group" aria-label="Pasos del estudio editorial">
+    <button type="button" class="mobile-step active" data-mobile-step="data">1. Datos</button>
+    <button type="button" class="mobile-step" data-mobile-step="pages">2. Páginas</button>
+    
+    <button type="button" class="mobile-step" data-mobile-step="publish">4. Publicar</button>
+  </div>
+  <div class="editor-workspace" id="editorWorkspace">
+    <details class="editor-data-zone mobile-step-active" id="editorDataZone" open>
+      <summary>Datos del cuento</summary>
+      <div class="editor-data-fields">
+<div id="legacyTools" class="legacy-editor-tools hidden"></div>
+   <div class="editor-meta-grid">
+    <div class="field hidden"><label for="kind">Tipo de contenido</label><select id="kind"><option value="NATIVO">NATIVO</option><option value="LEGADO">LEGADO</option></select></div>
     <div class="field"><label for="title">Título</label><input id="title" maxlength="180" placeholder="Título del cuento"></div>
     <div class="field"><label for="category">Categoría del Club</label><select id="category"><option value="">Cargando categorías…</option></select></div>
     <div class="field author-catalog-field"><label for="authorCatalog">Catálogo de autores</label><select id="authorCatalog"><option value="">Selecciona un autor existente…</option><option value="__new__">＋ Registrar autor nuevo</option></select></div>
   </div>
-  <div id="authorRegistrationRow" class="author-registration-row" aria-live="polite"><div class="row author-new-row"><input id="authors" class="hidden" maxlength="180" placeholder="Nombre completo del autor o autores"><button class="btn secondary small-btn hidden" id="addAuthorToCombo" type="button">➕ Agregar al combo</button></div></div>
+  <div id="authorRegistrationRow" class="author-registration-row" aria-live="polite"><div class="row author-new-row"><input id="authors" class="hidden" maxlength="180" placeholder="Nombre completo del autor o autores"><button class="btn secondary small-btn hidden" id="addAuthorToCombo" type="button"> Agregar autor</button></div></div>
   <div class="field description-field"><label for="description">Descripción / sinopsis</label><textarea id="description" maxlength="1500" rows="2" placeholder="Una breve presentación del cuento"></textarea></div>
   <div class="field hidden" id="geminiField"><label for="gemini">Enlace Gemini HTTPS</label><input id="gemini" type="url" maxlength="1000" placeholder="https://share.gemini.google.com/..."></div><div id="legacyCoverNote" class="hint hidden">Portada / identidad opcional para LEGADO. Selecciona una imagen en la ficha de portada.</div>
+      </div>
+    </details>
+    <section class="editor-pages-zone" id="editorPagesZone" aria-label="Páginas del cuento">
+      <div class="zone-heading"><strong>Lienzo de página</strong><span id="pageStatusLabel">Portada</span></div>
   <div id="nativeFields" class="native-studio">
-    <nav class="page-tabs" id="pageTabs" aria-label="Páginas del cuento"><button type="button" class="page-tab active" data-page-tab="cover">📖 Portada</button><button type="button" class="page-tab add-page-tab" id="addPage">＋ Añadir página</button></nav>
+    <nav class="page-tabs" id="pageTabs" aria-label="Páginas del cuento"><button type="button" class="page-tab active" data-page-tab="cover"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v16.5M8 7h8"/></svg> Portada</button><button type="button" class="page-tab add-page-tab" >＋ Añadir página</button></nav>
     <div class="studio-stage" id="studioStage">
       <div class="cover-editor" id="coverEditor">
-        <div class="book-preview cover-preview"><div class="book-art"><img id="coverPreview" alt="Vista previa de portada" src=""><span id="coverPlaceholder">📚<br>Portada del cuento</span></div><div class="book-copy"><span class="book-kicker">METIDOS EN EL CUENTO</span><h3 id="coverTitlePreview">Título del cuento</h3><p id="coverDescriptionPreview">La sinopsis aparecerá aquí.</p><small id="coverAuthorPreview">Autor / Autores</small></div></div>
-        <div class="studio-fields"><h3>Diseña la portada</h3><label class="file-drop" for="coverFile"><span>🖼️</span><b>Seleccionar imagen de portada</b><small>JPEG, PNG o WebP · máximo 5 MiB</small></label><input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp"><p class="hint" id="coverFileName">Aún no has seleccionado una imagen.</p></div>
+        <div class="book-preview cover-preview"><div class="book-art"><img id="coverPreview" alt="Vista previa de portada" src=""><span id="coverPlaceholder"><svg class="ui-icon ui-icon-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v16.5M8 7h8"/></svg><br>Portada del cuento</span></div><div class="book-copy"><span class="book-kicker">METIDOS EN EL CUENTO</span><h3 id="coverTitlePreview">Título del cuento</h3><p id="coverDescriptionPreview">La sinopsis aparecerá aquí.</p><small id="coverAuthorPreview">Autor / Autores</small></div></div>
+        <div class="studio-fields"><h3>Diseña la portada</h3><div class="asset-chooser" id="coverAssetChooser"><img id="coverChosenThumb" alt="Miniatura de portada"><span class="asset-chooser-name" id="coverFileName">Aún no has seleccionado una imagen.</span><label class="btn secondary small-btn" for="coverFile">Cambiar imagen</label></div><input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp"></div>
       </div>
       <div class="page-editor hidden" id="pageEditor">
         <div class="book-preview open-book">
-          <div class="book-art page-art"><img id="pagePreview" alt="Vista previa de ilustración" src=""><span id="pagePlaceholder">🎨<br>Ilustración de la página</span><span class="page-number-stamp" id="pageNumberStamp">Página 1</span></div>
+          <div class="book-art page-art"><img id="pagePreview" alt="Vista previa de ilustración" src=""><span id="pagePlaceholder"><svg class="ui-icon ui-icon-placeholder" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><br>Ilustración de la página</span><span class="page-number-stamp" id="pageNumberStamp">Página 1</span></div>
           <div class="book-copy page-copy"><span class="book-kicker" id="pagePreviewNumber">PÁGINA 1</span><div id="pagePreviewText" class="page-preview-text">El texto narrativo aparecerá aquí mientras escribes.</div><small id="pagePreviewAlt">Texto alternativo de la ilustración</small></div>
         </div>
-        <div class="studio-fields page-form-fields"><div class="row studio-field-head"><h3 id="pageEditorHeading">Página 1</h3><button class="btn danger small-btn" id="removePage" type="button">🗑 Quitar página</button></div>
+        <div class="studio-fields page-form-fields"><div class="row studio-field-head"><h3 id="pageEditorHeading">Página 1</h3><button class="btn danger small-btn" id="removePage" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></svg> Quitar página</button></div>
           <label for="pageText">Texto narrativo</label><textarea id="pageText" maxlength="10000" rows="6" placeholder="Escribe aquí el texto de esta página…"></textarea>
           <label for="pageAlt">Texto alternativo (accesibilidad)</label><input id="pageAlt" maxlength="500" placeholder="Describe brevemente la ilustración">
-          <label class="file-drop compact-drop" for="pageFile"><span>🖼️</span><b>Cambiar ilustración</b><small>JPEG, PNG o WebP · máximo 5 MiB</small></label><input type="file" id="pageFile" accept="image/jpeg,image/png,image/webp"><p class="hint" id="pageFileName">Ilustración opcional.</p>
+          <div class="asset-chooser" id="pageAssetChooser"><img id="pageChosenThumb" alt="Miniatura de ilustración"><span class="asset-chooser-name" id="pageFileName">Ilustración opcional.</span><label class="btn secondary small-btn" for="pageFile">Cambiar imagen</label></div><input type="file" id="pageFile" accept="image/jpeg,image/png,image/webp">
         </div>
       </div>
     </div>
-    <div class="studio-footnote"><span>💡</span> Selecciona las pestañas para cambiar de página. La vista previa refleja el contenido que verá el lector.</div>
+    <div class="studio-footnote"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M9 17h6m-5 3h4m-2-17v2"/></svg> Selecciona las pestañas para cambiar de página. La vista previa refleja el contenido que verá el lector.</div>
   </div>
   <div class="legacy-editor-note hidden" id="legacyEditorNote">Este registro conserva el contrato LEGADO v1.0. Actualiza los campos y guarda los cambios.</div>
+    </section>
+
+  </div>
 </section>
 
 <div class="editor-dock" id="editorDock" aria-label="Acciones editoriales">
+  <div class="editor-progress" id="editorProgress" hidden role="status" aria-live="polite"><span class="editor-progress-label" id="editorProgressLabel">Procesando…</span><span class="editor-progress-track"><span></span></span></div>
   <div class="editor-dock-inner">
     <div class="editor-feedback" id="editorFeedback" role="status" aria-live="polite">Completa los datos editoriales y guarda el borrador para habilitar la publicación.</div>
     <div class="editor-dock-row">
-      <label class="editor-confirm"><input type="checkbox" id="confirmNative"><span>✓ Confirmo revisión editorial, derechos de uso e imágenes.</span></label>
-      <div class="editor-actions"><button class="btn primary" id="saveStory" type="button">💾 Guardar borrador</button><button class="btn publish-btn" id="publishNative" type="button" disabled>🚀 Publicar NATIVO</button><button class="btn secondary" id="resetEditor" type="button">🧹 Nuevo / Limpiar</button></div>
+      <label class="editor-confirm"><input type="checkbox" id="confirmNative"><span>Revisé el texto y tengo derecho a usar estas imágenes</span></label>
+      <span class="editor-state" id="editorHumanState">Sin guardar</span>
+      <div class="editor-actions">
+        <button class="btn primary" id="editorPrimaryAction" type="button" disabled aria-disabled="true">Guardar borrador</button>
+        <details class="more-actions"><summary>Más ▾</summary><div><button class="btn secondary" id="resetEditor" type="button">Nuevo / Limpiar</button><p class="more-signature">La identidad del Club es la protagonista · BlaCes Project Technologies</p></div></details>
+      </div>
+      <input type="checkbox" id="lidSaveDraft" class="compat-hidden" aria-hidden="true" tabindex="-1">
+      <button class="compat-hidden" id="saveStory" type="button" tabindex="-1">Guardar</button>
+      <button class="compat-hidden" id="publishNative" type="button" tabindex="-1">Publicar NATIVO</button>
     </div>
   </div>
 </div>
 <div class="foot">La identidad del Club es la protagonista · <b>BlaCes Project Technologies</b></div>
-<div class="hidden" aria-hidden="true"><select id="lCategory"></select><input id="lTitle"><input id="lAuthors"><input id="lGemini"><textarea id="lDescription"></textarea><input type="checkbox" id="confirmLegacy"></div>
+<div class="hidden" aria-hidden="true"><textarea id="legacyRaw"></textarea><select id="lCategory"></select><input id="lTitle"><input id="lAuthors"><input id="lGemini"><textarea id="lDescription"></textarea><input type="checkbox" id="confirmLegacy"></div>
+
+
+
 </main>
 <script>
 'use strict';
 (function(){
-const $=id=>document.getElementById(id),BASE='https://script.google.com/macros/s/AKfycbzIQE371oemKiyqG_3QsqhrP53_xGoPE-bvGtcOVv7itSNSb7aDG2LtdE8HPNDAt39F/exec',CONTRACT='club-lectura.admin',VERSION='1.1';let busy=false,publishInProgress=false,stories=[],catalogs={categories:[],authors:[]},pageModels=[],activePage=0,coverPreviewUrl='',draftSaved=false,editorDirty=true;
+const $=id=>document.getElementById(id),BASE='https://script.google.com/macros/s/AKfycbzIQE371oemKiyqG_3QsqhrP53_xGoPE-bvGtcOVv7itSNSb7aDG2LtdE8HPNDAt39F/exec',CONTRACT='club-lectura.admin',VERSION='1.1';const fileInputParking=document.createElement('div');fileInputParking.hidden=true;document.body.appendChild(fileInputParking);['lidFolderFiles','lidMultiFiles'].forEach(id=>{const n=document.getElementById(id);if(n)fileInputParking.appendChild(n);});let busy=false,publishInProgress=false,stories=[],catalogs={categories:[],authors:[]},pageModels=[],activePage=0,coverPreviewUrl='',draftSaved=false,editorDirty=true;
 // [HITO BLACES: ADMIN_SESSION_STORAGE] El token vive solo en sessionStorage; nunca localStorage.
 function restoreSession(){const t=sessionStorage.getItem('MEC_ADMIN_TOKEN')||'';$('token').value=t;$('sessionState').textContent=t?'Token restaurado en esta pestaña':'Sesión no iniciada';}
-function logout(){sessionStorage.removeItem('MEC_ADMIN_TOKEN');$('token').value='';$('sessionState').textContent='Sesión cerrada';$('connection').classList.remove('compact-hidden');$('activeSessionChip').classList.remove('active');$('headerLogout').style.display='none';setStatus('Token eliminado de la sesión de esta pestaña.','ok');}
-function activateAdminSession(){ $('connection').classList.add('compact-hidden');$('activeSessionChip').classList.add('active');$('headerLogout').style.display='inline-flex';$('sessionState').textContent='Sesión activa en esta pestaña';}
+function logout(){sessionStorage.removeItem('MEC_ADMIN_TOKEN');$('token').value='';$('sessionState').textContent='Sesión cerrada';$('connection').classList.remove('compact-hidden');$('headerLogout').disabled=true;setStatus('Token eliminado de la sesión de esta pestaña.','ok');}
+function activateAdminSession(){ $('connection').classList.add('compact-hidden');$('headerLogout').disabled=false;$('sessionState').textContent='Sesión activa en esta pestaña';}
 function setStatus(m,k){const n=$('status');if(!n){console.error('Falta el selector #status:',m);return;}n.className='status'+(k?' '+k:'');n.textContent=m;}
 function setLibraryStatus(m,k){const n=$('libraryStatus');if(!n){console.error('Falta el selector #libraryStatus:',m);setStatus(m,'err');return;}n.className='status'+(k?' '+k:'');n.textContent=m;}
 // [HITO BLACES: EDITOR_FEEDBACK] Retroalimentación fija, inmediata y contextual junto a las acciones editoriales.
-let editorToastTimer=null;function editorFeedback(m,k){const n=$('editorFeedback');if(!n)return;n.className='editor-feedback toast-visible'+(k?' '+k:'');n.textContent=m;if(editorToastTimer)clearTimeout(editorToastTimer);editorToastTimer=setTimeout(()=>{n.classList.remove('toast-visible');editorToastTimer=null;},3800);}
+let editorToastTimer=null;function editorFeedback(m,k){const n=$('editorFeedback');if(!n)return;if(editorToastTimer){clearTimeout(editorToastTimer);editorToastTimer=null;}n.className='editor-feedback toast-visible'+(k?' '+k:'');n.textContent=String(m||'');n.setAttribute('role',k==='err'?'alert':'status');n.setAttribute('aria-live',k==='err'?'assertive':'polite');if(k!=='err'){editorToastTimer=setTimeout(()=>{n.classList.remove('toast-visible');editorToastTimer=null;},12000);}}
 // [HITO BLACES: DRIVE_IMAGE_PREVIEW] Thumbnail de Drive con fallback directo si el navegador rechaza la miniatura.
 function setDrivePreview(img,url,fallback){img.onerror=null;img.dataset.fallback=fallback||'';img.dataset.fallbackUsed='0';img.onerror=()=>{if(img.dataset.fallback&&img.dataset.fallbackUsed!=='1'){img.dataset.fallbackUsed='1';img.src=img.dataset.fallback;}else{img.style.display='none';}};img.src=url||'';}
-function markEditorDirty(){editorDirty=true;draftSaved=false;updatePublishState();}
+function markEditorDirty(){editorDirty=true;draftSaved=false;currentEditorStatus='BORRADOR';setHumanEditorState('Sin guardar');updatePublishState();}
 function updatePublishState(){
+ const b=$('editorPrimaryAction');
+ if(!b)return false;
  const id=String($('storyId').value||'').trim();
- const required=['title','category','authors','description'].every(id=>String($(id).value||'').trim().length>0);
+ const required=['title','category','authors','description'].every(key=>String($(key).value||'').trim().length>0);
  const confirmed=$('confirmNative').checked&&!$('confirmNative').disabled;
- const can=!!id&&draftSaved===true&&editorDirty===false&&required&&confirmed&&$('kind').value==='NATIVO'&&!publishInProgress;
- $('publishNative').disabled=!can;
- $('publishNative').setAttribute('aria-disabled',String(!can));
+ const canStart=confirmed&&required&&!busy;
+ if(busy){b.disabled=true;b.textContent=primaryActionMode==='publish'?'Publicando…':'Guardando borrador…';b.className='btn primary '+(primaryActionMode==='publish'?'state-publish':'state-save');return false;}
+ if(draftSaved===true&&!editorDirty&&id){
+   const published=String(currentEditorStatus||'').toUpperCase()==='PUBLICADO';
+   if(published){b.disabled=true;b.textContent='Cuento publicado';b.className='btn primary state-published';}
+   else{b.disabled=!canStart;b.textContent='Publicar';b.className='btn primary state-publish';}
+ }else{
+   b.disabled=!canStart;b.textContent='Guardar borrador';b.className='btn primary state-save';
+ }
+ b.setAttribute('aria-disabled',String(b.disabled));
  $('draftIdentity').textContent=id?'ID_Cuento · '+id:(draftSaved?'Borrador guardado':'Sin borrador guardado');
- return can;
+ const human=$('editorHumanState');if(human)human.textContent=id&&draftSaved&&!editorDirty?'Guardado':'Sin guardar';
+ return !b.disabled;
 }
-function endpoint(){const v=$('endpoint').value.trim();if(!v)throw Error('La URL /exec de Producción no está configurada.');const u=new URL(v);if(u.protocol!=='https:'||u.hostname!=='script.google.com'||!u.pathname.endsWith('/exec'))throw Error('La URL debe ser HTTPS y terminar en /exec de script.google.com.');return v;}
+let primaryActionMode='draft';let currentEditorStatus='';
+function setEditorProgress(show,label){const p=$('editorProgress');if(!p)return;p.hidden=!show;if(label)$('editorProgressLabel').textContent=label;}
+function setConnectionProgress(show,label){const p=$('connectionProgress');if(!p)return;p.hidden=!show;if(label)$('connectionProgressLabel').textContent=label;}
+
+function endpoint(){const v=$('endpoint').value.trim();if(!v)throw Error('Configura la URL /exec del despliegue Sandbox OLA 3.');const u=new URL(v);if(u.protocol!=='https:'||u.hostname!=='script.google.com'||!u.pathname.endsWith('/exec'))throw Error('La URL debe ser HTTPS y terminar en /exec de script.google.com.');return v;}
 function token(){const t=$('token').value.trim();if(!t)throw Error('Ingresa el token administrativo.');sessionStorage.setItem('MEC_ADMIN_TOKEN',t);$('sessionState').textContent='Sesión activa en esta pestaña';return t;}
 // [HITO BLACES: ADMIN_API_V1_1] Todas las operaciones administrativas viajan por POST y token validado en servidor.
 let apiQueue=Promise.resolve();
-function api(action,extra){const run=async()=>{const url=endpoint(),tok=token();busy=true;try{const r=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({contrato:CONTRACT,version:VERSION,accion:action,token:tok},extra||{}))});const data=await r.json();if(!data||data.ok!==true)throw Error((data&&data.mensaje)||('Backend no confirmó '+action+' ('+(data&&data.codigo||'sin código')+').'));return data.datos||{};}finally{busy=false;}};const pending=apiQueue.then(run,run);apiQueue=pending.catch(()=>{});return pending;}
+function api(action,extra){const run=async()=>{const url=endpoint(),tok=token();busy=true;try{let response;try{response=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({contrato:CONTRACT,version:VERSION,accion:action,token:tok},extra||{}))});}catch(e){throw Error('Fallo de red en '+action+': '+(e&&e.message||e));}const raw=await response.text();let data;try{data=JSON.parse(raw);}catch(_){throw Error('Respuesta no JSON del servidor en '+action+' (HTTP '+response.status+'). Inicio recibido: '+raw.slice(0,240).replace(/\s+/g,' '));}if(!response.ok)throw Error('HTTP '+response.status+' en '+action+': '+(data.mensaje||raw.slice(0,240)));if(!data||data.ok!==true)throw Error((data&&data.mensaje)||('Backend rechazó '+action+' ['+(data&&data.codigo||'sin código')+'].'));return data.datos||{};}finally{busy=false;}};const pending=apiQueue.then(run,run);apiQueue=pending.catch(()=>{});return pending;}
 // [HITO BLACES: EDITOR_DOCK] La barra de acciones permanece anclada al viewport mientras se edita.
-function tab(name){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));['dashboard','library','editor'].forEach(id=>$(id).classList.toggle('hidden',id!==name));$('editorDock').classList.toggle('active',name==='editor');document.body.classList.toggle('editor-dock-open',name==='editor');}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;tab(target);if(target==='editor')loadCatalogs().catch(()=>{});}));
+function tab(name){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));['dashboard','library','editor'].forEach(id=>$(id).classList.toggle('hidden',id!==name));const dock=$('editorDock');dock.classList.toggle('active',name==='editor'&&$('editor').classList.contains('editor-work-mode'));dock.style.display=name==='editor'&&$('editor').classList.contains('editor-work-mode')?'block':'none';document.body.classList.toggle('editor-dock-open',name==='editor'&&$('editor').classList.contains('editor-work-mode'));}
+function showCreateEntry(){const ed=$('editor');ed.classList.add('editor-entry-mode');ed.classList.remove('editor-work-mode');$('createEntry').hidden=false;$('editorWorkspace').hidden=true;$('worktableTopline').hidden=true;$('editorDock').classList.remove('active');$('editorDock').style.display='none';$('lidStudioPanel').hidden=true;document.body.classList.remove('editor-dock-open');}
+function showWorktable(){const ed=$('editor');ed.classList.remove('editor-entry-mode');ed.classList.add('editor-work-mode');const inEditor=!$('editor').classList.contains('hidden');document.body.classList.toggle('editor-dock-open',inEditor);$('createEntry').hidden=true;$('editorWorkspace').hidden=false;$('worktableTopline').hidden=false;$('editorDock').classList.toggle('active',inEditor);$('editorDock').style.display=inEditor?'block':'none';$('worktableTitle').textContent=$('title').value.trim()||'Nuevo cuento';refreshTopSaveState($('storyId').value?(draftSaved?'Guardado':'Sin guardar'):'Sin guardar');$('editorWorkspace').hidden=false;renderStudio();updateImagePanelAvailability();updatePublishState();}
+function openGuide(){ $('guideModal').hidden=false; $('guideDone').focus(); }
+function closeGuide(){ $('guideModal').hidden=true; $('openGuide').focus(); }
+$('openGuide').addEventListener('click',openGuide);$('closeGuide').addEventListener('click',closeGuide);$('guideDone').addEventListener('click',closeGuide);$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});$('guideCopyPrompt').addEventListener('click',()=>$('ola3CopyLid').click());
+$('entryChooseFolder').addEventListener('click',()=>$('lidFolderFiles').click());
+$('retryCatalogs')?.addEventListener('click',()=>loadCatalogs().catch(()=>{}));$('worktableChangePackage').addEventListener('click',()=>{if(editorDirty&&!confirm('Cambiar el paquete puede descartar cambios no guardados. ¿Volver al inicio?'))return;showCreateEntry();});
+$('entryManual').addEventListener('click',()=>{lidContract=null;lidAssets=[];lidCoverFile=null;currentEditorStatus='BORRADOR';setImagePanelMode('hidden');clearEditor();$('confirmNative').checked=false;$('storyId').value='';$('kind').value='NATIVO';$('kind').disabled=true;$('editorHeading').textContent='Nuevo cuento';showWorktable();updatePublishState();});
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;tab(target);if(target==='editor'){showCreateEntry();loadCatalogs().catch(()=>{});}}));
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadLibrary(){const d=await api('admin_listar_cuentos');stories=d.cuentos||[];renderStories();await loadCatalogs();}
 // [HITO BLACES: CLUB_CATALOGS] Categorías desde Parametros_Categorias y autores únicos del registro editorial.
@@ -142,31 +873,68 @@ async function loadCatalogs(){
     if(!Array.isArray(d.autores))throw Error('El backend no devolvió una lista válida de autores desde Registro_Cuentos.');
     catalogs={categories:d.categorias,authors:d.autores};
     fillCategorySelect('category');fillCategorySelect('lCategory');fillAuthorSelect();if(keep.category)category.value=keep.category;if(keep.author&&Array.from(author.options).some(o=>o.value===keep.author))author.value=keep.author;
-    editorFeedback('Catálogos cargados: '+catalogs.categories.length+' categorías y '+catalogs.authors.length+' autores.','ok');
+    editorFeedback('Catálogos cargados: '+catalogs.categories.length+' categorías y '+catalogs.authors.length+' autores.','ok');if($('retryCatalogs'))$('retryCatalogs').hidden=true;
     return catalogs;
   }catch(e){
     catalogs={categories:[],authors:[]};
     [category,legacyCategory].forEach(el=>el.innerHTML='<option value="">Error al cargar categorías</option>');
     author.innerHTML='<option value="">Error al cargar autores</option>';
     const message='No fue posible cargar los catálogos administrativos: '+(e.message||e);
-    editorFeedback(message,'err');setStatus(message,'err');throw Error(message);
+    editorFeedback(message,'err');setStatus(message,'err');if($('retryCatalogs'))$('retryCatalogs').hidden=false;throw Error(message);
   }
 }
-function fillCategorySelect(id){const el=$(id),current=el.value;let opts=catalogs.categories.map(x=>'<option value="'+escapeHtml(x.nombre)+'">'+escapeHtml((x.emoji||'📖')+' '+x.nombre)+'</option>').join('');if(current&&!catalogs.categories.some(x=>x.nombre===current))opts+='<option value="'+escapeHtml(current)+'">'+escapeHtml(current)+' · histórica</option>';el.innerHTML='<option value="">'+(catalogs.categories.length?'Selecciona una categoría…':'Sin categorías en Parametros_Categorias')+'</option>'+opts;if(current)el.value=current;}
-function fillAuthorSelect(){const el=$('authorCatalog'),current=el.value;el.innerHTML='<option value="">Selecciona un autor existente…</option>'+catalogs.authors.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'<option value="__new__">＋ Registrar autor nuevo</option>';if(current&&catalogs.authors.includes(current))el.value=current;}
+function fillCategorySelect(id){const el=$(id),current=el.value;let opts=catalogs.categories.map(x=>'<option value="'+escapeHtml(x.nombre)+'">'+escapeHtml(x.nombre)+'</option>').join('');if(current&&!catalogs.categories.some(x=>x.nombre===current))opts+='<option value="'+escapeHtml(current)+'">'+escapeHtml(current)+' · histórica</option>';el.innerHTML='<option value="">'+(catalogs.categories.length?'Selecciona una categoría…':'Sin categorías en Parametros_Categorias')+'</option>'+opts;if(current)el.value=current;}
+function fillAuthorSelect(){const el=$('authorCatalog'),current=el.value;el.innerHTML='<option value="">Selecciona un autor existente…</option>'+catalogs.authors.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'<option value="__new__">＋ Registrar autor nuevo</option>';if(current){const match=catalogs.authors.find(x=>normalizeAuthorKey(x)===normalizeAuthorKey(current));if(match)el.value=match;}}
 function storyIdOf(s){return String((s&&(s.idCuento||s.ID_Cuento||s.id_cuento||s.id))||'').trim();}
 function renderStories(){
  const host=$('stories'); if(!host){setLibraryStatus('No se puede renderizar la Biblioteca: falta #stories.','err');return;}
  host.classList.add('library-grid');
- host.innerHTML=stories.length?stories.map(s=>{const id=storyIdOf(s),type=String(s.tipoContenido||'LEGADO').toUpperCase(),state=String(s.estadoContenido||'').toUpperCase(),cover=s.portadaUrl?'<img src="'+escapeHtml(s.portadaUrl)+'" alt="Portada de '+escapeHtml(s.titulo)+'" loading="lazy">':'📚';
+ host.innerHTML=stories.length?stories.map(s=>{const id=storyIdOf(s),type=String(s.tipoContenido||'LEGADO').toUpperCase(),state=String(s.estadoContenido||'').toUpperCase(),cover=s.portadaUrl?'<img src="'+escapeHtml(s.portadaUrl)+'" alt="Portada de '+escapeHtml(s.titulo)+'" loading="lazy">':'';
  return '<article class="library-card" data-story-id="'+escapeHtml(id)+'"><div class="library-cover">'+cover+'</div><div class="library-card-body"><div class="library-badges"><span>'+escapeHtml(s.categoria||'Sin categoría')+'</span><span>'+escapeHtml(type)+' · '+escapeHtml(state)+'</span></div><div class="library-title">'+escapeHtml(s.titulo||'Sin título')+'</div><div class="muted">'+escapeHtml(s.autores||'Autor no indicado')+'</div><p class="library-summary">'+escapeHtml(s.descripcion||'Sin descripción disponible.')+'</p><div class="library-actions"><button type="button" class="btn secondary" data-edit="'+escapeHtml(id)+'" '+(id?'':'disabled')+'>Editar</button>'+(type==='NATIVO'&&state==='BORRADOR'?'<button type="button" class="btn publish-btn" data-publish="'+escapeHtml(id)+'">Publicar</button>':'')+'<button type="button" class="btn secondary" data-archive="'+escapeHtml(id)+'">Archivar / Eliminar</button></div></div></article>';}).join(''):'<p class="muted">No hay cuentos activos en la Biblioteca.</p>';
  const missing=stories.filter(s=>!storyIdOf(s)).length;setLibraryStatus(missing?'Hay '+missing+' registro(s) sin ID_Cuento.':'Biblioteca activa: '+stories.length+' cuento(s).',missing?'err':'ok');
 }
-function bindLibraryEditDelegation(){const host=$('stories');if(!host)return;if(host.dataset.editDelegation==='1')return;host.dataset.editDelegation='1';host.addEventListener('click',async event=>{const b=event.target.closest('button[data-edit],button[data-archive],button[data-publish]');if(!b||!host.contains(b))return;const id=String(b.dataset.edit||b.dataset.archive||b.dataset.publish||'').trim();if(!id){setLibraryStatus('La ficha no contiene ID_Cuento.','err');return;}try{if(b.dataset.edit){const opened=await editStory(id);if(opened===false)setLibraryStatus('Edición cancelada. No se modificó el cuento.','warn');return;}if(b.dataset.publish){const opened=await editStory(id);if(opened!==false)setLibraryStatus('Borrador abierto. Revisa el contenido, marca la confirmación editorial y utiliza 🚀 Publicar NATIVO.','warn');return;}if(b.dataset.archive){const story=stories.find(x=>storyIdOf(x)===id);const ok=confirm('ARCHIVAR CUENTO\n\n'+(story?story.titulo:id)+' dejará de aparecer en el portal público y en la Biblioteca activa. No se borrarán filas de Sheets ni archivos de Drive. Esta acción cambia Estado_Contenido a ARCHIVADO. ¿Confirmas?');if(!ok)return;await api('admin_archivar_cuento',{idCuento:id});setLibraryStatus('Cuento archivado lógicamente.','ok');await loadLibrary();}}catch(e){setLibraryStatus('Operación no completada: '+(e.message||e),'err');}});}
+function bindLibraryEditDelegation(){const host=$('stories');if(!host)return;if(host.dataset.editDelegation==='1')return;host.dataset.editDelegation='1';host.addEventListener('click',async event=>{const b=event.target.closest('button[data-edit],button[data-archive],button[data-publish]');if(!b||!host.contains(b))return;const id=String(b.dataset.edit||b.dataset.archive||b.dataset.publish||'').trim();if(!id){setLibraryStatus('La ficha no contiene ID_Cuento.','err');return;}try{if(b.dataset.edit){const opened=await editStory(id);if(opened===false)setLibraryStatus('Edición cancelada. No se modificó el cuento.','warn');return;}if(b.dataset.publish){const opened=await editStory(id);if(opened!==false)setLibraryStatus('Borrador abierto. Revisa el contenido, marca la confirmación editorial y utiliza  Publicar NATIVO.','warn');return;}if(b.dataset.archive){const story=stories.find(x=>storyIdOf(x)===id);const ok=confirm('ARCHIVAR CUENTO\n\n'+(story?story.titulo:id)+' dejará de aparecer en el portal público y en la Biblioteca activa. No se borrarán filas de Sheets ni archivos de Drive. Esta acción cambia Estado_Contenido a ARCHIVADO. ¿Confirmas?');if(!ok)return;await api('admin_archivar_cuento',{idCuento:id});setLibraryStatus('Cuento archivado lógicamente.','ok');await loadLibrary();}}catch(e){setEditorProgress(false);editorFeedback('No se pudo abrir el cuento: '+(e.message||e),'err');setLibraryStatus('Operación no completada: '+(e.message||e),'err');}});}
 
-async function loadMetrics(){const d=await api('admin_metricas');const vals=[d.totalCuentos,d.totalAperturas,d.totalSocios,d.totalComentarios];const labels=['Cuentos registrados','Aperturas / lecturas iniciadas','Socios registrados','Comentarios'];$('kpis').innerHTML=vals.map((v,i)=>`<div class="kpi"><strong>${Number(v||0).toLocaleString('es-CO')}</strong><span>${labels[i]}</span></div>`).join('');$('ratings').innerHTML=(d.calificaciones||[]).map(x=>`<div>${escapeHtml(x.valor)}: <b>${x.total}</b></div>`).join('')||'<span class="muted">Sin calificaciones.</span>';$('devices').innerHTML=Object.entries(d.dispositivos||{}).map(([k,v])=>`<div>${escapeHtml(k)}: <b>${v}</b></div>`).join('');$('comments').innerHTML=(d.comentariosRecientes||[]).map(x=>`<div class="pagecard"><b>${escapeHtml(x.cuento)}</b><div>${escapeHtml(x.comentario)}</div><span class="hint">${escapeHtml(x.fecha)}</span></div>`).join('')||'<span class="muted">No hay comentarios registrados.</span>';$('storyMetrics').innerHTML=(d.porCuento||[]).map(x=>`<tr><td>${escapeHtml(x.titulo)}</td><td>${x.aperturas}</td><td>${x.votos}</td><td>${x.comentarios}</td></tr>`).join('')||'<tr><td colspan="4">Sin datos.</td></tr>';}
+function pulseNormalize(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+function pulseIsTestStory(story){const title=pulseNormalize(story&&story.titulo);return title==='el cuento de prueba'||title==='cuento de prueba'||/^(test|demo)(?:\b|[-_])/.test(title);}
+function pulseKpi(label,value,meta){return `<article class="pulse-kpi"><span class="pulse-kpi-label">${escapeHtml(label)}</span><strong>${escapeHtml(String(value))}</strong><small>${escapeHtml(meta)}</small></article>`;}
+async function loadMetrics(){
+ const d=await api('admin_metricas');
+ const published=(Array.isArray(stories)?stories:[]).filter(s=>String(s.tipoContenido||'').toUpperCase()==='NATIVO'&&String(s.estadoContenido||'').toUpperCase()==='PUBLICADO'&&!pulseIsTestStory(s));
+ const allowed=new Set(published.map(s=>String(s.idCuento||'')));
+ const metrics=(Array.isArray(d.porCuento)?d.porCuento:[]).filter(x=>allowed.has(String(x.idCuento||'')));
+ const totalOpens=metrics.reduce((n,x)=>n+Number(x.aperturas||0),0);
+ const totalVotes=metrics.reduce((n,x)=>n+Number(x.votos||0),0);
+ const totalComments=metrics.reduce((n,x)=>n+Number(x.comentarios||0),0);
+ const coverCount=published.filter(s=>String(s.portadaFileId||'').trim()||String(s.portadaUrl||'').trim()).length;
+ const coverRate=published.length?Math.round(coverCount/published.length*100):0;
+ const opinionRate=totalOpens?((totalVotes/totalOpens)*100):0;
+ $('kpis').innerHTML=[
+  pulseKpi('Cuentos NATIVO publicados',published.length.toLocaleString('es-CO'),`Portadas: ${coverCount}/${published.length} · ${coverRate}% · meta 100%`),
+  pulseKpi('Aperturas',totalOpens.toLocaleString('es-CO'),'Meta mensual pendiente de parametrizar'),
+  pulseKpi('Lecturas efectivas','No disponible','El endpoint admin actual no expone lectura_50 / lectura_fin'),
+  pulseKpi('Tasa de opinión',`${opinionRate.toLocaleString('es-CO',{maximumFractionDigits:1})}%`,`${totalVotes.toLocaleString('es-CO')} votos / ${totalOpens.toLocaleString('es-CO')} aperturas · meta pendiente`)
+ ].join('');
+ const socios=Number(d.totalSocios||0);
+ const missingCovers=Math.max(0,published.length-coverCount);
+ $('attentionMetrics').innerHTML=[
+  `<div class="pulse-attention-item"><strong>${socios.toLocaleString('es-CO')}</strong><span>Socios registrados · sin certificar aquí</span></div>`,
+  `<div class="pulse-attention-item"><strong>${totalComments.toLocaleString('es-CO')}</strong><span>Comentarios recibidos por revisar</span></div>`,
+  `<div class="pulse-attention-item"><strong>${missingCovers.toLocaleString('es-CO')}</strong><span>Cuentos publicados sin portada</span></div>`
+ ].join('');
+ const devices=d.dispositivos||{};
+ const known=[['Movil','Móvil'],['Tablet','Tablet'],['Escritorio','Escritorio']];
+ $('devices').innerHTML=known.map(([key,label])=>`<div class="pulse-device"><strong>${Number(devices[key]||0).toLocaleString('es-CO')}</strong><span>${label}</span></div>`).join('');
+ const unknown=Number(devices['No especificado']||0);
+ $('deviceNote').textContent=`${unknown.toLocaleString('es-CO')} accesos históricos sin clasificación se excluyen del gráfico visible; se conservan en el registro y no se reasignan sin evidencia.`;
+ const sorted=metrics.slice().sort((a,b)=>Number(b.aperturas||0)-Number(a.aperturas||0)||String(a.titulo||'').localeCompare(String(b.titulo||''),'es'));
+ $('storyMetrics').innerHTML=sorted.map(x=>`<tr><td>${escapeHtml(x.titulo||'Cuento')}</td><td>${Number(x.aperturas||0).toLocaleString('es-CO')}</td><td><span class="muted">No expuesto por API</span></td><td>${Number(x.votos||0).toLocaleString('es-CO')}</td></tr>`).join('')||'<tr><td colspan="4">No hay cuentos NATIVO publicados con métricas verificables.</td></tr>';
+ $('ratings').innerHTML=`<div><b>${totalVotes.toLocaleString('es-CO')}</b> votos asociados por UUID al catálogo publicado</div><div class="pulse-footnote">La tasa se calcula sobre aperturas registradas, no sobre lectores únicos.</div>`;
+ $('comments').innerHTML=`<div class="pulse-comments-status"><b>${totalComments.toLocaleString('es-CO')} comentarios recibidos</b><br>En revisión editorial. Los textos no se muestran en este tablero ni en la vitrina pública.</div>`;
+}
+
 // [HITO BLACES: EDITORIAL_STUDIO_TABS] Estado editorial separado de la vista; una sola página visible por pestaña.
-function clearEditor(){['storyId','title','category','authors','description','gemini'].forEach(id=>$(id).value='');$('kind').value='NATIVO';$('kind').disabled=false;$('authorCatalog').value='';$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');$('coverFile').value='';$('coverPreview').src='';$('coverPreview').style.display='none';$('coverPlaceholder').style.display='block';$('coverFileName').textContent='Aún no has seleccionado una imagen.';coverPreviewUrl='';pageModels=[];activePage=0;draftSaved=false;editorDirty=true;$('confirmNative').checked=false;$('confirmNative').disabled=false;$('saveStory').disabled=false;$('editorHeading').textContent='Crear cuento NATIVO';$('legacyEditorNote').classList.add('hidden');addPage();activePage=0;renderStudio();toggleKind();updateCoverPreview();updatePublishState();editorFeedback('Completa los datos editoriales y guarda el borrador para habilitar la publicación.');$('saveStory').disabled=false;}
+function clearEditor(){if(typeof lidContract!=='undefined'){lidContract=null;lidAssets=[];lidCoverFile=null;lidActiveAssetIndex=-1;const tray=$('lidAssetTray');if(tray)tray.replaceChildren();if($('lidFolderFiles'))$('lidFolderFiles').value='';if($('lidMultiFiles'))$('lidMultiFiles').value='';if($('lidOperation'))$('lidOperation').value='nuevo';if($('lidExisting')){$('lidExisting').value='';$('lidExisting').disabled=true;}}['storyId','title','category','authors','description','gemini'].forEach(id=>$(id).value='');$('kind').value='NATIVO';$('kind').disabled=false;$('authorCatalog').value='';$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');$('coverFile').value='';updateAssetThumb('cover','','Aún no has seleccionado una imagen.');updateAssetThumb('page','','Ilustración opcional.');$('coverPreview').src='';$('coverPreview').style.display='none';$('coverPlaceholder').style.display='block';$('coverFileName').textContent='Aún no has seleccionado una imagen.';coverPreviewUrl='';pageModels=[];activePage=0;draftSaved=false;editorDirty=true;$('confirmNative').checked=false;if($('lidSaveDraft'))$('lidSaveDraft').checked=false;$('confirmNative').disabled=false;$('saveStory').disabled=false;$('editorHeading').textContent='Crear cuento NATIVO';$('legacyEditorNote').classList.add('hidden');addPage();activePage=0;renderStudio();toggleKind();updateCoverPreview();updatePublishState();if(typeof updateImagePanelAvailability==='function')updateImagePanelAvailability();editorFeedback('Completa los datos editoriales y guarda el borrador para habilitar la publicación.');$('saveStory').disabled=false;}
 function startNewStory(kind){
   const hasContent=!!String($('storyId').value||'').trim()||
    ['title','category','authors','description','gemini'].some(id=>String($(id).value||'').trim())||
@@ -180,16 +948,19 @@ function startNewStory(kind){
   tab('editor');
   loadCatalogs().catch(()=>{});
 }
-function toggleKind(){const nat=$('kind').value==='NATIVO';$('nativeFields').classList.remove('hidden');$('confirmNative').closest('.editor-confirm').classList.toggle('hidden',!nat);$('geminiField').classList.toggle('hidden',nat);$('legacyTools').classList.toggle('hidden',nat);$('legacyCoverNote').classList.toggle('hidden',nat);$('legacyEditorNote').classList.toggle('hidden',nat);$('pageTabs').classList.toggle('hidden',!nat);$('pageEditor').classList.toggle('hidden',!nat||activePage===0);$('coverEditor').classList.toggle('hidden',nat&&activePage!==0);$('publishNative').classList.toggle('hidden',!nat);$('saveStory').textContent=nat?'💾 Guardar borrador':'💾 Guardar cambios';updatePublishState();}
+function toggleKind(){const nat=$('kind').value==='NATIVO';$('nativeFields').classList.remove('hidden');$('confirmNative').closest('.editor-confirm').classList.toggle('hidden',!nat);$('geminiField').classList.toggle('hidden',nat);$('legacyTools').classList.toggle('hidden',nat);$('legacyCoverNote').classList.toggle('hidden',nat);$('legacyEditorNote').classList.toggle('hidden',nat);$('pageTabs').classList.toggle('hidden',!nat);$('pageEditor').classList.toggle('hidden',!nat||activePage===0);$('coverEditor').classList.toggle('hidden',nat&&activePage!==0);$('publishNative').classList.toggle('hidden',!nat);$('saveStory').textContent=nat?' Guardar borrador':' Guardar cambios';updatePublishState();}
 function addPage(data){pageModels.push({texto:data&&data.texto||'',textoAlt:data&&data.textoAlt||'',idRecurso:data&&data.idRecurso||'',imagenUrl:data&&data.imagenUrl||'',file:null});activePage=pageModels.length;renderStudio();markEditorDirty();}
 function removeCurrentPage(){if(pageModels.length<=1){editorFeedback('El cuento debe conservar al menos una página.','warn');return;}pageModels.splice(activePage-1,1);activePage=Math.max(1,Math.min(activePage,pageModels.length));renderStudio();markEditorDirty();}
-function renderStudio(){const tabs=$('pageTabs');tabs.innerHTML='<button type="button" class="page-tab '+(activePage===0?'active':'')+'" data-page-tab="0">📖 Portada</button>'+pageModels.map((p,i)=>'<button type="button" class="page-tab '+(activePage===i+1?'active':'')+'" data-page-tab="'+(i+1)+'">📄 Pág. '+(i+1)+'</button>').join('')+'<button type="button" class="page-tab add-page-tab" id="addPage">＋ Añadir página</button>';
+function renderStudio(){const status=$('pageStatusLabel');if(status)status.textContent=activePage===0?'Portada':'Página '+activePage;const tabs=$('pageTabs');tabs.innerHTML='<button type="button" class="page-tab '+(activePage===0?'active':'')+'" data-page-tab="0"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v16.5M8 7h8"/></svg> Portada</button>'+pageModels.map((p,i)=>'<button type="button" class="page-tab '+(activePage===i+1?'active':'')+'" data-page-tab="'+(i+1)+'"> Pág. '+(i+1)+'</button>').join('')+'<button type="button" class="page-tab add-page-tab" id="addPage">＋ Añadir página</button>';
  tabs.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{capturePageEditor();activePage=Number(b.dataset.pageTab);renderStudio();}));$('addPage').addEventListener('click',()=>{capturePageEditor();addPage();});
  $('coverEditor').classList.toggle('hidden',activePage!==0);$('pageEditor').classList.toggle('hidden',activePage===0);
- if(activePage===0){updateCoverPreview();return;}const p=pageModels[activePage-1];if(!p)return;$('pageEditorHeading').textContent='Página '+activePage;$('pagePreviewNumber').textContent='PÁGINA '+activePage;$('pageNumberStamp').textContent='Página '+activePage;$('pageText').value=p.texto;$('pageAlt').value=p.textoAlt;$('pagePreviewText').textContent=p.texto||'El texto narrativo aparecerá aquí mientras escribes.';$('pagePreviewAlt').textContent=p.textoAlt||'Texto alternativo de la ilustración';const src=p.file?URL.createObjectURL(p.file):(p.imagenUrl||'');if(p.file){$('pagePreview').src=src;}else{setDrivePreview($('pagePreview'),src,p.imagenFallbackUrl||'');}$('pagePreview').style.display=src?'block':'none';$('pagePlaceholder').style.display=src?'none':'block';$('pageFile').value='';$('pageFileName').textContent=p.file?p.file.name:(p.imagenUrl?'Ilustración guardada en Drive.':'Ilustración opcional.');}
+ if(activePage===0){updateCoverPreview();return;}const p=pageModels[activePage-1];if(!p)return;$('pageEditorHeading').textContent='Página '+activePage;$('pagePreviewNumber').textContent='PÁGINA '+activePage;$('pageNumberStamp').textContent='Página '+activePage;$('pageText').value=p.texto;$('pageAlt').value=p.textoAlt;$('pagePreviewText').textContent=p.texto||'El texto narrativo aparecerá aquí mientras escribes.';$('pagePreviewAlt').textContent=p.textoAlt||'Texto alternativo de la ilustración';const src=p.file?URL.createObjectURL(p.file):(p.imagenUrl||'');if(p.file){$('pagePreview').src=src;}else{setDrivePreview($('pagePreview'),src,p.imagenFallbackUrl||'');}$('pagePreview').style.display=src?'block':'none';$('pagePlaceholder').style.display=src?'none':'block';$('pageFile').value='';$('pageFileName').textContent=p.file?p.file.name:(p.imagenUrl?'Ilustración guardada en Drive.':'Ilustración opcional.');updateAssetThumb('page',p.file?URL.createObjectURL(p.file):(p.imagenUrl||''),p.file?p.file.name:(p.imagenUrl?'Ilustración guardada en Drive.':'Ilustración opcional.'),p.file?'':(p.imagenFallbackUrl||''));}
 function capturePageEditor(){if(activePage<1||!pageModels[activePage-1])return;const p=pageModels[activePage-1];p.texto=$('pageText').value;p.textoAlt=$('pageAlt').value;}
-function updateCoverPreview(){const title=$('title').value.trim()||'Título del cuento',desc=$('description').value.trim()||'La sinopsis aparecerá aquí.',authors=$('authors').value.trim()||'Autor / Autores';$('coverTitlePreview').textContent=title;$('coverDescriptionPreview').textContent=desc;$('coverAuthorPreview').textContent=authors;const src=coverPreviewUrl||$('coverPreview').dataset.savedUrl||'';if(coverPreviewUrl){$('coverPreview').src=src;}else{setDrivePreview($('coverPreview'),src,$('coverPreview').dataset.fallback||'');}$('coverPreview').style.display=src?'block':'none';$('coverPlaceholder').style.display=src?'none':'block';}
-function normalizeAuthorValue(v){return String(v||'').normalize('NFC').replace(/\s+/g,' ').trim();}
+function updateCoverPreview(){const title=$('title').value.trim()||'Título del cuento',desc=$('description').value.trim()||'La sinopsis aparecerá aquí.',authors=$('authors').value.trim()||'Autor / Autores';$('coverTitlePreview').textContent=title;$('coverDescriptionPreview').textContent=desc;$('coverAuthorPreview').textContent=authors;const src=coverPreviewUrl||$('coverPreview').dataset.savedUrl||'';if(coverPreviewUrl){$('coverPreview').src=src;}else{setDrivePreview($('coverPreview'),src,$('coverPreview').dataset.fallback||'');}$('coverPreview').style.display=src?'block':'none';$('coverPlaceholder').style.display=src?'none':'block';requestAnimationFrame(fitCoverSynopsis);}
+function fitCoverSynopsis(){const p=$('coverDescriptionPreview');if(!p)return;let size=16;p.style.fontSize=size+'px';p.style.overflow='visible';const copy=p.closest('.book-copy');if(!copy)return;while(size>10&&copy.scrollHeight>copy.clientHeight){size-=.5;p.style.fontSize=size+'px';}if(copy.scrollHeight>copy.clientHeight){p.style.fontSize='10px';p.style.lineHeight='1.15';}}
+
+function normalizeAuthorKey(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/\s+/g,' ').trim();}
+function normalizeAuthorValue(v){const stop=new Set(['y','e','de','del','la','las','los','da','do','dos','van','von']);return String(v||'').normalize('NFC').replace(/\s+/g,' ').trim().toLocaleLowerCase('es').split(' ').map((w,i)=>{if(!w)return w;const parts=w.split(/([-'])/);return parts.map((part,j)=>j%2?part:(i>0&&stop.has(part)?part:part.charAt(0).toLocaleUpperCase('es')+part.slice(1))).join('');}).join(' ');}
 async function optimizarImagenCliente(file){if(!file)return file;if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('Formato de imagen no compatible.');let bitmap;try{bitmap=await createImageBitmap(file);}catch(e){bitmap=null;}let width,height,draw;if(bitmap){width=bitmap.width;height=bitmap.height;draw=ctx=>ctx.drawImage(bitmap,0,0,width,height);}else{const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url;});width=img.naturalWidth;height=img.naturalHeight;draw=ctx=>ctx.drawImage(img,0,0,width,height);}finally{URL.revokeObjectURL(url);}}const scale=Math.min(1,1200/Math.max(width,height));const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(bitmap){ctx.drawImage(bitmap,0,0,w,h);bitmap.close();}else{const u=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=u;});ctx.drawImage(img,0,0,w,h);}finally{URL.revokeObjectURL(u);}}const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));if(!blob)throw Error('No fue posible optimizar '+file.name);const name=file.name.replace(/\.[^.]+$/,'')+'_opt.jpg';return new File([blob],name,{type:'image/jpeg',lastModified:Date.now()});}
 function fileBase64(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(file.size>5*1024*1024)return reject(Error(file.name+' optimizada supera 5 MiB.'));const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('No se pudo leer '+file.name));r.readAsDataURL(file);});}
 // [HITO BLACES: UPLOAD_DRIVE] Progreso explícito para cada recurso, sin ocultar errores locales.
@@ -208,16 +979,18 @@ async function saveStory(){const kind=$('kind').value;let data;if(kind==='NATIVO
  editorFeedback(id?'Guardando cambios del borrador…':'Creando borrador NATIVO…','warn');if(!id){const d=await api('crear_borrador',{contrato:'club-lectura.publicar-cuento',version:'1.1',datos:data});id=d.idCuento;if(!id)throw Error('El backend no devolvió ID_Cuento; no se continuará con las cargas.');$('storyId').value=id;$('editorHeading').textContent='Editar borrador NATIVO';}else await api('actualizar_metadatos',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id,datos:data});
  const cover=$('coverFile').files[0];if(cover){const up=await upload(cover,id,'PORTADA','Subiendo portada a Drive…');$('coverPreview').dataset.savedUrl=up.url||'';$('coverPreview').dataset.fallback=up.fallbackUrl||'';coverPreviewUrl='';$('coverFileName').textContent='Portada cargada y registrada en Drive.';$('coverFile').value='';}
  const pages=[];for(let i=0;i<pageModels.length;i++){const p=pageModels[i];let rid=p.idRecurso;if(p.file){const up=await upload(p.file,id,'IMAGEN_PAGINA','Subiendo ilustración '+(i+1)+' de '+pageModels.length+' a Drive…');rid=up.idRecurso;p.idRecurso=rid;p.imagenUrl=up.url||'';p.imagenFallbackUrl=up.fallbackUrl||'';p.file=null;}pages.push({numeroPagina:i+1,texto:p.texto.trim(),textoAlt:p.textoAlt.trim(),idRecurso:rid||''});}
- editorFeedback('Guardando '+pages.length+' página(s) y verificando recursos…','warn');await api('guardar_paginas',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id,paginas:pages});draftSaved=true;editorDirty=false;$('confirmNative').disabled=false;$('confirmNative').checked=false;updatePublishState();editorFeedback('✓ Borrador guardado correctamente. ID_Cuento: '+id,'ok');await loadLibrary();renderStudio();}
+ editorFeedback('Guardando '+pages.length+' página(s) y verificando recursos…','warn');await api('guardar_paginas',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id,paginas:pages});draftSaved=true;editorDirty=false;currentEditorStatus='BORRADOR';$('confirmNative').disabled=false;updatePublishState();editorFeedback('✓ Borrador guardado correctamente. ID_Cuento: '+id,'ok');await loadLibrary();renderStudio();}
 async function editStory(id){
+ lidContract=null;lidAssets=[];lidCoverFile=null;
  const requiredNodes=['libraryStatus','stories','storyId','kind','title','category','authors','authorCatalog','description','gemini','coverPreview','coverPlaceholder','coverFileName','editorHeading','legacyEditorNote','pageTabs','coverEditor','pageEditor','saveStory','resetEditor','confirmNative','publishNative'];
  const missing=requiredNodes.filter(key=>!$(key));
  if(missing.length){const message='No se puede abrir el cuento: faltan elementos del editor ('+missing.map(x=>'#'+x).join(', ')+').';setLibraryStatus(message,'err');throw Error(message);}
  if(!id){const message='La fila de Biblioteca no contiene ID_Cuento.';setLibraryStatus(message,'err');throw Error(message);}
+ tab('editor');showWorktable();setEditorProgress(true,'Cargando cuento y recursos editoriales…');editorFeedback('Cargando cuento y recursos editoriales…','warn');
  const put=(key,fn)=>{const node=$(key);if(!node)throw Error('Falta el elemento requerido #'+key+'.');fn(node);return node;};
  // Los catálogos ya cargados se reutilizan; si aún no están listos, api() los serializa.
  if(!Array.isArray(catalogs.categories)||!catalogs.categories.length)await loadCatalogs();
- const selected=stories.find(x=>storyIdOf(x)===String(id));if(selected&&String(selected.tipoContenido).toUpperCase()==='NATIVO'&&String(selected.estadoContenido).toUpperCase()==='PUBLICADO'){if(!confirm('EDITAR NATIVO PUBLICADO\n\nEl cuento pasará temporalmente a BORRADOR y dejará de estar disponible en el portal público. Volverá a PUBLICADO solo después de guardar, validar y pulsar Publicar NATIVO. ¿Continuar?'))return false;await api('admin_preparar_edicion_nativo',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id});await loadLibrary();}
+ const selected=stories.find(x=>storyIdOf(x)===String(id));if(selected&&String(selected.tipoContenido).toUpperCase()==='NATIVO'&&String(selected.estadoContenido).toUpperCase()==='PUBLICADO'){if(!confirm('EDITAR NATIVO PUBLICADO\n\nEl cuento pasará temporalmente a BORRADOR y dejará de estar disponible en el portal público. Volverá a PUBLICADO solo después de guardar, validar y pulsar Publicar NATIVO. ¿Continuar?')){setEditorProgress(false);tab('library');return false;}await api('preparar_edicion_nativo',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id});await loadLibrary();}
  editorFeedback('Cargando cuento y recursos editoriales…','warn');setLibraryStatus('Solicitud enviada: admin_obtener_cuento · '+id,'warn');
  const d=await api('admin_obtener_cuento',{idCuento:id});
  if(!d||String(d.idCuento||'')!==String(id)){const message='El backend no devolvió el detalle del cuento solicitado (ID esperado: '+id+').';setLibraryStatus(message,'err');throw Error(message);}
@@ -237,17 +1010,18 @@ async function editStory(id){
  activePage=0;
  put('coverPreview',n=>{n.dataset.savedUrl=d.portadaUrl||'';n.dataset.fallback=d.portadaFallbackUrl||'';if(d.portadaUrl)setDrivePreview(n,d.portadaUrl,d.portadaFallbackUrl||'');else{n.removeAttribute('src');n.onerror=null;}n.style.display=d.portadaUrl?'block':'none';});
  put('coverPlaceholder',n=>n.style.display=d.portadaUrl?'none':'block');
- put('coverFileName',n=>n.textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.');
- put('editorHeading',n=>n.textContent='Editar '+tipo+' · '+(d.titulo||''));
+ put('coverFileName',n=>n.textContent=d.portadaUrl?'Portada guardada en Drive.':'Aún no hay portada.');if(d.portadaUrl)updateAssetThumb('cover',d.portadaUrl,'Portada guardada en Drive.',d.portadaFallbackUrl||'');else updateAssetThumb('cover','','Aún no hay portada.');
+ put('editorHeading',n=>n.textContent=d.titulo||'Editar cuento');
  put('legacyEditorNote',n=>n.classList.toggle('hidden',tipo==='NATIVO'));
- toggleKind();renderStudio();tab('editor');
+ toggleKind();renderStudio();tab('editor');showWorktable();
  const published=String(d.estadoContenido||'').toUpperCase()==='PUBLICADO';
  put('saveStory',n=>n.disabled=false);put('resetEditor',n=>n.disabled=false);
  draftSaved=!published;editorDirty=false;
- put('confirmNative',n=>{n.checked=false;n.disabled=published;});
- updatePublishState();
+ put('confirmNative',n=>{n.checked=false;n.disabled=false;});
+ updatePublishState();setHumanEditorState(published?'Publicado':'Guardado');
+ currentEditorStatus=String(d.estadoContenido||'').toUpperCase();setEditorProgress(false);
  editorFeedback(published&&tipo==='LEGADO'?'LEGADO publicado: puedes actualizar sus metadatos, enlace Gemini y portada con Guardar cambios.':(published?'NATIVO publicado. La edición controlada requiere pasarlo a BORRADOR.':'Borrador cargado. Revisa el contenido, confirma la revisión y publica cuando esté listo.'),'ok');
- setLibraryStatus('Detalle cargado correctamente: '+tipo+' · '+(d.estadoContenido||'')+'. Portada, páginas, textos, categoría y autores recuperados.','ok');
+ setLibraryStatus('Detalle cargado correctamente: '+tipo+' · '+(d.estadoContenido||'')+'. Portada, páginas, textos, categoría y autores recuperados.','ok');updatePublishState();
  return d;
 }
 async function publishNative(){
@@ -255,12 +1029,13 @@ async function publishNative(){
  if(!id)throw Error('Guarda primero el borrador: todavía no existe ID_Cuento.');
  if(!draftSaved||editorDirty)throw Error('Guarda primero los cambios del borrador antes de publicar.');
  if(!$('confirmNative').checked||$('confirmNative').disabled)throw Error('Marca la confirmación de revisión editorial antes de publicar.');
- if(!updatePublishState())throw Error('El borrador no cumple las condiciones de publicación. Revisa los campos requeridos y guarda los cambios.');
- if(!confirm('PUBLICAR CUENTO NATIVO\n\nEl cuento quedará visible en el portal público con la portada y páginas guardadas. ¿Confirmas la publicación?'))return;publishInProgress=true;updatePublishState();editorFeedback('Publicando cuento NATIVO…','warn');
+ const requiredForPublish=['title','category','authors','description'].every(key=>String($(key).value||'').trim().length>0);if(!requiredForPublish||$('kind').value!=='NATIVO')throw Error('El borrador no cumple las condiciones de publicación. Revisa los campos requeridos y guarda los cambios.');
+ if(!confirm('PUBLICAR CUENTO NATIVO\n\nEl cuento quedará visible en el portal público con la portada y páginas guardadas. ¿Confirmas la publicación?'))return false;publishInProgress=true;updatePublishState();editorFeedback('Publicando cuento NATIVO…','warn');
  try{
   await api('publicar_nativo',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id});
-  editorFeedback('🚀 Publicación NATIVO confirmada. ID_Cuento: '+id,'ok');draftSaved=false;editorDirty=true;$('saveStory').disabled=true;$('confirmNative').disabled=true;
+  editorFeedback(' Publicación NATIVO confirmada. ID_Cuento: '+id,'ok');draftSaved=false;editorDirty=true;$('saveStory').disabled=true;$('confirmNative').disabled=false;
   await loadLibrary();
+  return true;
  }finally{publishInProgress=false;updatePublishState();}
 }
 // [HITO BLACES: LEGACY_COMPAT] Se conserva la ayuda editorial Storybook de ENTREGA_05.1.
@@ -269,11 +1044,105 @@ function parseLegacyBlock(){const s=$('legacyRaw').value.replace(/\r/g,'');const
 
 async function copyStoryPrompt(){try{await navigator.clipboard.writeText(storybookPrompt);setStatus('Prompt de Storybook copiado. Pégalo en un chat nuevo de Gemini.','ok');}catch(e){setStatus('No fue posible copiar automáticamente; selecciona y copia el prompt desde el código de ayuda del proyecto.','warn');}}
 async function publishLegacy(){const d={titulo:$('lTitle').value.trim(),categoria:$('lCategory').value.trim(),autores:$('lAuthors').value.trim(),descripcion:$('lDescription').value.trim(),enlaceGemini:$('lGemini').value.trim()};if(Object.values(d).some(v=>!v))throw Error('Completa todos los campos LEGADO.');const u=new URL(d.enlaceGemini);if(u.protocol!=='https:'||!['share.gemini.google','gemini.google.com','gemini.google'].includes(u.hostname))throw Error('Enlace Gemini HTTPS inválido.');if(!$('confirmLegacy').checked)throw Error('Confirma la revisión editorial.');const key='mec-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));const t=token(),url=endpoint();const r=await fetch(url,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'publicar_cuento',contrato:'club-lectura.publicar-cuento',version:'1.0',token:t,idempotencyKey:key,datos:d})});const out=await r.json();if(!out.ok)throw Error(out.mensaje||out.codigo||'Publicación no confirmada.');setStatus('LEGADO publicado. ID: '+(out.idRegistro||''),'ok');$('confirmLegacy').checked=false;await loadLibrary();}
-bindLibraryEditDelegation();
-$('createNativeTop').addEventListener('click',()=>startNewStory('NATIVO'));
-$('createLegacyTop').addEventListener('click',()=>startNewStory('LEGADO'));
-$('connect').addEventListener('click',async()=>{try{endpoint();token();await loadLibrary();await loadMetrics();activateAdminSession();setStatus('Conexión administrativa confirmada por el backend.','ok');editorFeedback(catalogs.categories.length?'Catálogos cargados. Ya puedes trabajar en el Estudio Editorial.':'No hay categorías disponibles en Parametros_Categorias; verifica ese catálogo antes de guardar.','warn');}catch(e){setStatus(e.message,'err');}});$('logout').addEventListener('click',logout);$('headerLogout').addEventListener('click',logout);$('refreshMetrics').addEventListener('click',async()=>{try{await loadMetrics();setStatus('Indicadores actualizados.','ok');}catch(e){setStatus(e.message,'err');}});$('refreshLibrary').addEventListener('click',async()=>{try{await loadLibrary();setStatus('Biblioteca actualizada.','ok');}catch(e){setStatus(e.message,'err');}});$('kind').addEventListener('change',()=>{toggleKind();markEditorDirty();});$('saveStory').addEventListener('click',async()=>{try{editorFeedback('Validando datos…','warn');await saveStory();}catch(e){editorFeedback('No se guardó: '+e.message,'err');}});$('publishNative').addEventListener('click',async()=>{try{await publishNative();}catch(e){editorFeedback('No se publicó: '+e.message,'err');}finally{updatePublishState();}});$('resetEditor').addEventListener('click',()=>{if(($('storyId').value||editorDirty)&&!confirm('Limpiar el editor\n\nSe descartarán los cambios no guardados. ¿Continuar?'))return;clearEditor();editorFeedback('Editor limpio. Puedes comenzar un nuevo cuento.','');});$('confirmNative').addEventListener('change',()=>{updatePublishState();});['title','category','authors','description','gemini'].forEach(id=>$(id).addEventListener('input',()=>{markEditorDirty();updateCoverPreview();}));$('category').addEventListener('change',markEditorDirty);$('authorCatalog').addEventListener('change',()=>{const v=$('authorCatalog').value;if(v==='__new__'){$('authors').value='';$('authors').classList.remove('hidden');$('addAuthorToCombo').classList.remove('hidden');$('authorRegistrationRow').classList.add('active');$('authors').focus();}else if(v){$('authors').value=v;$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');}else{$('authors').value='';$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');}markEditorDirty();updatePublishState();});$('authors').addEventListener('input',()=>{markEditorDirty();updateCoverPreview();});$('addAuthorToCombo').addEventListener('click',()=>{const name=normalizeAuthorValue($('authors').value);if(!name){$('authors').focus();editorFeedback('Escribe el nombre del autor antes de agregarlo al combo.','warn');return;}const existing=catalogs.authors.find(x=>x.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'));const value=existing||name;if(!existing){catalogs.authors.push(name);catalogs.authors.sort((x,y)=>x.localeCompare(y,'es'));fillAuthorSelect();} $('authorCatalog').value=value;$('authors').value=value;$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');editorFeedback('Autor agregado y seleccionado: '+value,'ok');markEditorDirty();updateCoverPreview();});$('coverFile').addEventListener('change',()=>{const f=$('coverFile').files[0];if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){$('coverFile').value='';editorFeedback('La portada debe ser JPEG, PNG o WebP y no superar 5 MiB.','err');return;}coverPreviewUrl=URL.createObjectURL(f);$('coverFileName').textContent=f.name;updateCoverPreview();markEditorDirty();}});$('pageText').addEventListener('input',()=>{capturePageEditor();$('pagePreviewText').textContent=$('pageText').value||'El texto narrativo aparecerá aquí mientras escribes.';const suggested=$('pageText').value.trim().replace(/\s+/g,' ').slice(0,180);if(!$('pageAlt').value.trim()||$('pageAlt').dataset.autosuggest==='1'){$('pageAlt').value=suggested;$('pageAlt').dataset.autosuggest='1';capturePageEditor();$('pagePreviewAlt').textContent=suggested||'Texto alternativo de la ilustración';}markEditorDirty();});$('pageAlt').addEventListener('input',()=>{$('pageAlt').dataset.autosuggest='0';});$('pageAlt').addEventListener('input',()=>{capturePageEditor();$('pagePreviewAlt').textContent=$('pageAlt').value||'Texto alternativo de la ilustración';markEditorDirty();});$('pageFile').addEventListener('change',()=>{const f=$('pageFile').files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){$('pageFile').value='';editorFeedback('La ilustración debe ser JPEG, PNG o WebP y no superar 5 MiB.','err');return;}pageModels[activePage-1].file=f;const u=URL.createObjectURL(f);$('pagePreview').src=u;$('pagePreview').style.display='block';$('pagePlaceholder').style.display='none';$('pageFileName').textContent=f.name;markEditorDirty();});$('removePage').addEventListener('click',removeCurrentPage);$('parseLegacy').addEventListener('click',()=>{try{parseLegacyBlock();}catch(e){setStatus(e.message,'err');}});$('copyStoryPrompt').addEventListener('click',copyStoryPrompt);
+
+// [OLA3-NC02] Importación LID integrada en el Estudio Editorial.
+ const OLA3_MASTER_PROMPT=`Actúa como Asistente Editorial LID v2.4 para ¡Metidos en el Cuento!. Entrega un Contrato Editorial JSON v1.0 válido, UTF-8 y descargable. Estructura obligatoria: schema_version="1.0", metadata (id_lote, titulo, categoria, autores, edad_objetivo, sinopsis, auditoria con archivo_origen_nombre y version_plantilla_lid="v2.4"), ficha_visual_personajes, portada (prompt_imagen, texto_alt) y pages (numero, texto, prompt_imagen, texto_alt). Mantén coherencia visual de personajes, continuidad narrativa y lenguaje apropiado a la edad. No incrustes imágenes ni URLs inventadas: las ilustraciones se entregan como archivos binarios separados. Valida que cada página tenga texto y prompt; devuelve JSON puro sin Markdown.`;
+ let lidContract=null,lidAssets=[],lidCoverFile=null,lidActiveAssetIndex=-1;
+ const ola3Status=(msg,kind='')=>{const n=$('lidImportStatus');if(n){n.textContent=msg;n.dataset.kind=kind;}};
+ $('ola3CopyLid')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(OLA3_MASTER_PROMPT);ola3Status('Instrucción maestra LID v2.4 copiada.','ok');}catch(e){ola3Status('No fue posible copiar automáticamente: '+e.message,'err');}});
+ $('ola3Guide')?.addEventListener('click',()=>{const n=$('ola3GuideText');n.hidden=!n.hidden;});
+ $('lidOperation')?.addEventListener('change',()=>{$('lidExisting').disabled=$('lidOperation').value!=='actualizar';});
+ $('lidSaveDraft')?.addEventListener('change',()=>{if(lidContract)$('saveStory').textContent=$('lidSaveDraft').checked?' Guardar borrador':' Guardar y publicar';});
+ function lidPopulateExisting(){const sel=$('lidExisting');if(!sel)return;const current=sel.value;sel.replaceChildren(new Option('Selecciona un cuento existente…',''));(stories||[]).filter(x=>storyIdOf(x)&&String(x.estadoContenido||'').toUpperCase()!=='ARCHIVADO').forEach(x=>sel.add(new Option((x.titulo||'Sin título')+' · '+String(x.tipoContenido||'')+' · '+storyIdOf(x),storyIdOf(x))));if(current)sel.value=current;}
+ const _ola3LoadLibrary=loadLibrary;
+ loadLibrary=async function(){const r=await _ola3LoadLibrary.apply(this,arguments);lidPopulateExisting();return r;};
+ function lidNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
+ function lidFindActiveTitle(title){const key=lidNorm(title);if(!key)return null;const matches=(stories||[]).filter(x=>lidNorm(x.titulo)===key&&String(x.estadoContenido||'').toUpperCase()!=='ARCHIVADO'&&storyIdOf(x));matches.sort((a,b)=>{const ap=String(a.estadoContenido||'').toUpperCase()==='PUBLICADO'?1:0,bp=String(b.estadoContenido||'').toUpperCase()==='PUBLICADO'?1:0;return bp-ap;});return matches[0]||null;}
+ function lidApplyDuplicateGuard(title){const found=lidFindActiveTitle(title);if(!found){$('lidOperation').value='nuevo';$('lidExisting').value='';$('lidExisting').disabled=true;$('storyId').value='';return null;}const id=storyIdOf(found);$('lidOperation').value='actualizar';lidPopulateExisting();$('lidExisting').value=id;$('lidExisting').disabled=false;$('storyId').value=id;editorFeedback('Ya existe un cuento activo con ese título. Se cambiará a Actualización y se conservará el ID_Cuento '+id+'.','warn');$('editorHeading').textContent='Actualizar · '+(found.titulo||title);return found;}
+
+ function lidIsImage(f){return /^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);}
+ function lidExplicitNumber(name){const n=lidNorm(name).replace(/\.(jpe?g|png|webp)$/,'');let m=n.match(/^(?:imagen|img|pagina|page)(\d+)$/);if(m)return Number(m[1]);m=n.match(/^0*(\d+)$/);return m?Number(m[1]):null;}
+ function lidRenderTray(){const tray=$('lidAssetTray');if(!tray)return;tray.replaceChildren();const count=$('imageCountLabel');if(count)count.textContent=lidAssets.length+' imágenes';if($('imagesCollapsedCount'))$('imagesCollapsedCount').textContent='Imágenes ('+lidAssets.length+')';const empty=$('imagesEmpty');if(empty)empty.hidden=lidAssets.length>0;lidAssets.forEach((f,i)=>{const card=document.createElement('button');card.type='button';card.className='lid-asset';card.draggable=true;card.dataset.assetIndex=i;card.classList.toggle('active',i===lidActiveAssetIndex);let label=f===lidCoverFile?'Portada':'Imagen '+(i+1),status='Sin asignar';if(f===lidCoverFile){label='Portada';status='Asignada a la portada';}else{const pageIndex=pageModels.findIndex(p=>p.file===f);if(pageIndex>=0)status='Usada en Pág. '+(pageIndex+1);}if(status!=='Sin asignar')card.classList.add('assigned');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt=label+(status!=='Sin asignar'?' · '+status:'');card.append(im);card.title=label+' · '+status+' · clic o arrastra a una pestaña';card.setAttribute('aria-label',card.title);card.addEventListener('click',()=>lidAssignAsset(i));card.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='copy';});tray.append(card);});}
+ function lidAssignAsset(index){const f=lidAssets[index];if(!f)return;lidActiveAssetIndex=index;const url=URL.createObjectURL(f);if(activePage===0){lidCoverFile=f;coverPreviewUrl=url;$('coverFileName').textContent=f.name;updateAssetThumb('cover',url,f.name);updateCoverPreview();}else{const p=pageModels[activePage-1];p.file=f;p.imagenUrl='';p.imagenFallbackUrl='';$('pagePreview').src=url;$('pagePreview').style.display='block';$('pagePlaceholder').style.display='none';$('pageFileName').textContent=f.name;updateAssetThumb('page',url,f.name);}markEditorDirty();lidRenderTray();ola3Status('Asignada '+f.name+' a '+(activePage===0?'Portada':'Página '+activePage)+'.','ok');}
+ function lidBindDropTargets(){['studioStage','coverEditor','pageEditor','coverPreview','pagePreview'].forEach(id=>{const el=$(id);if(!el||el.dataset.lidDropBound)return;el.dataset.lidDropBound='1';el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('lid-drop-active');});el.addEventListener('dragleave',()=>el.classList.remove('lid-drop-active'));el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('lid-drop-active');const ix=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(ix)&&lidAssets[ix])lidAssignAsset(ix);});});}
+ function lidAutoAssign(){if(!lidAssets.length)return;const remaining=lidAssets.slice();const take=fn=>{const ix=remaining.findIndex(fn);return ix<0?null:remaining.splice(ix,1)[0];};lidCoverFile=take(f=>/^(portada|cover)(?:[._ -]|$)/i.test(f.name))||null;pageModels.forEach((p,i)=>{p.file=take(f=>lidExplicitNumber(f.name)===i+1)||null;});const generic=remaining.filter(lidIsImage).sort((x,y)=>(x.lastModified||0)-(y.lastModified||0)||x.name.localeCompare(y.name,'es'));if(!lidCoverFile&&generic.length)lidCoverFile=generic.shift();pageModels.forEach(p=>{if(!p.file&&generic.length)p.file=generic.shift();});if(lidCoverFile){coverPreviewUrl=URL.createObjectURL(lidCoverFile);$('coverFileName').textContent=lidCoverFile.name;updateAssetThumb('cover',coverPreviewUrl,lidCoverFile.name);}renderStudio();lidRenderTray();updateCoverPreview();lidBindDropTargets();}
+ function lidApplyContract(c){lidContract=c;const m=c.metadata||{};$('title').value=m.titulo||'';if(m.categoria&&!Array.from($('category').options).some(o=>o.value===m.categoria))$('category').add(new Option(m.categoria+' · nueva',m.categoria));$('category').value=m.categoria||'';$('authors').value=m.autores||'';const knownAuthor=(catalogs.authors||[]).some(x=>normalizeAuthorKey(x)===normalizeAuthorKey(m.autores||''));$('authorCatalog').value=knownAuthor?m.autores:'__new__';$('authors').classList.toggle('hidden',knownAuthor);$('addAuthorToCombo').classList.toggle('hidden',knownAuthor);$('authorRegistrationRow').classList.toggle('active',!knownAuthor);$('description').value=m.sinopsis||'';$('kind').value='NATIVO';$('kind').disabled=true;pageModels=(c.pages||[]).map(p=>({texto:p.texto||'',textoAlt:p.texto_alt||p.textoAlt||'',promptImagen:p.prompt_imagen||p.promptImagen||'',idRecurso:'',imagenUrl:'',imagenFallbackUrl:'',file:null}));if(!pageModels.length)throw Error('El contrato no contiene páginas.');activePage=0;lidCoverFile=null;coverPreviewUrl='';renderStudio();updateCoverPreview();lidAutoAssign();markEditorDirty();$('editorHeading').textContent=$('title').value||'Nuevo cuento';$('saveStory').textContent=$('lidSaveDraft').checked?' Guardar borrador':' Guardar y publicar';$('confirmNative').checked=false;$('lidSaveDraft').checked=false;updatePublishState();}
+ function lidCollapseImportPanel(){const panel=$('lidStudioPanel'),button=$('lidReopenPanel');if(!panel||!button)return;panel.hidden=true;panel.setAttribute('aria-expanded','false');button.hidden=false;button.setAttribute('aria-expanded','false');}
+ function lidExpandImportPanel(){const panel=$('lidStudioPanel'),button=$('lidReopenPanel');if(!panel||!button)return;panel.hidden=false;panel.setAttribute('aria-expanded','true');button.hidden=true;button.setAttribute('aria-expanded','true');}
+ $('lidReopenPanel')?.addEventListener('click',lidExpandImportPanel);
+  async function lidProcessFiles(fileList){try{const all=Array.from(fileList||[]);const jf=all.find(f=>/\.json$/i.test(f.name));if(!jf)throw Error('No se encontró un archivo JSON en la selección.');const images=all.filter(lidIsImage);if(!images.length)throw Error('No se detectaron imágenes JPEG, PNG o WebP.');const contract=JSON.parse(await jf.text());if(contract.schema_version!=='1.0'||!contract.metadata||!Array.isArray(contract.pages)||!contract.pages.length)throw Error('Contrato Editorial JSON v1.0 inválido.');lidAssets=images;const duplicate=lidApplyDuplicateGuard(contract.metadata.titulo||'');lidApplyContract(contract);if(duplicate){$('lidOperation').value='actualizar';$('lidExisting').value=storyIdOf(duplicate);$('lidExisting').disabled=false;$('storyId').value=storyIdOf(duplicate);editorFeedback('Coincidencia detectada: '+duplicate.titulo+'. Se actualizará el registro existente; no se creará otro cuento.','warn');}$('lidImportStatus').textContent='Contrato '+jf.name+' cargado · '+contract.pages.length+' páginas · '+images.length+' imágenes. DOCX ignorados.';lidBindDropTargets();lidRenderTray();lidCollapseImportPanel();setImagePanelMode('visible');showWorktable();}catch(e){ola3Status('No se pudo importar: '+e.message,'err');}}
+ $('lidFolderFiles')?.addEventListener('change',e=>lidProcessFiles(e.target.files));
+ $('lidMultiFiles')?.addEventListener('change',e=>lidProcessFiles(e.target.files));
+ $('lidChooseFiles')?.addEventListener('click',()=>$('lidMultiFiles').click());
+ const tabs=$('pageTabs');if(tabs&&!tabs.dataset.lidDropTabsBound){tabs.dataset.lidDropTabsBound='1';tabs.addEventListener('dragover',e=>{if(e.target.closest('[data-page-tab]'))e.preventDefault();});tabs.addEventListener('drop',e=>{const tab=e.target.closest('[data-page-tab]');if(!tab)return;e.preventDefault();const raw=e.dataTransfer.getData('text/plain');if(raw==='')return;const ix=Number(raw),key=tab.dataset.pageTab;if(key==='cover')activePage=0;else if(/^\d+$/.test(String(key)))activePage=Number(key);renderStudio();lidAssignAsset(ix);});}
+
+ async function ola3Call(action,extra){const body=Object.assign({contrato:'club-lectura.ola3',version:'1.0',accion:action,token:token()},extra||{});let response;try{response=await fetch(endpoint(),{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});}catch(e){throw Error('Fallo de red en '+action+': '+(e&&e.message||e));}const raw=await response.text();let out;try{out=JSON.parse(raw);}catch(_){throw Error('Respuesta no JSON del servidor en '+action+' (HTTP '+response.status+'). Inicio recibido: '+raw.slice(0,240).replace(/\s+/g,' '));}if(!response.ok)throw Error('HTTP '+response.status+' en '+action+': '+(out.mensaje||raw.slice(0,240)));if(!out||out.ok!==true)throw Error((out&&out.mensaje)||('Backend rechazó '+action+' ['+(out&&out.codigo||'sin código')+'].'));return out.datos||{};}
+ async function lidOptimize(file){const img=await createImageBitmap(file);const scale=Math.min(1,1280/Math.max(img.width,img.height));const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);img.close();let blob;try{blob=await new Promise(r=>canvas.toBlob(r,'image/webp',.84));if(!blob||blob.type!=='image/webp')throw Error('WebP no disponible');}catch(_){blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.86));}if(!blob)throw Error('No se pudo optimizar '+file.name);if(blob.size>250*1024){let q=.78;while(blob.size>250*1024&&q>=.52){blob=await new Promise(r=>canvas.toBlob(r,blob.type,q));q-=.06;}}return {blob,mime:blob.type,width:w,height:h};}
+ function lidBlobB64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob);});}
+ async function lidUpload(file,id,type,num){const opt=await lidOptimize(file),b64=await lidBlobB64(opt.blob);return ola3Call('subir_recurso_sha256',{idCuento:id,tipoRecurso:type,numeroPagina:num||undefined,nombreArchivo:(type==='PORTADA'?'portada':'pagina_'+String(num).padStart(2,'0'))+'.'+(opt.mime==='image/webp'?'webp':'jpg'),nombreOriginal:file.name,mimeType:opt.mime,base64:b64});}
+ async function saveLidEditorial(){if(!lidContract)throw Error('Primero carga un contrato LID v2.4.');const metadata=lidContract.metadata||{};metadata.titulo=$('title').value.trim();metadata.categoria=$('category').value.trim();metadata.autores=$('authors').value.trim();metadata.sinopsis=$('description').value.trim();if(!metadata.titulo||!metadata.categoria||!metadata.autores||!metadata.sinopsis)throw Error('Completa título, categoría, autores y sinopsis.');capturePageEditor();lidContract.pages=pageModels.map((p,i)=>({numero:i+1,texto:p.texto.trim(),texto_alt:p.textoAlt.trim(),prompt_imagen:p.promptImagen||''}));if(lidContract.pages.some(p=>!p.texto))throw Error('Todas las páginas deben tener texto narrativo.');if(!lidCoverFile)throw Error('Asigna una imagen a la portada.');if(pageModels.some(p=>!p.file))throw Error('Asigna una imagen a cada página antes de guardar/publicar.');const mode=$('lidOperation').value==='actualizar'?'actualizar':'nuevo',existingId=mode==='actualizar'?$('lidExisting').value:'';if(mode==='actualizar'&&!existingId)throw Error('Selecciona el cuento que se va a actualizar.');const draft=$('lidSaveDraft').checked;if(!draft&&!$('confirmNative').checked)throw Error('Antes de publicar, confirma que revisaste el texto y tienes derecho a usar estas imágenes.');if(!confirm((mode==='nuevo'?'Crear cuento NATIVO y ':'Actualizar el cuento existente conservando su ID_Cuento, votos y estadísticas y ')+(draft?'guardar como borrador':'publicar')+'?'))return {cancelled:true};const btn=$('saveStory');btn.disabled=true;try{editorFeedback('Normalizando esquema e integrando contrato LID…','warn');await ola3Call('normalizar_esquema',{});const r=await ola3Call('ingestar_json',{modo:mode,idCuentoExistente:existingId,contratoEditorial:lidContract});const id=r.idCuento;if(!id)throw Error('El backend no devolvió ID_Cuento.');$('storyId').value=id;editorFeedback('Optimizando y subiendo portada…','warn');await lidUpload(lidCoverFile,id,'PORTADA',0);for(let i=0;i<pageModels.length;i++){editorFeedback('Optimizando y subiendo ilustración '+(i+1)+' de '+pageModels.length+'…','warn');await lidUpload(pageModels[i].file,id,'IMAGEN_PAGINA',i+1);}if(!draft){editorFeedback('Publicando cuento NATIVO…','warn');await api('publicar_nativo',{contrato:'club-lectura.publicar-cuento',version:'1.1',idCuento:id});editorFeedback('✓ Cuento PUBLICADO. ID_Cuento conservado: '+id,'ok');}else editorFeedback('✓ Borrador guardado. ID_Cuento: '+id,'ok');draftSaved=draft;editorDirty=false;await loadLibrary();return {cancelled:false,idCuento:id,estado:draft?'BORRADOR':'PUBLICADO'};}catch(e){editorFeedback('ERROR DEL SERVIDOR / GUARDADO: '+(e&&e.message||e),'err');throw e;}finally{btn.disabled=false;}}
+ lidBindDropTargets();
+ bindLibraryEditDelegation();
+
+
+$('editorPrimaryAction').addEventListener('click',async()=>{
+ const b=$('editorPrimaryAction');if(busy||b.disabled)return;
+ const publishing=!!(draftSaved&&!editorDirty&&$('storyId').value);
+ if(!$('confirmNative').checked){editorFeedback('Marca la casilla de revisión y derechos de uso para continuar.','err');return;}
+ busy=true;primaryActionMode=publishing?'publish':'draft';b.disabled=true;b.textContent=publishing?'Publicando…':'Guardando borrador…';b.className='btn primary '+(publishing?'state-publish':'state-save');
+ const progressLabel=publishing?'Publicando cuento…':'Guardando borrador…';setEditorProgress(true,progressLabel);editorFeedback(progressLabel,'warn');
+ try{
+   if(publishing){
+     $('lidSaveDraft').checked=false;
+     if(lidContract){const result=await saveLidEditorial();if(result&&result.cancelled){editorFeedback('Publicación cancelada. No se enviaron cambios.','warn');return;}currentEditorStatus='PUBLICADO';}
+     else{if(editorDirty||!draftSaved||!$('storyId').value)throw Error('El borrador debe estar guardado antes de publicar.');const published=await publishNative();if(published===false){editorFeedback('Publicación cancelada. No se envió ninguna acción al servidor.','warn');return;}currentEditorStatus='PUBLICADO';}
+     draftSaved=true;editorDirty=false;setHumanEditorState('Publicado');editorFeedback('✓ Cuento publicado correctamente.','ok');
+   }else{
+     $('lidSaveDraft').checked=true;
+     if(lidContract){const result=await saveLidEditorial();if(result&&result.cancelled){editorFeedback('Operación cancelada. No se enviaron cambios.','warn');return;}}
+     else await saveStory();
+     if(!draftSaved||editorDirty)throw Error('El servidor no confirmó el guardado del borrador.');
+     currentEditorStatus='BORRADOR';setHumanEditorState('Guardado');editorFeedback('✓ Borrador guardado correctamente. Ahora puedes publicar.','ok');
+   }
+   await loadLibrary();
+ }catch(e){editorFeedback((publishing?'No se publicó: ':'No se guardó el borrador: ')+(e&&e.message||e),'err');}
+ finally{busy=false;setEditorProgress(false);primaryActionMode='draft';updatePublishState();}
+});
+function setHumanEditorState(state){const n=$('editorHumanState');if(n)n.textContent=state||'Sin guardar';refreshTopSaveState(state||'Sin guardar');}
+$('title').addEventListener('input',()=>{if($('worktableTitle'))$('worktableTitle').textContent=$('title').value||'Nuevo cuento';if(lidContract){const match=lidFindActiveTitle($('title').value);if(match){$('lidOperation').value='actualizar';lidPopulateExisting();$('lidExisting').value=storyIdOf(match);$('lidExisting').disabled=false;$('storyId').value=storyIdOf(match);editorFeedback('Este título ya existe. Se usará el registro '+storyIdOf(match)+' para actualizarlo.','warn');}}});
+document.querySelectorAll('[data-mobile-step]').forEach(btn=>btn.addEventListener('click',()=>{const step=btn.dataset.mobileStep;document.querySelectorAll('[data-mobile-step]').forEach(x=>x.classList.toggle('active',x===btn));['data','pages','images'].forEach(k=>{const zone=$(k==='data'?'editorDataZone':k==='pages'?'editorPagesZone':'editorImagesZone');if(zone)zone.classList.toggle('mobile-step-active',k===step);});if(step==='publish')$('editorDock').scrollIntoView({behavior:'smooth',block:'end'});}));
+function applyResponsiveEditor(){const w=window.innerWidth;if(w>=768&&w<1280){$('editorDataZone').open=false;}else if(w>=1280||w<768){$('editorDataZone').open=true;}}
+applyResponsiveEditor();window.addEventListener('resize',applyResponsiveEditor);
+$('connect').addEventListener('click',async()=>{const b=$('connect');if(b.disabled)return;b.disabled=true;setConnectionProgress(true,'Conectando y cargando datos…');setStatus('Conectando con Sandbox y cargando Biblioteca, catálogos e indicadores…','warn');try{endpoint();token();await loadLibrary();lidPopulateExisting();await loadMetrics();activateAdminSession();setStatus('Conexión administrativa confirmada por el backend.','ok');editorFeedback(catalogs.categories.length?'Catálogos cargados. Ya puedes trabajar en el Estudio Editorial.':'No hay categorías disponibles en Parametros_Categorias; verifica ese catálogo antes de guardar.','warn');}catch(e){setStatus(e.message,'err');}finally{setConnectionProgress(false);b.disabled=false;}});$('logout').addEventListener('click',logout);$('headerLogout').addEventListener('click',logout);$('refreshMetrics').addEventListener('click',async()=>{try{await loadMetrics();setStatus('Indicadores actualizados.','ok');}catch(e){setStatus(e.message,'err');}});$('refreshLibrary').addEventListener('click',async()=>{try{await loadLibrary();setStatus('Biblioteca actualizada.','ok');}catch(e){setStatus(e.message,'err');}});$('kind').addEventListener('change',()=>{toggleKind();markEditorDirty();});$('saveStory').addEventListener('click',async()=>{try{if(lidContract){await saveLidEditorial();return;}editorFeedback('Validando datos…','warn');await saveStory();}catch(e){editorFeedback('No se guardó: '+e.message,'err');}});$('publishNative').addEventListener('click',async()=>{try{await publishNative();}catch(e){editorFeedback('No se publicó: '+e.message,'err');}finally{updatePublishState();}});$('resetEditor').addEventListener('click',()=>{if(($('storyId').value||editorDirty)&&!confirm('Limpiar el editor\n\nSe descartarán los cambios no guardados. ¿Continuar?'))return;clearEditor();editorFeedback('Editor limpio. Puedes comenzar un nuevo cuento.','');});$('confirmNative').addEventListener('change',()=>{updatePublishState();});['title','category','authors','description','gemini'].forEach(id=>$(id).addEventListener('input',()=>{markEditorDirty();updateCoverPreview();}));$('category').addEventListener('change',markEditorDirty);$('authorCatalog').addEventListener('change',()=>{const v=$('authorCatalog').value;if(v==='__new__'){$('authors').value='';$('authors').classList.remove('hidden');$('addAuthorToCombo').classList.remove('hidden');$('authorRegistrationRow').classList.add('active');$('authors').focus();}else if(v){$('authors').value=v;$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');}else{$('authors').value='';$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');$('authorRegistrationRow').classList.remove('active');}markEditorDirty();updatePublishState();});$('authors').addEventListener('input',()=>{markEditorDirty();updateCoverPreview();});$('addAuthorToCombo').addEventListener('click',()=>{const name=normalizeAuthorValue($('authors').value);if(!name){$('authors').focus();editorFeedback('Escribe el nombre del autor antes de agregarlo al combo.','warn');return;}const existing=catalogs.authors.find(x=>normalizeAuthorKey(x)===normalizeAuthorKey(name));const value=existing||name;if(!existing){catalogs.authors.push(name);catalogs.authors.sort((x,y)=>x.localeCompare(y,'es'));fillAuthorSelect();} $('authorCatalog').value=value;$('authors').value=value;$('authors').classList.add('hidden');$('addAuthorToCombo').classList.add('hidden');editorFeedback('Autor agregado y seleccionado: '+value,'ok');markEditorDirty();updateCoverPreview();});$('coverFile').addEventListener('change',()=>{const f=$('coverFile').files[0];if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){$('coverFile').value='';editorFeedback('La portada debe ser JPEG, PNG o WebP y no superar 5 MiB.','err');return;}coverPreviewUrl=URL.createObjectURL(f);$('coverFileName').textContent=f.name;updateAssetThumb('cover',coverPreviewUrl,f.name);updateCoverPreview();markEditorDirty();}});$('pageText').addEventListener('input',()=>{capturePageEditor();$('pagePreviewText').textContent=$('pageText').value||'El texto narrativo aparecerá aquí mientras escribes.';const suggested=$('pageText').value.trim().replace(/\s+/g,' ').slice(0,180);if(!$('pageAlt').value.trim()||$('pageAlt').dataset.autosuggest==='1'){$('pageAlt').value=suggested;$('pageAlt').dataset.autosuggest='1';capturePageEditor();$('pagePreviewAlt').textContent=suggested||'Texto alternativo de la ilustración';}markEditorDirty();});$('pageAlt').addEventListener('input',()=>{$('pageAlt').dataset.autosuggest='0';});$('pageAlt').addEventListener('input',()=>{capturePageEditor();$('pagePreviewAlt').textContent=$('pageAlt').value||'Texto alternativo de la ilustración';markEditorDirty();});$('pageFile').addEventListener('change',()=>{const f=$('pageFile').files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){$('pageFile').value='';editorFeedback('La ilustración debe ser JPEG, PNG o WebP y no superar 5 MiB.','err');return;}pageModels[activePage-1].file=f;const u=URL.createObjectURL(f);$('pagePreview').src=u;$('pagePreview').style.display='block';$('pagePlaceholder').style.display='none';$('pageFileName').textContent=f.name;updateAssetThumb('page',u,f.name);markEditorDirty();});$('removePage').addEventListener('click',removeCurrentPage);
 // [HITO BLACES: ADMIN_SESSION_STORAGE] Al cerrar sesión se elimina explícitamente; al cerrar pestaña el navegador destruye sessionStorage.
-window.addEventListener('pagehide',()=>{$('token').value='';});restoreSession();$('endpoint').value=BASE;clearEditor();tab('dashboard');
+
+// NC-OLA3-07 Fase 1B — estado visual del panel de imágenes (solo preferencia local).
+const IMAGE_PANEL_KEY='MEC_EDITOR_IMAGE_PANEL_WIDTH_V1';
+let imagePanelWidth=128,lastEditorialSaveAt=0;
+function readImagePanelWidth(){try{const n=Number(localStorage.getItem(IMAGE_PANEL_KEY));return Number.isFinite(n)?Math.max(120,Math.min(130,Math.round(n))):128;}catch(_){return 128;}}
+function saveImagePanelWidth(n){imagePanelWidth=Math.max(120,Math.min(130,Math.round(n)));try{localStorage.setItem(IMAGE_PANEL_KEY,String(imagePanelWidth));}catch(_){}applyImagePanelWidth();}
+function applyImagePanelWidth(){/* Panel lateral retirado por NC-OLA3-07. */}
+function setImagePanelMode(mode){const ed=$('editor');ed.classList.toggle('images-collapsed',mode==='folded');ed.classList.toggle('no-package-images',mode==='hidden');const zone=$('editorImagesZone');if(zone)zone.setAttribute('aria-hidden',String(mode==='hidden'));if(mode==='visible'){ed.classList.remove('images-collapsed','no-package-images');}if(mode==='folded')ed.classList.remove('no-package-images');if(mode==='hidden')ed.classList.remove('images-collapsed');}
+function updateImagePanelAvailability(){const hasPackage=!!(lidContract&&lidAssets&&lidAssets.length);if(!hasPackage){setImagePanelMode('hidden');return;}setImagePanelMode('visible');const n=$('imagesCollapsedCount');if(n)n.textContent='Imágenes ('+lidAssets.length+')';const c=$('imageCountLabel');if(c)c.textContent=lidAssets.length+' imágenes';applyImagePanelWidth();}
+function bindImagePanelControls(){
+ applyImagePanelWidth();
+ $('imagesCollapse')?.addEventListener('click',()=>setImagePanelMode('folded'));
+ $('imagesExpand')?.addEventListener('click',()=>setImagePanelMode('visible'));
+ const grip=$('imagesResizer');if(grip&&!grip.dataset.bound){grip.dataset.bound='1';let startX=0,startW=128,active=false;
+  grip.addEventListener('pointerdown',e=>{if($('editor').classList.contains('images-collapsed'))return;active=true;startX=e.clientX;startW=imagePanelWidth;grip.setPointerCapture(e.pointerId);e.preventDefault();});
+  grip.addEventListener('pointermove',e=>{if(!active)return;const delta=startX-e.clientX;const next=Math.max(120,Math.min(130,startW+delta));imagePanelWidth=next;applyImagePanelWidth();});
+  const finish=()=>{if(active){active=false;saveImagePanelWidth(imagePanelWidth);}};grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+  grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();saveImagePanelWidth(imagePanelWidth+(e.key==='ArrowLeft'?12:-12));}});
+ }
+}
+function updateAssetThumb(kind,url,name,fallback){const img=$(kind==='cover'?'coverChosenThumb':'pageChosenThumb');const label=$(kind==='cover'?'coverFileName':'pageFileName');if(img){if(url){setDrivePreview(img,url,fallback||'');img.style.display='block';}else{img.removeAttribute('src');img.onerror=null;img.style.display='none';}}if(label&&name)label.textContent=name;}
+function refreshTopSaveState(state){
+ const top=$('worktableState');if(!top)return;
+ if(state==='Guardado'){lastEditorialSaveAt=Date.now();top.textContent='Guardado hace 0 min';}
+ else top.textContent=state||'Sin guardar';
+}
+setInterval(()=>{if(lastEditorialSaveAt&&$('worktableState')&&$('worktableState').textContent.startsWith('Guardado hace')){const mins=Math.floor((Date.now()-lastEditorialSaveAt)/60000);$('worktableState').textContent='Guardado hace '+mins+' min';}},60000);
+
+window.addEventListener('pagehide',()=>{$('token').value='';});restoreSession();imagePanelWidth=readImagePanelWidth();bindImagePanelControls();$('endpoint').value=BASE;clearEditor();tab('dashboard');
 })();
 </script></body></html>

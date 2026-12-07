@@ -156,26 +156,21 @@
     .main-layout { display: flex; gap: 2rem; align-items: flex-start; position: relative; }
     .biblioteca-section { flex: 1; }
 
-    .stats-widget {
-      width: 75px; background: #2c2c2c; color: white; border-radius: 16px;
-      padding: 15px 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-      position: sticky; top: 120px; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden; cursor: pointer; z-index: 50; border: 2px solid var(--accent-yellow);
-    }
-    .stats-widget:hover { width: 400px; background: #1e1e1e; }
-    .stats-header { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-    .stats-icon { font-size: 1.8rem; min-width: 40px; text-align: center; }
-    .stats-title-text {
-      font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--accent-yellow);
-      opacity: 0; transition: opacity 0.3s ease; white-space: nowrap;
-    }
-    .stats-widget:hover .stats-title-text { opacity: 1; }
-    .chart-container {
-      position: relative; width: 370px; height: 220px; margin-top: 15px;
-      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
-    }
-    .stats-widget:hover .chart-container { opacity: 1; pointer-events: auto; }
-
+    .categoria-select-container { flex-wrap:wrap; }
+    .cover-fallback { width:100%;height:100%;padding:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;color:#fff;background:linear-gradient(145deg,#9d452d 0%,#c85a32 48%,#e9ad55 100%); }
+    .cover-fallback[hidden], .card-banner img[hidden] { display:none !important; }
+    .cover-fallback .cover-mark { font-size:1.25rem;line-height:1;filter:none; }
+    .cover-fallback strong { font-size:.68rem;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
+    .cover-fallback small { font-size:.55rem;opacity:.9;line-height:1.1; }
+    .catalog-error { grid-column:1/-1;max-width:560px;margin:1rem auto;padding:24px;text-align:center;background:#fff;border:1px solid #f0d5c7;border-radius:16px;box-shadow:0 8px 22px rgba(80,40,20,.08); }
+    .catalog-error p { color:#665b55; } .catalog-error button { border:0;border-radius:9px;padding:11px 22px;background:#1e3a8a;color:#fff;font-weight:700;cursor:pointer; }
+    .vote-quick-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0; }
+    .vote-quick-actions button { min-height:46px;border:1px solid #e6c5b4;border-radius:10px;background:#fff7f1;color:#713d2b;font-weight:700;cursor:pointer;touch-action:manipulation; }
+    .vote-quick-actions button:disabled { opacity:.55; }
+    .native-reader-cover { object-fit:contain !important;background:#fff; }
+    .native-reader-cover-fallback { width:48px;height:64px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(145deg,#9d452d,#e9ad55);color:#fff;font-size:1.5rem; }
+    .native-reader-cover-fallback[hidden] { display:none !important; }
+    .native-reader-page img.native-page-image { object-fit:contain !important; }
     .cuentos-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
     
     .cuento-card {
@@ -190,7 +185,7 @@
       display: flex; align-items: center; justify-content: center;
     }
     .card-banner span { font-size: 2.8rem; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15)); }
-    .card-banner img { width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit; }
+    .card-banner img { width:100%; height:100%; object-fit:contain; background:#f7efe7; display:block; border-radius:inherit; }
     .card-banner img[hidden] { display:none !important; }
     
     .cuento-content { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
@@ -350,70 +345,39 @@
     @media (max-width: 768px) {
       .library-header-bar { flex-direction: column; align-items: flex-start; }
       .main-layout { flex-direction: column; }
-      .stats-widget { width: 100%; position: static; margin-bottom: 1.5rem; }
-      .stats-widget:hover { width: 100%; }
-      .chart-container { width: 100%; opacity: 1; pointer-events: auto; }
-      .stats-title-text { opacity: 1; }
       .map-controls-bar { flex-direction: column; align-items: stretch; }
     }
   
-    /* ENTREGA 05.1 — tarjetas mobile-first: portada y acciones en la primera franja */
-    .cuento-card { min-width: 0; }
-    .cuento-card-topline {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 12px;
-      align-items: stretch;
-      padding: 12px 12px 0;
+    /* GOLPE 2.1 — tarjetas editoriales verticales, mobile-first */
+    .cuento-card { min-width:0; height:100%; display:flex; flex-direction:column; }
+    .cuento-card-topline { display:flex; flex-direction:column; gap:0; padding:0; }
+    .cuento-card-topline .card-banner { position:relative; width:100%; height:clamp(190px,27vw,270px); min-height:190px; border-radius:16px 16px 0 0; overflow:hidden; background:#f7efe7; }
+    .cuento-card-topline .card-banner img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:cover; background:#f7efe7; border-radius:0; }
+    .cuento-card-topline .cover-fallback { position:absolute; inset:0; width:100%; height:100%; padding:20px; gap:8px; }
+    .cuento-card-topline .cover-fallback .cover-mark { font-size:2.4rem; }
+    .cuento-card-topline .cover-fallback strong { font-size:clamp(1rem,2vw,1.35rem); max-width:90%; line-height:1.2; }
+    .cuento-card-topline .cover-fallback small { font-size:.85rem; }
+    .cuento-content { padding:15px 16px 16px; display:flex; flex-direction:column; flex:1; }
+    .cuento-content .categoria-badge { margin-bottom:7px; }
+    .cuento-content .autor-text { margin:0 0 5px; }
+    .cuento-content h3 { min-height:0; margin:0 0 8px; }
+    .cuento-content .descripcion-corta { margin:0 0 15px; min-height:3.5em; }
+    .cuento-content .card-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+    .cuento-content .card-buttons button { min-height:48px; padding:11px 12px; touch-action:manipulation; }
+    .header-quick-action { width:auto; min-width:44px; height:36px; border-radius:9px; padding:0 12px; }
+    .header-quick-action .quick-label { opacity:1; width:auto; }
+    .header-quick-action:hover,.header-quick-action:focus-visible { width:auto; }
+    .header-quick-action:hover .quick-label,.header-quick-action:focus-visible .quick-label { width:auto; }
+    .footer-credits { display:none !important; }
+    @media(max-width:768px) {
+      .cuento-card-topline .card-banner { height:220px; min-height:220px; }
+      .cuento-content { padding:13px 13px 14px; }
+      .cuento-content .card-buttons { gap:8px; }
+      .cuento-content .card-buttons button { min-height:50px; font-size:.9rem; }
+      .header-quick-actions { flex:1 0 100%; padding:2px 0 0 0; justify-content:flex-start; }
     }
-    .cuento-card-topline .card-banner {
-      width: 76px;
-      height: 76px;
-      min-height: 76px;
-      border-radius: 12px;
-      flex: none;
-    }
-    .cuento-card-topline .card-banner span { font-size: 2.15rem; }
-    .cuento-card-topline .card-banner img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
-    .cuento-card-topline .card-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .cuento-card-topline .card-buttons button {
-      min-height: 48px;
-      min-width: 0;
-      padding: 9px 7px;
-      line-height: 1.15;
-      white-space: normal;
-      touch-action: manipulation;
-    }
-    .cuento-content { padding: 10px 14px 14px; }
-    .cuento-content .categoria-badge { margin-bottom: 5px; }
-    .cuento-content .autor-text { margin-bottom: 3px; }
-    .cuento-content h3 { min-height: 0; margin-bottom: 6px; }
-    .cuento-content .descripcion-corta { margin-bottom: 0; }
-    @media (max-width: 768px) {
-      header { padding-top: .55rem; padding-bottom: .55rem; }
-      .help-express { margin-top: .35rem; padding: .35rem .65rem; }
-      .help-express-inner { padding: .5rem .7rem; }
-      .help-express ol { margin-top: .2rem; font-size: .8rem; line-height: 1.25; }
-      .library-header-bar { padding-top: .35rem; padding-bottom: .35rem; gap: .45rem; }
-      .cuento-card-topline { grid-template-columns: 68px minmax(0, 1fr); gap: 9px; padding: 9px 9px 0; }
-      .cuento-card-topline .card-banner { width: 68px; height: 68px; min-height: 68px; }
-      .cuento-card-topline .card-banner span { font-size: 1.9rem; }
-      .cuento-card-topline .card-buttons { gap: 6px; }
-      .cuento-card-topline .card-buttons button { min-height: 48px; font-size: .82rem; padding: 7px 5px; }
-      .cuento-content { padding: 8px 11px 11px; }
-      .categoria-badge { font-size: .68rem; padding: 3px 8px; }
-      .cuentos-container { gap: .85rem; }
-    }
-    @media (min-width: 769px) {
-      .cuento-card-topline { grid-template-columns: 88px minmax(0, 1fr); }
-      .cuento-card-topline .card-banner { width: 88px; height: 88px; min-height: 88px; }
-      .cuento-card-topline .card-banner span { font-size: 2.5rem; }
+    @media(min-width:769px) {
+      .cuentos-container { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
     }
 
 
@@ -450,7 +414,25 @@
     .native-reader:fullscreen .native-reader-panel { width:100%; height:100%; max-height:none; border:0; border-radius:0; }
     @media (max-width:700px) { .native-reader { padding:0; } .native-reader-panel { width:100%; height:100dvh; max-height:100dvh; border-radius:0; border-left:0; border-right:0; border-top:0; border-bottom:0; } .native-reader-header { padding:9px 10px; } .native-reader-page { display:flex; flex-direction:column; justify-content:flex-start; gap:10px; padding:10px 14px; } .native-reader-page img.native-page-image { grid-column:auto;grid-row:auto;width:100%;height:auto;min-height:0;max-height:30dvh;flex:0 1 auto; } .native-reader-page.has-image .native-reader-text{grid-column:2;grid-row:1}.native-reader-page:not(.has-image){grid-template-columns:minmax(0,1fr)}.native-reader-text { width:100%; flex:1 1 auto; min-height:0; font-size:clamp(.82rem,3.5vw,1.05rem); line-height:1.42; } .native-reader-controls { padding:8px; gap:6px; } .native-reader-controls button { flex:1 1 30%; min-height:40px; padding:7px 9px; font-size:.85rem; } .native-reader-status { padding:0 10px 5px; } }
 
-  </style>
+  
+    /* OLA 3 — libro inmersivo, karaoke y temas */
+    .native-reader-panel{--ola3-font-size:1.16rem}
+    .native-reader-page{touch-action:pan-y;transition:background .25s,color .25s}
+    .native-reader-page.ola3-day{background:#fff;color:#243044}
+    .native-reader-page.ola3-sepia{background:#f1e4c9;color:#493b2b}
+    .native-reader-page.ola3-night{background:#171c27;color:#e8edf7}
+    .native-reader-text{font-size:var(--ola3-font-size);line-height:1.85;white-space:normal}
+    .ola3-sentence{border-radius:5px;transition:background .12s,color .12s}
+    .ola3-sentence.active{background:#ffe28a;color:#34270b;box-shadow:0 0 0 2px #ffe28a}
+    .native-reader-page.ola3-night .ola3-sentence.active{background:#66521c;color:#fff4c5;box-shadow:0 0 0 2px #66521c}
+    .native-reading-options{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;width:100%;padding:4px}
+    .native-reading-options button,.native-reading-options select{border:1px solid #b8c1cf;border-radius:8px;padding:7px 9px;background:#fff;color:#243044;font-weight:700}
+    .native-reading-options .native-speed-label{font-size:.8rem;font-weight:700}
+    .native-reader-controls.native-reader-toolbar{flex-wrap:wrap}
+    .native-reader-controls.native-reader-toolbar>button{min-width:90px}
+    @media(max-width:600px){.native-reading-options{gap:4px}.native-reading-options button{padding:7px}.native-speed-label{display:none}.native-reader-controls{gap:6px}}
+
+</style>
 </head>
 <body>
 
@@ -512,6 +494,10 @@
         <select id="categoriaSelect" class="categoria-select" onchange="cambiarCategoria(this.value)">
           <option value="todas" data-i18n="todas_hist">📖 Todas las historias</option>
         </select>
+        <label for="autorSelect">✍️ Autor:</label>
+        <select id="autorSelect" class="categoria-select" onchange="cambiarAutor(this.value)">
+          <option value="todos">Todos los autores</option>
+        </select>
       </div>
     </div>
 
@@ -529,15 +515,6 @@
         </div>
       </div>
 
-      <div class="stats-widget" title="Pasa el cursor para ver el ranking">
-        <div class="stats-header">
-          <div class="stats-icon">📊</div>
-          <div class="stats-title-text" data-i18n="ranking">Ranking de Lectura</div>
-        </div>
-        <div class="chart-container">
-          <canvas id="statsChart"></canvas>
-        </div>
-      </div>
     </div>
 
     <!-- Muro de Opiniones y Reseñas -->
@@ -611,27 +588,33 @@
         <input type="hidden" id="cuentoVotoInput">
         <div class="form-group">
           <label data-i18n="voto_pregunta">¿Qué te pareció el cuento?</label>
-          <select id="votoSelect" required>
+          <select id="votoSelect" required hidden aria-hidden="true">
             <option value="Me encantó ❤️">Me encantó ❤️</option>
             <option value="Aprendí algo nuevo 💡">Aprendí algo nuevo 💡</option>
             <option value="Muy divertido ⭐">Muy divertido ⭐</option>
             <option value="Para reflexionar 🌿">Para reflexionar 🌿</option>
           </select>
         </div>
-        <div class="form-group">
-          <label data-i18n="voto_lector">¿Quién nos lee hoy?</label>
-          <input type="text" id="lectorInput" placeholder="Ej: Estudiante Primaria / Padre de Familia" required autocomplete="name">
+        <div class="vote-quick-actions" aria-label="Registra tu opinión con un toque">
+          <button type="button" onclick="enviarVotoRapido('Me encantó ❤️')">❤️ Me encantó</button>
+          <button type="button" onclick="enviarVotoRapido('Aprendí algo nuevo 💡')">💡 Aprendí</button>
+          <button type="button" onclick="enviarVotoRapido('Muy divertido ⭐')">⭐ Divertido</button>
+          <button type="button" onclick="enviarVotoRapido('Para reflexionar 🌿')">🌿 Reflexionar</button>
         </div>
         <div class="form-group">
-          <label data-i18n="voto_com">Comentario o Reseña:</label>
-          <textarea id="comentarioInput" placeholder="Cuéntanos qué fue lo que más te gustó..." required></textarea>
+          <label data-i18n="voto_lector">¿Quién nos lee hoy? (Opcional)</label>
+          <input type="text" id="lectorInput" placeholder="Estudiante / Docente / Familia (opcional)" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label data-i18n="voto_com">Comentario (opcional y sujeto a revisión):</label>
+          <textarea id="comentarioInput" placeholder="Cuéntanos qué te gustó... (opcional)"></textarea>
         </div>
         <div class="form-group">
           <label data-i18n="voto_sug">Sugerencia o PQRS (Opcional):</label>
           <input type="text" id="sugerenciaInput" placeholder="Ideas para futuros cuentos...">
         </div>
         <div class="modal-actions">
-          <button type="submit" class="btn-enviar-voto" data-i18n="btn_enviar">Enviar Opinión</button>
+          <button type="submit" class="btn-enviar-voto" data-i18n="btn_enviar">Enviar opinión</button>
           <button type="button" class="btn-cancelar" onclick="cerrarModalVoto()" data-i18n="cancelar">Cancelar</button>
         </div>
       </form>
@@ -697,6 +680,7 @@
     <div class="native-reader-panel">
       <header class="native-reader-header">
         <img id="nativeReaderCover" class="native-reader-cover" alt="Portada del cuento" hidden>
+        <div id="nativeReaderCoverFallback" class="native-reader-cover-fallback" aria-label="Portada editorial">✦</div>
         <div class="native-reader-heading"><h2 id="nativeReaderTitle">Cuento</h2><p id="nativeReaderMeta">Lectura del Club</p></div>
         <!-- [HITO BLACES: PRESENTATION_MODE] -->
         <button type="button" class="native-reader-icon-btn" id="nativePresentationBtn" aria-label="Activar modo presentación" title="Modo presentación" onclick="alternarPresentacionNativa()">⛶</button>
@@ -705,7 +689,15 @@
       <main class="native-reader-page" id="nativeReaderPage" tabindex="0">
         <div class="native-reader-text" id="nativeReaderText" aria-live="polite">Cargando cuento…</div>
       </main>
-      <div class="native-reader-controls">
+      <div class="native-reader-controls native-reader-toolbar">
+        <div class="native-reading-options" aria-label="Opciones de lectura">
+          <button type="button" id="nativeThemeDay" aria-label="Tema día" title="Día">☀️</button>
+          <button type="button" id="nativeThemeSepia" aria-label="Tema sepia" title="Sepia">📜</button>
+          <button type="button" id="nativeThemeNight" aria-label="Tema noche" title="Noche">🌙</button>
+          <button type="button" id="nativeFontDown" aria-label="Reducir letra">A−</button>
+          <button type="button" id="nativeFontUp" aria-label="Aumentar letra">A+</button>
+          <label class="native-speed-label" for="nativeSpeed">Velocidad</label><select id="nativeSpeed" aria-label="Velocidad de narración"><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option></select>
+        </div>
         <button type="button" id="nativePrevBtn" onclick="accionAnteriorNativa()">✕ Salir</button>
         <span class="native-page-count" id="nativePageCount" aria-live="polite">0/0</span>
         <button type="button" class="voice-btn" id="nativeSpeakBtn" onclick="narrarPaginaNativa()">🔊 Escuchar todo</button>
@@ -717,10 +709,7 @@
     </div>
   </section>
 
-  <footer id="footerContainer">
-    <div class="footer-brand">© 2026 Club de Lectura · Metidos en el Cuento</div>
-    <div class="micro-stamp">by BlaCes Project Technologies</div>
-  </footer>
+  <footer id="footerContainer" aria-label="Pie de página"><div class="footer-brand">© 2026 ¡Metidos en el Cuento!</div><div class="micro-stamp">by BlaCes Project Technologies</div></footer>
 
   <script>
     // [O2-06: PRODUCCIÓN] Configurar con la URL /exec de la implementación productiva autorizada.
@@ -729,6 +718,9 @@
     let cuentosData = [];
     let categoriasData = [];
     let categoriaActiva = 'todas';
+    let autorActivo = 'todos';
+    let nativeTelemetryState = null;
+    let catalogoNativoDisponible = false;
     let myChart = null;
     let configGlobal = {};
     let paisesDataGlobal = [];
@@ -746,6 +738,9 @@
     let nativeVoicePaused = false;
     let nativeVoiceTimer = null;
     let nativeTransitionTimer = null;
+    let nativeNarrationRate = 1.0;
+    let nativeFontScale = 1.0;
+    let votoIdCuentoActual = '';
 
 
     // Diccionario de centroides fijos por ciudad para la vista consolidada
@@ -897,9 +892,10 @@
 
       if (!mapInstance) {
         mapInstance = L.map('mapaComunidades').setView([4.5709, -74.2973], 6);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '© OpenStreetMap contributors'
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd',
+          maxZoom: 20,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
         }).addTo(mapInstance);
         marcadoresLayer = L.layerGroup().addTo(mapInstance);
       }
@@ -1116,27 +1112,28 @@
           renderizarMenu(data.menu);
         }
 
-        if (data && Array.isArray(data.cuentos)) {
-          cuentosData = data.cuentos;
-          // [HITO BLACES: VISOR_NATIVO] Catálogo aditivo: los NATIVO no dependen de enlace Gemini.
-          await cargarCatalogoNativo();
-          const catDefault = categoriasData.length > 0 ? categoriasData[0].nombre : 'todas';
-          cambiarCategoria(catDefault);
+        // La vitrina pública consume exclusivamente el catálogo NATIVO.
+        catalogoNativoDisponible = await cargarCatalogoNativo();
+        if (catalogoNativoDisponible) {
+          poblarComboAutores(cuentosData);
+          poblarCategoriasDesdeCatalogo();
+          cambiarCategoria('todas');
+        } else {
+          mostrarErrorCatalogoNativo();
         }
         
         if (data && Array.isArray(data.stats)) {
           renderizarGrafico(data.stats);
         }
 
-        if (data && Array.isArray(data.reseñas)) {
-          renderizarReseñas(data.reseñas);
-        }
+        // Comentarios públicos deshabilitados: los registros quedan pendientes de revisión editorial.
+        renderizarReseñas([]);
 
         inicializarMapa(data.sociosUbicaciones || []);
 
       } catch (err) {
         console.error("Error al cargar datos:", err);
-        const errorMessage = document.createElement('p'); errorMessage.style.cssText = 'text-align:center; color:red; grid-column:1/-1;'; errorMessage.textContent = 'Error al conectar con la base de datos.'; document.getElementById('contenedorCuentos').replaceChildren(errorMessage);
+        mostrarErrorCatalogoNativo('No fue posible conectar con el servicio del Club.');
       }
     }
 
@@ -1152,24 +1149,20 @@
       }
     }
 
-    function renderizarFooterDinamico(herramientas) {
+    function renderizarFooterDinamico() {
       const footer = document.getElementById('footerContainer');
+      if (!footer) return;
       footer.replaceChildren();
       const brand = document.createElement('div');
       brand.className = 'footer-brand';
-      brand.textContent = `© 2026 ${configGlobal.colegio || 'Club de Lectura'} · Metidos en el Cuento`;
-      footer.appendChild(brand);
-      if (Array.isArray(herramientas) && herramientas.length) {
-        const credits = document.createElement('div');
-        credits.className = 'footer-credits';
-        credits.textContent = 'Ecosistema Tecnológico: ' + herramientas.map(h => `${h.nombre || ''}${h.descripcion ? ' (' + h.descripcion + ')' : ''}`).join(' · ');
-        footer.appendChild(credits);
-      }
+      const clubName = String(configGlobal.colegio || '¡Metidos en el Cuento!').trim();
+      brand.textContent = clubName.toLocaleLowerCase().includes('metidos en el cuento') ? `© 2026 ${clubName}` : `© 2026 ${clubName} · Metidos en el Cuento`;
       const stamp = document.createElement('div');
       stamp.className = 'micro-stamp';
       stamp.textContent = 'by BlaCes Project Technologies';
-      footer.appendChild(stamp);
+      footer.append(brand, stamp);
     }
+
 
     function poblarComboCategorias(cats) {
       const select = document.getElementById('categoriaSelect');
@@ -1270,99 +1263,109 @@
       });
     }
 
-    function cambiarCategoria(nombreCat) {
-      categoriaActiva = nombreCat;
-      document.getElementById('categoriaSelect').value = nombreCat;
-
-      const resenaTitulo = document.getElementById('resenaTitulo');
-      const resenaTexto = document.getElementById('resenaTexto');
-      
-      if (nombreCat === 'todas') {
-        resenaTitulo.innerText = "Biblioteca General";
-        resenaTexto.innerText = "Explora nuestra colección completa de relatos animados diseñados para inspirar a estudiantes, padres y educadores.";
-      } else {
-        const catInfo = categoriasData.find(c => c.nombre === nombreCat);
-        if (catInfo) {
-          resenaTitulo.innerText = `${catInfo.emoji || '📖'} ${catInfo.nombre}`;
-          resenaTexto.innerText = `${catInfo.descripcion} | Reseña pedagógica: ${catInfo.resena}`;
-        }
-      }
-
-      const cuentosFiltrados = nombreCat === 'todas' 
-        ? cuentosData 
-        : cuentosData.filter(c => c.categoria.toLowerCase().trim() === nombreCat.toLowerCase().trim());
-      
-      renderizarCuentos(cuentosFiltrados);
+    function poblarCategoriasDesdeCatalogo() {
+      const select = document.getElementById('categoriaSelect');
+      const existentes = new Set(Array.from(select.options).map(o => o.value.toLowerCase()));
+      cuentosData.forEach(c => {
+        const nombre = String(c.categoria || 'Sin categoría').trim();
+        if (!nombre || existentes.has(nombre.toLowerCase())) return;
+        const opt = document.createElement('option'); opt.value = nombre; opt.textContent = nombre; select.appendChild(opt); existentes.add(nombre.toLowerCase());
+      });
     }
-
+    function autoresDeCuento(valor) {
+      return String(valor || '').split(/\s*(?:,|;|\s+y\s+)\s*/i).map(x => x.trim()).filter(Boolean);
+    }
+    function poblarComboAutores(cuentos) {
+      const select = document.getElementById('autorSelect'); if (!select) return;
+      select.replaceChildren(); const all = document.createElement('option'); all.value='todos'; all.textContent='Todos los autores'; select.appendChild(all);
+      const autores = new Map();
+      (Array.isArray(cuentos)?cuentos:[]).forEach(c => autoresDeCuento(c.autores).forEach(a => autores.set(a.toLocaleLowerCase(),a)));
+      Array.from(autores.values()).sort((a,b)=>a.localeCompare(b,'es')).forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;select.appendChild(o);});
+    }
+    function cambiarCategoria(nombreCat) {
+      categoriaActiva = nombreCat || 'todas';
+      const select = document.getElementById('categoriaSelect'); if (select) select.value = categoriaActiva;
+      const resenaTitulo = document.getElementById('resenaTitulo'), resenaTexto = document.getElementById('resenaTexto');
+      if (categoriaActiva === 'todas') {
+        resenaTitulo.innerText = 'Biblioteca General';
+        resenaTexto.innerText = 'Explora nuestra colección de cuentos publicados y sus historias.';
+      } else {
+        const catInfo = categoriasData.find(c => String(c.nombre).toLowerCase() === categoriaActiva.toLowerCase());
+        resenaTitulo.innerText = catInfo ? `${catInfo.emoji || '📖'} ${catInfo.nombre}` : categoriaActiva;
+        resenaTexto.innerText = catInfo ? `${catInfo.descripcion || ''}${catInfo.resena ? ' | Reseña pedagógica: '+catInfo.resena : ''}` : 'Historias de esta categoría.';
+      }
+      aplicarFiltrosBiblioteca();
+    }
+    function cambiarAutor(nombreAutor) { autorActivo = nombreAutor || 'todos'; aplicarFiltrosBiblioteca(); }
+    function aplicarFiltrosBiblioteca() {
+      const filtrados = cuentosData.filter(c => {
+        const categoriaOk = categoriaActiva === 'todas' || String(c.categoria||'').trim().toLocaleLowerCase() === categoriaActiva.toLocaleLowerCase();
+        const autores = autoresDeCuento(c.autores).map(a=>a.toLocaleLowerCase());
+        const autorOk = autorActivo === 'todos' || autores.includes(autorActivo.toLocaleLowerCase());
+        return categoriaOk && autorOk;
+      });
+      renderizarCuentos(filtrados);
+    }
+    function mostrarErrorCatalogoNativo(mensaje) {
+      const contenedor=document.getElementById('contenedorCuentos'); if(!contenedor)return; contenedor.replaceChildren();
+      const panel=document.createElement('div'); panel.className='catalog-error';
+      const title=document.createElement('strong'); title.textContent='Nuestra biblioteca está temporalmente desconectada';
+      const detail=document.createElement('p'); detail.textContent=mensaje || 'No pudimos cargar los cuentos publicados. Intenta nuevamente.';
+      const retry=document.createElement('button'); retry.type='button'; retry.textContent='Reintentar'; retry.addEventListener('click',async()=>{retry.disabled=true;retry.textContent='Conectando…';const ok=await cargarCatalogoNativo();retry.disabled=false;retry.textContent='Reintentar';if(ok){catalogoNativoDisponible=true;poblarComboAutores(cuentosData);poblarCategoriasDesdeCatalogo();cambiarCategoria('todas');}});
+      panel.append(title,detail,retry); contenedor.appendChild(panel);
+    }
     function renderizarCuentos(cuentos) {
       const contenedor = document.getElementById('contenedorCuentos');
+      if (!contenedor) return;
       contenedor.replaceChildren();
-      const emojis = ['📖', '✨', '🌟', '🎨', '🚀', '💖'];
       if (!Array.isArray(cuentos) || cuentos.length === 0) {
         const empty = document.createElement('p');
-        empty.style.cssText = 'text-align:center; grid-column:1/-1; color:#888;';
-        empty.textContent = 'No hay cuentos publicados en esta categoría todavía.';
+        empty.style.cssText = 'text-align:center;grid-column:1/-1;color:#888;padding:18px;';
+        empty.textContent = 'No hay cuentos publicados que coincidan con estos filtros.';
         contenedor.appendChild(empty);
         return;
       }
-      cuentos.forEach((cuento, index) => {
-        const idSeguro = String(cuento.idCuento || cuento.id || cuento.titulo || '');
-        const card = document.createElement('div');
-        card.className = 'cuento-card';
-        const banner = document.createElement('div');
-        banner.className = 'card-banner';
-        const emoji = document.createElement('span');
-        emoji.textContent = emojis[index % emojis.length];
-        const cover = document.createElement('img');
-        cover.alt = 'Portada de ' + String(cuento.titulo || 'cuento');
-        cover.hidden = true;
-        cover.addEventListener('load', () => { emoji.hidden = true; cover.hidden = false; });
-        cover.addEventListener('error', () => { if (cover.hidden) emoji.hidden = false; });
-        banner.append(emoji, cover);
+      cuentos.forEach(cuento => {
+        const idSeguro = String(cuento.idCuento || '');
+        const card = document.createElement('article'); card.className = 'cuento-card';
+        const topLine = document.createElement('div'); topLine.className = 'cuento-card-topline';
+        const banner = document.createElement('div'); banner.className = 'card-banner';
+        const fallback = document.createElement('div'); fallback.className = 'cover-fallback';
+        const mark = document.createElement('span'); mark.className = 'cover-mark'; mark.textContent = '✦';
+        const coverTitle = document.createElement('strong'); coverTitle.textContent = String(cuento.titulo || 'Cuento');
+        const coverCategory = document.createElement('small'); coverCategory.textContent = String(cuento.categoria || 'Historias del Club');
+        fallback.append(mark, coverTitle, coverCategory);
+        const cover = document.createElement('img'); cover.alt = 'Portada de ' + String(cuento.titulo || 'cuento'); cover.hidden = true; cover.loading = 'eager'; cover.decoding = 'async';
+        cover.addEventListener('load', () => { cover.hidden = false; fallback.hidden = true; });
+        cover.addEventListener('driveimageerror', () => { cover.hidden = true; fallback.hidden = false; });
+        banner.append(fallback, cover);
         if (cuento.portadaUrl || cuento.portadaFallbackUrl) {
+          fallback.hidden = true;
           asignarImagenDrive(cover, cuento.portadaUrl || '', cuento.portadaFallbackUrl || '');
-          cover.addEventListener('driveimageerror', () => { cover.hidden = true; emoji.hidden = false; }, { once: true });
+        } else {
+          cover.hidden = true; fallback.hidden = false;
         }
-        const content = document.createElement('div');
-        content.className = 'cuento-content';
-        const details = document.createElement('div');
-        const category = document.createElement('span');
-        category.className = 'categoria-badge';
-        category.textContent = cuento.categoria || 'Mujeres con historia';
-        const author = document.createElement('p');
-        author.className = 'autor-text';
-        author.textContent = 'Por: ' + (cuento.autores || 'Autores del Club');
-        const title = document.createElement('h3');
-        title.textContent = cuento.titulo || 'Cuento sin título';
-        const description = document.createElement('p');
-        description.className = 'descripcion-corta';
-        description.textContent = cuento.descripcion || '';
-        details.append(category, author, title, description);
-        const buttons = document.createElement('div');
-        buttons.className = 'card-buttons';
-        const read = document.createElement('button');
-        read.className = 'btn-leer';
-        read.type = 'button';
-        read.textContent = '📖 Leer';
+        const content = document.createElement('div'); content.className = 'cuento-content';
+        const category = document.createElement('span'); category.className = 'categoria-badge'; category.textContent = cuento.categoria || 'Sin categoría';
+        const author = document.createElement('p'); author.className = 'autor-text'; author.textContent = 'Por: ' + (String(cuento.autores || '').trim() || 'Autor del Club');
+        const title = document.createElement('h3'); title.textContent = cuento.titulo || 'Cuento sin título';
+        const description = document.createElement('p'); description.className = 'descripcion-corta'; description.textContent = cuento.descripcion || '';
+        const buttons = document.createElement('div'); buttons.className = 'card-buttons';
+        const read = document.createElement('button'); read.className = 'btn-leer'; read.type = 'button'; read.textContent = '📖 Leer';
         read.addEventListener('click', () => abrirLibro(idSeguro, String(cuento.titulo || 'Cuento')));
-        const vote = document.createElement('button');
-        vote.className = 'btn-votar';
-        vote.type = 'button';
-        vote.textContent = '💬 Opinar';
-        vote.addEventListener('click', () => abrirModalVoto(String(cuento.titulo || 'Cuento')));
+        const vote = document.createElement('button'); vote.className = 'btn-votar'; vote.type = 'button'; vote.textContent = '⭐ Opinar';
+        vote.addEventListener('click', () => abrirModalVoto(String(cuento.titulo || 'Cuento'), idSeguro));
         buttons.append(read, vote);
-        const topLine = document.createElement('div');
-        topLine.className = 'cuento-card-topline';
-        topLine.append(banner, buttons);
-        content.append(details);
-        card.append(topLine, content);
-        contenedor.appendChild(card);
+        content.append(category, author, title, description, buttons);
+        topLine.appendChild(banner); card.append(topLine, content); contenedor.appendChild(card);
       });
     }
 
+
     function renderizarGrafico(stats) {
-      const ctx = document.getElementById('statsChart').getContext('2d');
+      const canvas = document.getElementById('statsChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
       const labels = stats.map(s => s.cuento);
       const dataValues = stats.map(s => s.clics);
 
@@ -1373,7 +1376,7 @@
         data: {
           labels: labels.length > 0 ? labels : ['Sin datos'],
           datasets: [{
-            label: 'Lecturas',
+            label: 'Aperturas',
             data: dataValues.length > 0 ? dataValues : [0],
             backgroundColor: '#f4c430',
             borderColor: '#c85a32',
@@ -1393,30 +1396,13 @@
       });
     }
 
-    function renderizarReseñas(reseñas) {
-      const container = document.getElementById('opinionesContainer');
-      container.replaceChildren();
-      if (!Array.isArray(reseñas) || reseñas.length === 0) {
-        const empty = document.createElement('p');
-        empty.style.cssText = 'color:#888; font-size:.9rem;';
-        empty.textContent = 'Sé el primero en dejar tu opinión sobre nuestros cuentos.';
-        container.appendChild(empty);
-        return;
-      }
-      reseñas.forEach(r => {
-        const div = document.createElement('div');
-        div.className = 'opinion-card';
-        const comment = document.createElement('p');
-        comment.textContent = '“' + (r.comentario || '') + '”';
-        const author = document.createElement('div');
-        author.className = 'opinion-author';
-        author.textContent = `⭐ ${r.voto || ''} — ${r.lector || ''} (${r.cuento || ''})`;
-        div.append(comment, author);
-        container.appendChild(div);
-      });
+    function renderizarReseñas() {
+      const container=document.getElementById('opinionesContainer'); if(!container)return; container.replaceChildren();
+      const note=document.createElement('p'); note.style.cssText='color:#666;font-size:.9rem;';
+      note.textContent='Los comentarios escritos pasan por revisión editorial antes de publicarse.'; container.appendChild(note);
     }
 
-    function mostrarInvitacionOpinion(tituloCuento) {
+    function mostrarInvitacionOpinion(tituloCuento, idCuento='') {
       const anterior = document.getElementById('opinionInvite');
       if (anterior) anterior.remove();
       const panel = document.createElement('section');
@@ -1437,62 +1423,27 @@
       yes.className = 'invite-yes';
       yes.type = 'button';
       yes.textContent = 'Dejar opinión';
-      yes.addEventListener('click', () => { panel.remove(); abrirModalVoto(tituloCuento); });
+      yes.addEventListener('click', () => { panel.remove(); abrirModalVoto(tituloCuento,idCuento); });
       actions.append(later, yes);
       panel.append(message, actions);
       document.body.appendChild(panel);
     }
 
-    // [HITO BLACES: LEGACY_COMPAT]
-    // Un solo botón Leer: NATIVO publicado abre visor local; LEGADO conserva Gemini.
+    // GOLPE 2: la vitrina opera exclusivamente con cuentos NATIVO publicados.
     async function abrirLibro(id, tituloCuento) {
-      let emisor = configGlobal.colegio || "Club de Lectura";
-      const cuento = cuentosData.find(c => (String(c.idCuento || c.id) === String(id)) || (c.titulo === id));
-      if (cuento && String(cuento.tipoContenido || '').toUpperCase() === 'NATIVO') {
-        await abrirVisorNativo(String(cuento.idCuento || cuento.id));
-        return;
-      }
-      if (!cuento || !cuento.enlaceGemini) {
-        mostrarAlerta(emisor, "El enlace interactivo de este cuento no está disponible todavía.");
-        return;
-      }
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ accion: 'clic', idCuento: id, cuento: cuento.titulo })
-      }).catch(err => console.log("Estadística no registrada", err));
-      let enlaceSeguro;
-      try {
-        enlaceSeguro = new URL(cuento.enlaceGemini);
-        if (enlaceSeguro.protocol !== 'https:' || !['gemini.google', 'gemini.google.com', 'share.gemini.google'].includes(enlaceSeguro.hostname.toLowerCase())) throw new Error('Dominio no permitido');
-      } catch (_) {
-        mostrarAlerta(emisor, 'El enlace de lectura no es válido o no pertenece a Gemini.');
-        return;
-      }
-      window.open(enlaceSeguro.href, '_blank', 'noopener,noreferrer');
-      setTimeout(() => mostrarInvitacionOpinion(String(tituloCuento || 'nuestro cuento')), 1500);
+      const cuento=cuentosData.find(c=>String(c.idCuento)===String(id));
+      if(!cuento || !cuento.idCuento){mostrarAlerta(configGlobal.colegio||'Club de Lectura','Este cuento no está disponible en la biblioteca nativa.');return;}
+      await abrirVisorNativo(String(cuento.idCuento));
     }
 
-    // [HITO BLACES: VISOR_NATIVO]
     async function cargarCatalogoNativo() {
       try {
-        const url = new URL(GOOGLE_SCRIPT_URL);
-        url.searchParams.set('accion', 'catalogo_nativo');
-        const response = await fetch(url.toString());
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const payload = await response.json();
-        if (!payload || payload.ok !== true || !payload.datos || !Array.isArray(payload.datos.cuentos)) return;
-        const nativos = payload.datos.cuentos.map(c => ({
-          id: String(c.idCuento), idCuento: String(c.idCuento), titulo: c.titulo || 'Cuento',
-          categoria: c.categoria || 'Mujeres con historia', autores: c.autores || 'Autores del Club',
-          descripcion: c.descripcion || '', tipoContenido: 'NATIVO', estadoContenido: 'PUBLICADO',
-          portadaUrl: c.portadaUrl || '', portadaFallbackUrl: c.portadaFallbackUrl || ''
-        }));
-        const ids = new Set(cuentosData.map(c => String(c.idCuento || c.id || '')));
-        nativos.forEach(c => { if (!ids.has(c.idCuento)) cuentosData.push(c); });
-      } catch (err) {
-        console.warn('Catálogo NATIVO no disponible; se conserva la biblioteca LEGADO.', err);
-      }
+        const url=new URL(GOOGLE_SCRIPT_URL);url.searchParams.set('accion','catalogo_nativo');
+        const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+        const payload=await response.json();if(!payload||payload.ok!==true||!payload.datos||!Array.isArray(payload.datos.cuentos))throw new Error((payload&&payload.mensaje)||'Catálogo NATIVO no disponible.');
+        cuentosData=payload.datos.cuentos.filter(c=>c&&c.idCuento&&c.titulo).map(c=>({id:String(c.idCuento),idCuento:String(c.idCuento),titulo:c.titulo,categoria:c.categoria||'Sin categoría',autores:c.autores||'Autor del Club',descripcion:c.descripcion||'',tipoContenido:'NATIVO',estadoContenido:'PUBLICADO',portadaUrl:c.portadaUrl||'',portadaFallbackUrl:c.portadaFallbackUrl||''}));
+        return true;
+      } catch(err) { console.error('Catálogo NATIVO no disponible:',err); cuentosData=[]; return false; }
     }
 
     // [HITO BLACES: VISOR_NATIVO]
@@ -1522,13 +1473,43 @@
         paginaNativaActual = 0;
         document.getElementById('nativeReaderTitle').textContent = cuentoNativoActual.titulo || 'Cuento';
         document.getElementById('nativeReaderMeta').textContent = [cuentoNativoActual.autores, cuentoNativoActual.categoria].filter(Boolean).join(' · ');
-        const cover=document.getElementById('nativeReaderCover');if(cuentoNativoActual.portadaUrl){asignarImagenDrive(cover,cuentoNativoActual.portadaUrl,cuentoNativoActual.portadaFallbackUrl||'');cover.hidden=false;}else{cover.hidden=true;cover.removeAttribute('src');}
-        pintarPaginaNativa();
-        fetch(GOOGLE_SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({accion:'clic', idCuento:idCuento, cuento:cuentoNativoActual.titulo || 'Cuento'}) }).catch(() => {});
+        const cover=document.getElementById('nativeReaderCover'),coverFallback=document.getElementById('nativeReaderCoverFallback');
+        cover.addEventListener('load',()=>{coverFallback.hidden=true;},{once:true});
+        cover.addEventListener('driveimageerror',()=>{coverFallback.hidden=false;},{once:true});
+        if(cuentoNativoActual.portadaUrl){coverFallback.hidden=true;asignarImagenDrive(cover,cuentoNativoActual.portadaUrl,cuentoNativoActual.portadaFallbackUrl||'');cover.hidden=false;}else{cover.hidden=true;cover.removeAttribute('src');coverFallback.hidden=false;}
+        let readDeviceId='';try{readDeviceId=obtenerDeviceVoterId();}catch(_){readDeviceId='mc_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2));}
+        nativeTelemetryState={idCuento:String(idCuento),deviceId:readDeviceId,half:false,finished:false};
+        pintarPaginaNativa(false,false);
+        enviarEventoLecturaNativa('clic');
       } catch (err) {
-        text.textContent = 'No fue posible abrir este cuento. Intenta nuevamente más tarde.';
-        document.getElementById('nativeReaderStatus').textContent = err.message || 'Error de lectura.';
+        text.textContent = 'No fue posible abrir este cuento.';
+        const status=document.getElementById('nativeReaderStatus');status.textContent='Comprueba tu conexión e inténtalo nuevamente.';
+        const retry=document.createElement('button');retry.type='button';retry.textContent='Reintentar';retry.addEventListener('click',()=>abrirVisorNativo(idCuento));status.appendChild(retry);
       }
+    }
+
+    function obtenerDeviceVoterId() {
+      const key='mc_voter_id';
+      try {
+        let id=localStorage.getItem(key);
+        if(!id || !/^mc_[A-Za-z0-9_-]{20,100}$/.test(id)){const raw=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);}));id='mc_'+raw;localStorage.setItem(key,id);}
+        return id;
+      } catch(err) { throw new Error('Este navegador no permite guardar la identidad anónima del voto. Activa el almacenamiento local para participar.'); }
+    }
+    function enviarEventoLecturaNativa(tipo) {
+      if(!nativeTelemetryState||!nativeTelemetryState.idCuento)return;
+      const body={accion:tipo==='clic'?'clic':'lectura_progreso',evento:tipo,idCuento:nativeTelemetryState.idCuento,device_voter_id:nativeTelemetryState.deviceId||obtenerDeviceVoterId()};
+      const blob=new Blob([JSON.stringify(body)],{type:'text/plain;charset=UTF-8'});
+      try { if(navigator.sendBeacon&&navigator.sendBeacon(GOOGLE_SCRIPT_URL,blob))return; } catch(_) {}
+      fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});
+    }
+    function registrarProgresoPaginaNativa(forzar=false) {
+      if(!nativeTelemetryState||!cuentoNativoActual)return;
+      const total=(cuentoNativoActual.paginas||[]).length;if(!total)return;
+      // La carga inicial no equivale por sí sola a lectura; se registra al avanzar o finalizar.
+      if(!forzar&&paginaNativaActual===0)return;
+      if(!nativeTelemetryState.half&&(paginaNativaActual+1)/total>=0.5){nativeTelemetryState.half=true;enviarEventoLecturaNativa('lectura_50');}
+      if(!nativeTelemetryState.finished&&(paginaNativaActual>=total-1||forzar)){nativeTelemetryState.finished=true;enviarEventoLecturaNativa('lectura_fin');}
     }
 
     // [HITO BLACES: DRIVE_IMAGE_PREVIEW] Thumbnail oficial de Drive y fallback directo si falla la carga.
@@ -1552,26 +1533,30 @@
       document.getElementById('nativePauseBtn').hidden=!nativeVoiceAuto;
       document.getElementById('nativeStopBtn').hidden=!nativeVoiceAuto;
     }
-    function pintarPaginaNativa(preservarVoz=false) {
+    function pintarPaginaNativa(preservarVoz=false, registrarProgreso=true) {
       if (!cuentoNativoActual || !Array.isArray(cuentoNativoActual.paginas)) return;
       if(!preservarVoz) detenerNarracionNativa();
       const paginas=cuentoNativoActual.paginas, pagina=paginas[paginaNativaActual];
       const contenedor=document.getElementById('nativeReaderText'),page=document.getElementById('nativeReaderPage');
       page.querySelectorAll('img.native-page-image').forEach(img=>img.remove());const imageUrl=String(pagina.imagenUrl||pagina.urlImagen||pagina.imageUrl||'').trim();const imageFallback=String(pagina.imagenFallbackUrl||pagina.fallbackUrl||pagina.imageFallbackUrl||'').trim();page.classList.toggle('has-image',Boolean(imageUrl||imageFallback));
       if(imageUrl||imageFallback){const img=document.createElement('img');img.className='native-page-image';img.alt=pagina.textoAlt||('Ilustración página '+(pagina.numeroPagina||paginaNativaActual+1));img.loading='eager';img.decoding='async';img.addEventListener('load',()=>requestAnimationFrame(ajustarTextoNativo));img.addEventListener('driveimageerror',()=>{page.classList.remove('has-image');});asignarImagenDrive(img,imageUrl,imageFallback);page.insertBefore(img,contenedor);}
-      contenedor.textContent=pagina.texto||''; contenedor.style.overflowY='hidden';
+      contenedor.replaceChildren();
+      const rawText=String(pagina.texto||'');let cursor=0;const parts=rawText.match(/[^.!?]+[.!?]+[”’"']*|[^.!?]+$/g)||[rawText];
+      parts.forEach(function(part,index){const span=document.createElement('span');span.className='ola3-sentence';span.dataset.start=String(cursor);span.dataset.end=String(cursor+part.length);span.textContent=part;contenedor.appendChild(span);if(index<parts.length-1)contenedor.appendChild(document.createTextNode(' '));cursor+=part.length+1;});
+      contenedor.style.overflowY='hidden';
       document.getElementById('nativePageCount').textContent=(paginaNativaActual+1)+'/'+paginas.length;
       document.getElementById('nativeReaderStatus').textContent='';
       actualizarControlesNativos(); page.scrollTop=0;
+      if(registrarProgreso) registrarProgresoPaginaNativa();
       requestAnimationFrame(ajustarTextoNativo);
     }
     function accionAnteriorNativa(){if(paginaNativaActual===0){cerrarVisorNativo();return;}cambiarPaginaNativa(-1);}
     function accionSiguienteNativa(){if(!cuentoNativoActual)return;if(paginaNativaActual>=cuentoNativoActual.paginas.length-1){finalizarLecturaNativa();return;}cambiarPaginaNativa(1);}
-    function finalizarLecturaNativa(){if(!cuentoNativoActual||nativeOpinionPrompted)return;const titulo=cuentoNativoActual.titulo||'nuestro cuento';nativeOpinionPrompted=true;detenerNarracionNativa();cerrarVisorNativo(true);setTimeout(()=>mostrarInvitacionOpinion(titulo),120);}
+    function finalizarLecturaNativa(){if(!cuentoNativoActual||nativeOpinionPrompted)return;registrarProgresoPaginaNativa(true);const titulo=cuentoNativoActual.titulo||'nuestro cuento',id=cuentoNativoActual.idCuento||'';nativeOpinionPrompted=true;detenerNarracionNativa();cerrarVisorNativo(true);setTimeout(()=>mostrarInvitacionOpinion(titulo,id),120);}
     function cambiarPaginaNativa(delta) {
       if(!cuentoNativoActual)return; const next=paginaNativaActual+Number(delta||0);
       if(next<0||next>=cuentoNativoActual.paginas.length)return;
-      paginaNativaActual=next;pintarPaginaNativa();
+      paginaNativaActual=next;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');pintarPaginaNativa();setTimeout(()=>page.classList.remove('native-page-transition'),280);
     }
     // [HITO BLACES: SPEECH_SYNTHESIS_CONTINUA]
     function narrarPaginaNativa(continuacion=false) {
@@ -1581,7 +1566,8 @@
       const pagina=cuentoNativoActual.paginas[paginaNativaActual];
       if(!pagina||!String(pagina.texto||'').trim()){document.getElementById('nativeReaderStatus').textContent='Esta página no contiene texto para narrar.';nativeVoiceAuto=false;actualizarControlesNativos();return;}
       actualizarControlesNativos(); const utterance=new SpeechSynthesisUtterance(pagina.texto);speechUtteranceActual=utterance;
-      utterance.lang='es-CO';utterance.rate=.92;utterance.pitch=1;
+      utterance.lang='es-CO';utterance.rate=nativeNarrationRate;utterance.pitch=1;
+      utterance.onboundary=(event)=>{if(speechUtteranceActual!==utterance||!Number.isFinite(event.charIndex))return;const spans=Array.from(document.querySelectorAll('#nativeReaderText .ola3-sentence'));spans.forEach(span=>span.classList.toggle('active',event.charIndex>=Number(span.dataset.start)&&event.charIndex<Number(span.dataset.end)));};
       utterance.onstart=()=>{if(speechUtteranceActual!==utterance)return;document.getElementById('nativeReaderStatus').textContent='Narrando página '+(paginaNativaActual+1)+' de '+cuentoNativoActual.paginas.length+'…';};
       utterance.onend=()=>{if(speechUtteranceActual!==utterance)return;speechUtteranceActual=null;if(!nativeVoiceAuto)return;const last=paginaNativaActual>=cuentoNativoActual.paginas.length-1;if(last){nativeVoiceAuto=false;actualizarControlesNativos();document.getElementById('nativeReaderStatus').textContent='Lectura terminada.';finalizarLecturaNativa();return;}document.getElementById('nativeReaderStatus').textContent='Pasando a la siguiente página…';nativeVoiceTimer=setTimeout(()=>{nativeVoiceTimer=null;if(!nativeVoiceAuto||!cuentoNativoActual)return;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');nativeTransitionTimer=setTimeout(()=>{nativeTransitionTimer=null;page.classList.remove('native-page-transition');if(!nativeVoiceAuto)return;paginaNativaActual++;pintarPaginaNativa(true);narrarPaginaNativa(true);},260);},1500);};
       utterance.onerror=()=>{if(speechUtteranceActual!==utterance)return;speechUtteranceActual=null;nativeVoiceAuto=false;actualizarControlesNativos();document.getElementById('nativeReaderStatus').textContent='La narración se detuvo o no pudo completarse.';};
@@ -1612,18 +1598,18 @@
     }
 
     // [HITO BLACES: READER_FEEDBACK] Invita a calificar una sola vez al terminar o cerrar el cuento NATIVO.
-    function invitarOpinionLecturaNativa(){if(!cuentoNativoActual||nativeOpinionPrompted)return;nativeOpinionPrompted=true;detenerNarracionNativa();mostrarInvitacionOpinion(cuentoNativoActual.titulo||'nuestro cuento');}
+    function invitarOpinionLecturaNativa(){if(!cuentoNativoActual||nativeOpinionPrompted)return;nativeOpinionPrompted=true;const t=cuentoNativoActual.titulo||'nuestro cuento',id=cuentoNativoActual.idCuento||'';detenerNarracionNativa();mostrarInvitacionOpinion(t,id);}
 
     // [HITO BLACES: VISOR_NATIVO]
     function cerrarVisorNativo(suprimirOpinion=false) {
-      const tituloLeido=cuentoNativoActual&&cuentoNativoActual.titulo;
+      const tituloLeido=cuentoNativoActual&&cuentoNativoActual.titulo, idLeido=cuentoNativoActual&&cuentoNativoActual.idCuento||'';
       detenerNarracionNativa();
       const modal = document.getElementById('nativeReader');
       if (document.fullscreenElement === modal && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       modal.classList.remove('active','presentation-fallback'); modal.setAttribute('aria-hidden','true');
-      document.body.style.overflow = ''; cuentoNativoActual = null; paginaNativaActual = 0;
+      document.body.style.overflow = ''; cuentoNativoActual = null; paginaNativaActual = 0; nativeTelemetryState=null;
       document.getElementById('nativePresentationBtn').textContent = '⛶';
-      if(!suprimirOpinion&&tituloLeido&&!nativeOpinionPrompted){nativeOpinionPrompted=true;setTimeout(()=>mostrarInvitacionOpinion(tituloLeido),180); }
+      if(!suprimirOpinion&&tituloLeido&&!nativeOpinionPrompted){nativeOpinionPrompted=true;setTimeout(()=>mostrarInvitacionOpinion(tituloLeido,idLeido),180); }
     }
 
     // [HITO BLACES: VISOR_NATIVO]
@@ -1672,13 +1658,12 @@
       }
     }
 
-    function abrirModalVoto(nombreCuento) {
-      document.getElementById('modalVotoTitle').innerText = `Opinión: ${nombreCuento}`;
-      document.getElementById('cuentoVotoInput').value = nombreCuento;
-      document.getElementById('formVoto').reset();
-      document.getElementById('votoModal').classList.add('active');
+    function abrirModalVoto(nombreCuento, idCuento='') {
+      votoIdCuentoActual=String(idCuento||'');document.getElementById('formVoto').reset();
+      document.getElementById('modalVotoTitle').innerText=`Opinión: ${nombreCuento}`;
+      document.getElementById('cuentoVotoInput').value=nombreCuento;document.getElementById('votoModal').classList.add('active');
     }
-    function cerrarModalVoto() { document.getElementById('votoModal').classList.remove('active'); }
+    function cerrarModalVoto(){document.getElementById('votoModal').classList.remove('active');}
 
     function abrirModalSocio() { 
       document.getElementById('socioModal').classList.add('active'); 
@@ -1688,27 +1673,25 @@
     }
     function cerrarModalSocio() { document.getElementById('socioModal').classList.remove('active'); }
 
-    async function enviarVoto(event) {
-      event.preventDefault();
-      let emisor = configGlobal.colegio || "Club de Lectura";
-      const payload = {
-        accion: 'voto',
-        cuento: document.getElementById('cuentoVotoInput').value,
-        voto: document.getElementById('votoSelect').value,
-        lector: document.getElementById('lectorInput').value,
-        comentario: document.getElementById('comentarioInput').value,
-        sugerencia: document.getElementById('sugerenciaInput').value,
-        idUsuario: 'web-visitor-' + Math.floor(Math.random() * 10000)
-      };
+    async function enviarVoto(event) { event.preventDefault(); await registrarVoto(document.getElementById('votoSelect').value); }
+    async function enviarVotoRapido(valor) { document.getElementById('votoSelect').value=valor; await registrarVoto(valor); }
+    async function registrarVoto(valor) {
+      const emisor=configGlobal.colegio||'Club de Lectura';
+      if(!votoIdCuentoActual){mostrarAlerta(emisor,'No pudimos identificar el cuento. Cierra esta ventana y vuelve a intentarlo.');return;}
+      let voterId;try{voterId=obtenerDeviceVoterId();}catch(err){mostrarAlerta(emisor,err.message);return;}
+      const duplicateKey='mc_vote_'+votoIdCuentoActual;
+      try { if(localStorage.getItem(duplicateKey)){mostrarAlerta(emisor,'Este dispositivo ya registró una opinión para este cuento.');return;} } catch(_) {}
+      const payload={accion:'voto',cuento:document.getElementById('cuentoVotoInput').value,voto:String(valor||''),lector:document.getElementById('lectorInput').value.trim(),comentario:document.getElementById('comentarioInput').value.trim(),sugerencia:document.getElementById('sugerenciaInput').value.trim(),idUsuario:voterId,device_voter_id:voterId,idCuento:votoIdCuentoActual};
+      const quickButtons=Array.from(document.querySelectorAll('.vote-quick-actions button'));quickButtons.forEach(b=>b.disabled=true);
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        mostrarAlerta(emisor, "¡Mil gracias por compartir tu opinión! Ha sido guardada con éxito.");
-        setTimeout(cargarDatos, 1000);
-      } catch (err) { mostrarAlerta(emisor, "Hubo un error al enviar tu opinión."); }
+        const response=await fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+        if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();
+        if(result.status==='duplicate_vote'){try{localStorage.setItem(duplicateKey,'1');}catch(_){};mostrarAlerta(emisor,'Este dispositivo ya había votado por este cuento.');cerrarModalVoto();return;}
+        if(result.status!=='voto_saved')throw new Error(result.message||'El servidor no confirmó el voto.');
+        try{localStorage.setItem(duplicateKey,JSON.stringify({voto:valor,fecha:new Date().toISOString()}));}catch(_){}
+        cerrarModalVoto();mostrarAlerta(emisor,'Tu opinión fue registrada. Los comentarios escritos pasan por revisión editorial antes de publicarse.');
+      } catch(err) { mostrarAlerta(emisor,'No fue posible confirmar tu opinión. No se guardó una confirmación local; inténtalo nuevamente.'); }
+      finally {quickButtons.forEach(b=>b.disabled=false);}
     }
 
     async function registrarSocio(event) {
@@ -1749,6 +1732,21 @@
       }
     }
 
+
+    // OLA 3: temas, tipografía, velocidad y navegación táctil del libro.
+    (function setupOla3Reader(){
+      const page=document.getElementById('nativeReaderPage'),panel=document.querySelector('.native-reader-panel');if(!page||!panel)return;
+      const setTheme=t=>{page.classList.remove('ola3-day','ola3-sepia','ola3-night');page.classList.add('ola3-'+t);};
+      document.getElementById('nativeThemeDay')?.addEventListener('click',()=>setTheme('day'));
+      document.getElementById('nativeThemeSepia')?.addEventListener('click',()=>setTheme('sepia'));
+      document.getElementById('nativeThemeNight')?.addEventListener('click',()=>setTheme('night'));
+      document.getElementById('nativeFontDown')?.addEventListener('click',()=>{nativeFontScale=Math.max(.8,nativeFontScale-.1);document.getElementById('nativeReaderText').style.fontSize=(1.16*nativeFontScale)+'rem';requestAnimationFrame(ajustarTextoNativo);});
+      document.getElementById('nativeFontUp')?.addEventListener('click',()=>{nativeFontScale=Math.min(1.5,nativeFontScale+.1);document.getElementById('nativeReaderText').style.fontSize=(1.16*nativeFontScale)+'rem';requestAnimationFrame(ajustarTextoNativo);});
+      document.getElementById('nativeSpeed')?.addEventListener('change',e=>{nativeNarrationRate=Number(e.target.value)||1; if(nativeVoiceAuto&&!nativeVoicePaused){const was=nativeVoiceAuto;detenerNarracionNativa();nativeVoiceAuto=was;narrarPaginaNativa(true);}});
+      let startX=0,startY=0;page.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;},{passive:true});
+      page.addEventListener('touchend',e=>{if(!startX||!e.changedTouches||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;startX=0;startY=0;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)accionSiguienteNativa();else cambiarPaginaNativa(-1);}},{passive:true});
+      setTheme('day');
+    })();
     cargarDatos();
   </script>
 </body>
