@@ -558,6 +558,40 @@
       .mapa-ubicaciones-listado li span { color:#626262; font-size:.82rem; }
     }
 
+
+    /* OLA 3: accesos rápidos táctiles visibles en móvil; Ingresar permanece dentro de M. */
+    @media (max-width:768px) {
+      .header-top { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; }
+      .header-left { flex:1 1 auto; min-width:0; }
+      .header-quick-actions {
+        display:flex !important;
+        flex:0 0 auto;
+        width:auto;
+        min-width:0;
+        order:initial;
+        gap:5px;
+        padding:0;
+        margin:0;
+        justify-content:center;
+      }
+      .header-quick-action {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        width:34px;
+        min-width:34px;
+        height:34px;
+        min-height:34px;
+        padding:0;
+        border-radius:9px;
+      }
+      .header-quick-action .quick-icon { display:inline; font-size:18px; line-height:1; }
+      .header-quick-action .quick-label { display:none !important; }
+      .header-right-actions { flex:0 0 auto; min-width:0; gap:4px; margin-left:0; }
+      .header-login-btn { display:none !important; }
+      .profile-dropdown .header-login-btn { display:flex !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -1071,12 +1105,12 @@
       try {
         if (!mapInstance) {
           mapInstance = L.map('mapaComunidades').setView([4.5709, -74.2973], 6);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            subdomains: 'abcd',
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
             maxZoom: 19
           }).addTo(mapInstance);
           marcadoresLayer = L.layerGroup().addTo(mapInstance);
+          setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 300);
         }
         dibujarPuntosMapa('ciudad');
       } catch (error) {
@@ -1949,14 +1983,15 @@
       const mq=window.matchMedia('(max-width:768px)');
       function placeHeaderActions(){
         if(!quick||!login||!slot||!quickHome||!loginHome)return;
+        const headerTop=document.querySelector('.header-top');
+        const right=document.querySelector('.header-right-actions');
         if(mq.matches){
-          if(quick.parentElement!==slot)slot.appendChild(quick);
+          // En móvil, 🎥 y 💬 quedan visibles en la fila superior; el ingreso permanece en M.
+          if(headerTop&&right&&quick.parentElement!==headerTop)headerTop.insertBefore(quick,right);
           if(login.parentElement!==slot)slot.appendChild(login);
         }else{
           if(quick.parentElement!==quickHome)quickHome.appendChild(quick);
           if(login.parentElement!==loginHome)loginHome.appendChild(login);
-          const headerTop=document.querySelector('.header-top');
-          const right=document.querySelector('.header-right-actions');
           if(headerTop&&right&&quickHome.parentElement===headerTop)headerTop.insertBefore(quick, right);
           if(right&&loginHome.parentElement===right)right.insertBefore(login, right.querySelector('.user-profile-menu'));
         }
