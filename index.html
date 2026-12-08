@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- [HITO BLACES: HEADER_QUICK_ACTIONS] O2-05 · CTAs globales integrados en la cabecera. -->
+<!-- [HITO BLACES: HEADER_QUICK_ACTIONS] OLA 3 · Paso 1 & 2 · CTAs globales, visor iOS blindado y geografía flexible. -->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>¡Metidos en el Cuento! - Club de Lectura</title>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -21,12 +21,17 @@
       --text-dark: #2c2c2c;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: 'Quicksand', sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-dark);
-      margin: 0;
-      padding: 0;
       position: relative;
     }
     
@@ -52,6 +57,8 @@
       position: sticky; top: 0; z-index: 100;
       border-bottom: 4px solid var(--accent-yellow);
       text-align: center;
+      width: 100%;
+      max-width: 100%;
     }
     .header-top {
       width: 100%;
@@ -114,7 +121,7 @@
     .dropdown-link { display: block; padding: 6px 0; color: var(--text-dark); text-decoration: none; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .dropdown-link:hover { color: var(--primary); }
 
-    .container { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem; position: relative; z-index: 1; }
+    .container { max-width: 1300px; width: 100%; margin: 0 auto; padding: 1.5rem 2rem; position: relative; z-index: 1; }
 
     .library-header-bar {
       display: flex;
@@ -123,6 +130,7 @@
       flex-wrap: wrap;
       gap: 1rem;
       margin-bottom: 1rem;
+      width: 100%;
     }
 
     .section-heading { 
@@ -132,13 +140,14 @@
       margin: 0;
     }
 
-    .categoria-select-container { display: flex; align-items: center; gap: 8px; }
+    .categoria-select-container { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .categoria-select-container label { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
     .categoria-select {
       background: white; border: 2px solid var(--primary); padding: 8px 14px;
       border-radius: 10px; font-family: 'Quicksand', sans-serif; font-weight: 600;
       color: var(--text-dark); cursor: pointer; font-size: 0.9rem;
       box-shadow: 0 2px 8px rgba(200,90,50,0.1);
+      max-width: 100%;
     }
 
     .resena-box-dark {
@@ -149,14 +158,14 @@
       border-radius: 0 12px 12px 0;
       margin-bottom: 2rem;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
     }
     .resena-left h4 { margin: 0 0 5px 0; color: var(--accent-yellow); font-size: 1.2rem; font-family: 'Caveat', cursive; }
     .resena-left p { margin: 0; font-size: 0.92rem; color: #e2e8f0; line-height: 1.4; }
 
-    .main-layout { display: flex; gap: 2rem; align-items: flex-start; position: relative; }
-    .biblioteca-section { flex: 1; }
+    .main-layout { display: flex; gap: 2rem; align-items: flex-start; position: relative; width: 100%; }
+    .biblioteca-section { flex: 1; width: 100%; min-width: 0; }
 
-    .categoria-select-container { flex-wrap:wrap; }
     .cover-fallback { width:100%;height:100%;padding:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;color:#fff;background:linear-gradient(145deg,#9d452d 0%,#c85a32 48%,#e9ad55 100%); }
     .cover-fallback[hidden], .card-banner img[hidden] { display:none !important; }
     .cover-fallback .cover-mark { font-size:1.25rem;line-height:1;filter:none; }
@@ -171,7 +180,7 @@
     .native-reader-cover-fallback { width:48px;height:64px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(145deg,#9d452d,#e9ad55);color:#fff;font-size:1.5rem; }
     .native-reader-cover-fallback[hidden] { display:none !important; }
     .native-reader-page img.native-page-image { object-fit:contain !important; }
-    .cuentos-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+    .cuentos-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; width: 100%; }
     
     .cuento-card {
       background: var(--card-bg); border-radius: 18px; overflow: hidden;
@@ -232,22 +241,25 @@
     @media (hover:none) { .header-quick-action { width:auto; min-width:44px; padding:0 10px; } .header-quick-action .quick-label { opacity:1; width:auto; font-size:10px; } }
 
     .modal-voto, .modal-socio, .modal-video, .modal-login, .modal-custom-alert {
-      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      display: none; position: fixed; inset: 0; width: 100vw; max-width: 100%; height: 100dvh;
       background: rgba(0,0,0,0.6); z-index: 2500; align-items: center; justify-content: center;
+      padding: 12px;
     }
     .modal-voto.active, .modal-socio.active, .modal-video.active, .modal-login.active, .modal-custom-alert.active { display: flex; }
     
     .modal-voto-content, .modal-socio-content, .modal-login-content, .modal-alert-content {
-      background: #fbf9f5; width: 90%; max-width: 480px; border-radius: 16px; padding: 2rem;
+      background: #fbf9f5; width: 100%; max-width: 480px; border-radius: 16px; padding: 1.5rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; border: 2px solid #e2d9cd;
-      max-height: 90vh; overflow-y: auto; text-align: center; z-index: 2600;
+      max-height: 88dvh; overflow-y: auto; text-align: center; z-index: 2600;
+      margin: 0 auto;
     }
     .modal-alert-content h3 { color: var(--primary); font-family: 'Caveat', cursive; font-size: 2rem; margin-top: 0; }
     .modal-alert-content p { font-size: 1rem; color: var(--text-dark); line-height: 1.5; margin: 1.5rem 0; }
     
     .modal-video-content {
-      background: #1e1e1e; width: 90%; max-width: 750px; border-radius: 16px; padding: 1rem;
+      background: #1e1e1e; width: 100%; max-width: 750px; border-radius: 16px; padding: 1rem;
       position: relative; border: 2px solid var(--accent-yellow); text-align: center; z-index: 2600;
+      margin: 0 auto;
     }
     .modal-video-content video { width: 100%; max-height: 70vh; border-radius: 10px; outline: none; }
     .close-video-btn {
@@ -259,9 +271,10 @@
     .form-group { margin-bottom: 0.9rem; text-align: left; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: bold; margin-bottom: 3px; color: var(--text-dark); }
     .form-group select, .form-group input, .form-group textarea {
-      width: 100%; padding: 8px 12px; border: 1px solid #d4cbbd; border-radius: 8px; 
-      font-family: 'Quicksand', sans-serif; font-size: 0.88rem; background: #ffffff; color: var(--text-dark);
+      width: 100%; max-width: 100%; padding: 8px 12px; border: 1px solid #d4cbbd; border-radius: 8px; 
+      font-family: 'Quicksand', sans-serif; font-size: 0.92rem; background: #ffffff; color: var(--text-dark);
     }
+    .geo-custom-input { margin-top: 6px; border-color: var(--primary) !important; background: #fffaf5 !important; }
     .form-group textarea { resize: vertical; height: 60px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 1.2rem; }
     .btn-enviar-voto { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; flex: 1; cursor: pointer; }
@@ -270,6 +283,7 @@
     .muro-opiniones {
       margin-top: 3rem; background: white; border: 2px solid #fae1d2;
       border-radius: 16px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      width: 100%;
     }
     .muro-opiniones h3 { font-family: 'Caveat', cursive; color: var(--primary); font-size: 1.8rem; margin-top: 0; }
     .opiniones-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
@@ -277,7 +291,12 @@
     .opinion-card p { margin: 0 0 8px 0; color: #444; font-style: italic; }
     .opinion-author { font-size: 0.8rem; font-weight: bold; color: var(--primary); }
 
-    /* Controles del Mapa Claros y Amigables */
+    /* Contenedor y Controles del Mapa */
+    .mapa-seccion-card {
+      margin-top: 3rem; background: white; border: 2px solid #fae1d2;
+      border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      width: 100%; max-width: 100%; overflow: hidden;
+    }
     .map-controls-bar {
       display: flex;
       justify-content: space-between;
@@ -289,6 +308,7 @@
       padding: 10px 15px;
       border-radius: 10px;
       border: 1px solid #e2d9cd;
+      width: 100%;
     }
     .map-mode-select {
       padding: 8px 14px;
@@ -300,16 +320,17 @@
       color: var(--primary);
       cursor: pointer;
       font-size: 0.9rem;
+      max-width: 100%;
     }
 
     footer {
       text-align: center; padding: 2rem; color: #777; font-size: 0.82rem; border-top: 1px solid #eae5de; margin-top: 3rem;
-      display: flex; flex-direction: column; gap: 6px; align-items: center;
+      display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%;
     }
     .footer-brand { font-weight: bold; color: var(--primary); }
     .footer-credits { font-size: 0.76rem; color: #999; max-width: 900px; line-height: 1.4; }
 
-    .help-express { max-width: 1300px; margin: 1rem auto 0; padding: .85rem 2rem; position: relative; z-index: 1; }
+    .help-express { max-width: 1300px; width: 100%; margin: 1rem auto 0; padding: .85rem 2rem; position: relative; z-index: 1; }
     .help-express-inner { background: #fff; border: 1px solid #fae1d2; border-left: 5px solid var(--accent-yellow); border-radius: 12px; padding: .8rem 1rem; color: #555; box-shadow: 0 3px 12px rgba(0,0,0,.04); }
     .help-express strong { color: var(--primary); margin-right: .5rem; }
     .help-express ol { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: .45rem 0 0; padding-left: 1.25rem; font-size: .86rem; }
@@ -320,34 +341,8 @@
     .opinion-invite button { border: 0; border-radius: 8px; padding: .6rem .85rem; cursor: pointer; font: inherit; font-weight: 700; }
     .opinion-invite .invite-yes { background: var(--primary); color: white; }
     .opinion-invite .invite-no { background: #eee; color: #333; }
-    /* [HITO BLACES: OPINION_TOAST_STACKING] En móvil/tablet el aviso se eleva sobre los controles fijos y se separa de ellos. */
     @media (max-width: 1024px) { .opinion-invite { z-index: 1101; bottom: 16px; right: 12px; max-width: min(420px, calc(100vw - 24px)); } }
-    @media (max-width: 768px) {
-      .help-express { padding: .75rem 1rem; }
-      .help-express ol { display: block; }
-      .header-top { gap: .6rem; flex-wrap:wrap; }
-      .header-left { gap: .5rem; order:1; flex:1 1 auto; }
-      .header-right-actions { order:2; }
-      .header-quick-actions { order:3; flex:1 0 100%; justify-content:flex-start; padding:2px 0 0 58px; }
-      .header-quick-action { height:36px; }
-      header h1 { font-size: 2rem; }
-      .header-right-actions { gap: 6px; }
-      .header-login-btn { padding: 7px 9px; font-size: .78rem; }
-      .container { padding: .55rem .75rem 1rem; }
-      .library-header-bar { margin-bottom: .45rem; }
-      .section-heading { font-size: 1.75rem; line-height: 1.05; }
-      .categoria-select { padding: 6px 9px; font-size: .82rem; }
-      .resena-box-dark { padding: .55rem .75rem; margin-bottom: .65rem; border-left-width: 4px; }
-      .resena-left h4 { font-size: 1rem; margin-bottom: 2px; }
-      .resena-left p { font-size: .78rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    }
 
-    @media (max-width: 768px) {
-      .library-header-bar { flex-direction: column; align-items: flex-start; }
-      .main-layout { flex-direction: column; }
-      .map-controls-bar { flex-direction: column; align-items: stretch; }
-    }
-  
     /* GOLPE 2.1 — tarjetas editoriales verticales, mobile-first */
     .cuento-card { min-width:0; height:100%; display:flex; flex-direction:column; }
     .cuento-card-topline { display:flex; flex-direction:column; gap:0; padding:0; }
@@ -369,52 +364,39 @@
     .header-quick-action:hover,.header-quick-action:focus-visible { width:auto; }
     .header-quick-action:hover .quick-label,.header-quick-action:focus-visible .quick-label { width:auto; }
     .footer-credits { display:none !important; }
-    @media(max-width:768px) {
-      .cuento-card-topline .card-banner { height:220px; min-height:220px; }
-      .cuento-content { padding:13px 13px 14px; }
-      .cuento-content .card-buttons { gap:8px; }
-      .cuento-content .card-buttons button { min-height:50px; font-size:.9rem; }
-      .header-quick-actions { flex:1 0 100%; padding:2px 0 0 0; justify-content:flex-start; }
-    }
     @media(min-width:769px) {
       .cuentos-container { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
     }
 
-
-
     /* [HITO BLACES: VISOR_NATIVO] */
-    .native-reader { display:none; position:fixed; inset:0; z-index:1200; background:rgba(12,22,48,.94); padding:clamp(10px,3vw,28px); overflow:hidden; }
+    .native-reader { display:none; position:fixed; inset:0; width:100vw; max-width:100%; height:100dvh; z-index:1200; background:rgba(12,22,48,.94); padding:clamp(10px,3vw,28px); overflow:hidden; }
     .native-reader.active { display:flex; align-items:center; justify-content:center; }
-    .native-reader-panel { width:min(1320px,100%); height:min(900px,calc(100dvh - 2*clamp(10px,3vw,28px))); display:flex; flex-direction:column; background:#fdfbf7; border:3px solid var(--accent-yellow); border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.4); overflow:hidden; }
-    .native-reader-header { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#1e3a8a; color:#fff; }
+    .native-reader-panel { width:min(1320px,100%); max-width:100%; height:min(900px,calc(100dvh - 2*clamp(10px,3vw,28px))); display:flex; flex-direction:column; background:#fdfbf7; border:3px solid var(--accent-yellow); border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.4); overflow:hidden; }
+    .native-reader-header { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#1e3a8a; color:#fff; width:100%; flex-shrink:0; }
     .native-reader-heading { flex:1; min-width:0; }
     .native-reader-cover{width:48px;height:64px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.5);flex:0 0 auto}.native-reader-cover[hidden]{display:none}
     .native-reader-heading h2 { margin:0; font-family:'Caveat',cursive; font-size:clamp(1.45rem,4vw,2rem); color:#fff; overflow-wrap:anywhere; }
     .native-reader-heading p { margin:2px 0 0; font-size:.78rem; color:#e2e8f0; }
-    .native-reader-icon-btn { border:1px solid rgba(255,255,255,.65); background:rgba(255,255,255,.12); color:#fff; border-radius:10px; min-width:42px; min-height:42px; padding:7px 10px; font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
+    .native-reader-icon-btn { border:1px solid rgba(255,255,255,.65); background:rgba(255,255,255,.12); color:#fff; border-radius:10px; min-width:42px; min-height:42px; padding:7px 10px; font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; flex-shrink:0; }
     .native-reader-icon-btn:focus-visible,.native-reader-controls button:focus-visible { outline:3px solid #f4c430; outline-offset:2px; }
-    .native-reader-page { overflow:hidden; padding:clamp(14px,2vw,26px); min-height:0; flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(14px,2vw,28px); align-items:center; }
+    .native-reader-page { overflow:hidden; padding:clamp(14px,2vw,26px); min-height:0; flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(14px,2vw,28px); align-items:center; width:100%; }
     .native-reader-page img.native-page-image { display:block; grid-column:1; grid-row:1; align-self:stretch; justify-self:stretch; width:100%; height:100%; min-width:0; min-height:180px; max-width:100%; max-height:100%; object-fit:contain; margin:0; border-radius:12px; background:#f4f0e8; }
-    .native-reader-page.has-image .native-reader-text{grid-column:2;grid-row:1}.native-reader-page:not(.has-image){grid-template-columns:minmax(0,1fr)}.native-reader-text { width:100%; max-width: none; max-height:100%; min-height:0; margin:0; overflow:hidden; white-space:pre-wrap; overflow-wrap:anywhere; font-size:clamp(.92rem,1.35vw,1.22rem); line-height:1.55; color:#2c2c2c; align-self:center; }
-    .native-reader-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; border-top:1px solid #eadfd4; background:#fff; }
+    .native-reader-page.has-image .native-reader-text{grid-column:2;grid-row:1}.native-reader-page:not(.has-image){grid-template-columns:minmax(0,1fr)}.native-reader-text { width:100%; max-width: 100%; max-height:100%; min-height:0; margin:0; overflow:hidden; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; font-size:clamp(.92rem,1.35vw,1.22rem); line-height:1.55; color:#2c2c2c; align-self:center; }
+    .native-reader-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; border-top:1px solid #eadfd4; background:#fff; width:100%; flex-shrink:0; }
     .native-reader-controls button { min-height:46px; border:0; border-radius:10px; padding:9px 15px; background:#1e3a8a; color:#fff; font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
     .native-reader-controls button:disabled { opacity:.4; cursor:not-allowed; }
     .native-reader-controls .voice-btn { background:#c85a32; }
     .native-page-count { min-width:58px; text-align:center; font-weight:700; color:#1e3a8a; }
-    .native-page-transition{opacity:.35;transform:translateX(8px);transition:opacity .26s ease,transform .26s ease}.native-reader-page{transition:opacity .26s ease,transform .26s ease}.native-reader-status { min-height:1.2em; padding:0 16px 8px; font-size:.78rem; color:#666; background:#fff; }
-    /* [HITO BLACES: PRESENTATION_MODE] Fallback visual para Safari/iOS sin Fullscreen API. */
+    .native-page-transition{opacity:.35;transform:translateX(8px);transition:opacity .26s ease,transform .26s ease}.native-reader-page{transition:opacity .26s ease,transform .26s ease}.native-reader-status { min-height:1.2em; padding:0 16px 8px; font-size:.78rem; color:#666; background:#fff; flex-shrink:0; }
     .native-reader.presentation-fallback { padding:0; background:#fdfbf7; }
     .native-reader.presentation-fallback .native-reader-panel { width:100%; height:100%; max-height:none; border:0; border-radius:0; }
     .native-reader.presentation-fallback .native-reader-page { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
     .native-reader.presentation-fallback .native-reader-text { font-size:clamp(1.25rem,3.5vw,1.8rem); max-width:1100px; }
-    /* [HITO BLACES: VISOR_IMMERSIVE] */
     .native-reader:fullscreen .native-reader-page img.native-page-image,.native-reader.presentation-fallback .native-reader-page img.native-page-image{max-height:72vh;width:100%;min-height:0}
     .native-reader:fullscreen .native-reader-page,.native-reader.presentation-fallback .native-reader-page{padding:clamp(20px,4vw,56px)}
     .native-reader:fullscreen { padding:0; background:#fdfbf7; }
     .native-reader:fullscreen .native-reader-panel { width:100%; height:100%; max-height:none; border:0; border-radius:0; }
-    @media (max-width:700px) { .native-reader { padding:0; } .native-reader-panel { width:100%; height:100dvh; max-height:100dvh; border-radius:0; border-left:0; border-right:0; border-top:0; border-bottom:0; } .native-reader-header { padding:9px 10px; } .native-reader-page { display:flex; flex-direction:column; justify-content:flex-start; gap:10px; padding:10px 14px; } .native-reader-page img.native-page-image { grid-column:auto;grid-row:auto;width:100%;height:auto;min-height:0;max-height:30dvh;flex:0 1 auto; } .native-reader-page.has-image .native-reader-text{grid-column:2;grid-row:1}.native-reader-page:not(.has-image){grid-template-columns:minmax(0,1fr)}.native-reader-text { width:100%; flex:1 1 auto; min-height:0; font-size:clamp(.82rem,3.5vw,1.05rem); line-height:1.42; } .native-reader-controls { padding:8px; gap:6px; } .native-reader-controls button { flex:1 1 30%; min-height:40px; padding:7px 9px; font-size:.85rem; } .native-reader-status { padding:0 10px 5px; } }
 
-  
     /* OLA 3 — libro inmersivo, karaoke y temas */
     .native-reader-panel{--ola3-font-size:1.16rem}
     .native-reader-page{touch-action:pan-y;transition:background .25s,color .25s}
@@ -430,168 +412,6 @@
     .native-reading-options .native-speed-label{font-size:.8rem;font-weight:700}
     .native-reader-controls.native-reader-toolbar{flex-wrap:wrap}
     .native-reader-controls.native-reader-toolbar>button{min-width:90px}
-    @media(max-width:600px){.native-reading-options{gap:4px}.native-reading-options button{padding:7px}.native-speed-label{display:none}.native-reader-controls{gap:6px}}
-
-
-    /* AJUSTE QUIRÚRGICO MÓVIL — max-width:768px. Escritorio conserva el layout previo. */
-    .native-options-wrap { display:contents; }
-    .native-options-toggle { display:none; }
-    .mobile-header-actions-slot { display:none; }
-    /* El respaldo cartográfico se activa solo en móvil; escritorio conserva su mapa original. */
-    #mapaUbicacionesListado { display:none; }
-    @media (max-width:768px) {
-      /* Cabecera pública compacta; las acciones secundarias viven dentro del menú M. */
-      header { padding:7px 10px; min-height:60px; height:60px; flex-direction:row; text-align:left; }
-      .header-top { height:44px; min-height:44px; flex-wrap:nowrap; gap:8px; }
-      .header-left { min-width:0; flex:1 1 auto; gap:7px; order:1; }
-      header img { width:36px; height:36px; flex:0 0 36px; }
-      header h1 { min-width:0; max-width:100%; font-size:clamp(1.2rem,5vw,1.65rem); line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .header-subtitle { display:none !important; }
-      .header-quick-actions { display:none; }
-      .header-right-actions { flex:0 0 auto; order:2; gap:5px; margin-left:auto; }
-      .lang-switch { gap:1px; white-space:nowrap; }
-      .lang-option { padding:5px 4px; font-size:.78rem; }
-      .header-login-btn { display:none !important; }
-      .user-profile-menu { flex:0 0 36px; }
-      .avatar-btn { width:36px; height:36px; font-size:.95rem; }
-      .profile-dropdown { top:43px; right:0; width:min(310px,calc(100vw - 20px)); max-height:calc(100dvh - 76px); overflow-y:auto; padding:12px; }
-      .profile-dropdown .mobile-header-actions-slot { display:flex; flex-direction:column; gap:8px; padding:4px 0 10px; }
-      .profile-dropdown .header-quick-actions { display:flex; flex-direction:column; gap:7px; padding:0; width:100%; }
-      .profile-dropdown .header-quick-action { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:40px; height:auto; padding:8px 10px; }
-      .profile-dropdown .header-quick-action .quick-label { display:inline; opacity:1; width:auto; font-size:.88rem; }
-      .profile-dropdown .header-login-btn { display:flex !important; width:100%; min-height:40px; justify-content:center; }
-      .mobile-header-actions-slot .header-login-btn { display:flex !important; }
-
-      /* Visor: cabecera de 44px, una línea y solo título + controles gráficos. */
-      .native-reader-header { min-height:44px; height:44px; flex:0 0 44px; gap:6px; padding:3px 8px; }
-      .native-reader-cover, .native-reader-cover-fallback, .native-reader-heading p { display:none !important; }
-      .native-reader-heading { min-width:0; flex:1 1 auto; }
-      .native-reader-heading h2 { font-size:1.15rem; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal; }
-      .native-reader-icon-btn { min-width:36px; width:36px; min-height:36px; height:36px; padding:4px; flex:0 0 36px; border-radius:8px; }
-      .native-reader-page { min-height:0; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:7px; padding:8px 10px; overflow:hidden; }
-      .native-reader-page img.native-page-image { width:100%; height:auto; min-height:0; max-height:34dvh; flex:0 1 auto; object-fit:contain; }
-      .native-reader-text { width:100%; flex:1 1 0; min-height:0; max-height:none; font-size:clamp(.82rem,3.5vw,1.02rem); line-height:1.4; overflow-y:auto; }
-      .native-reader-controls.native-reader-toolbar { position:relative; flex:0 0 auto; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:4px; padding:5px 7px; min-height:48px; }
-      .native-reader-controls.native-reader-toolbar > button { min-width:0; min-height:36px; width:36px; height:36px; flex:0 0 36px; padding:0; border-radius:8px; font-size:0; line-height:1; }
-      .native-reader-controls.native-reader-toolbar > button::before { font-size:17px; }
-      #nativePrevBtn::before { content:"◀"; }
-      #nativeNextBtn::before { content:"▶"; }
-      #nativeSpeakBtn::before { content:attr(data-mobile-icon); }
-      #nativePauseBtn::before { content:attr(data-mobile-icon); }
-      #nativeStopBtn::before { content:"⏹"; }
-      .native-page-count { min-width:42px; flex:0 0 42px; font-size:.82rem; }
-      .native-options-wrap { position:relative; display:block; flex:0 0 36px; order:7; }
-      .native-options-toggle { display:block; width:36px; height:36px; min-height:36px; padding:0; border:0; border-radius:8px; background:#1e3a8a; color:#fff; font:700 .85rem 'Quicksand',sans-serif; }
-      .native-reading-options { display:none; position:absolute; right:0; bottom:calc(100% + 8px); z-index:5; width:min(320px,calc(100vw - 20px)); padding:9px; gap:6px; justify-content:center; flex-wrap:wrap; background:#fff; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.2); }
-      .native-options-wrap.open .native-reading-options { display:flex; }
-      .native-reading-options button, .native-reading-options select { min-height:36px; padding:7px 9px; }
-      .native-reading-options .native-speed-label { display:inline; font-size:.76rem; }
-      .native-reader-status { min-height:0; max-height:20px; overflow:hidden; padding:0 8px 3px; font-size:.68rem; line-height:1.2; }
-    }
-
-
-    /* EM-01: correcciones quirúrgicas exclusivas para móvil; escritorio permanece intacto. */
-    @media (max-width:768px) {
-      html, body { width:100%; max-width:100%; overflow-x:hidden; }
-      body { position:relative; }
-      header, .header-top, .header-left, .header-right-actions,
-      .container, .library-header-bar, .categoria-select-container,
-      .main-layout, .cuento-card, .cuento-card-topline, .cuento-content,
-      .card-banner, .card-buttons, .muro-opiniones, .opiniones-grid,
-      .map-controls-bar, #mapaComunidades, .mapa-ubicaciones-listado {
-        box-sizing:border-box; min-width:0; max-width:100%;
-      }
-      .container, .library-header-bar, .categoria-select-container,
-      .main-layout, .cuento-card, .cuento-content, .muro-opiniones,
-      .opiniones-grid, .map-controls-bar { width:100%; }
-      .categoria-select-container { flex-wrap:wrap; }
-      .categoria-select { min-width:0; max-width:100%; }
-      .cuento-card-topline .card-banner,
-      .cuento-card-topline .card-banner img { max-width:100%; }
-      .cuento-content, .cuento-content * { overflow-wrap:anywhere; }
-      .modal-voto, .modal-voto-content {
-        box-sizing:border-box; width:min(100%, 100vw); max-width:100vw;
-      }
-      .modal-voto { padding:10px; overflow-x:hidden; }
-      .modal-voto-content { width:100%; max-width:480px; min-width:0; padding:clamp(14px,4vw,24px); }
-      .modal-voto-content input, .modal-voto-content select, .modal-voto-content textarea {
-        box-sizing:border-box; width:100%; max-width:100%;
-      }
-      .native-reader {
-        position:fixed; inset:0; width:100%; max-width:100vw;
-        height:100dvh; padding:0; overflow:hidden; box-sizing:border-box;
-      }
-      .native-reader-panel {
-        width:100%; max-width:100%; min-width:0; height:100dvh; max-height:100dvh;
-        padding-bottom:env(safe-area-inset-bottom, 0px); box-sizing:border-box;
-        border:0; border-radius:0;
-      }
-      .native-reader-header { min-height:44px; height:44px; flex:0 0 44px; box-sizing:border-box; }
-      .native-reader-header button[aria-label="Cerrar visor"] {
-        display:inline-flex !important; align-items:center; justify-content:center;
-        visibility:visible; opacity:1; position:relative; z-index:3;
-        flex:0 0 36px; width:36px; min-width:36px; height:36px; min-height:36px;
-      }
-      .native-reader-page { width:100%; max-width:100%; min-width:0; box-sizing:border-box; overflow:hidden; }
-      .native-reader-page img.native-page-image { max-width:100%; }
-      .native-reader-text { min-width:0; max-width:100%; overflow-wrap:anywhere; }
-      .native-reader-controls.native-reader-toolbar {
-        width:100%; max-width:100%; box-sizing:border-box; flex-wrap:nowrap;
-        justify-content:space-between; padding-bottom:max(5px, env(safe-area-inset-bottom, 0px));
-      }
-      .native-reader-status { flex:0 0 auto; }
-      .mapa-ubicaciones-listado {
-        display:block; margin-top:12px; padding:12px 14px;
-        border:1px solid #eadfd4; border-radius:12px; background:#fffaf5;
-        overflow-wrap:anywhere;
-      }
-      .mapa-ubicaciones-listado h4 { margin:0 0 8px; color:var(--primary); font-size:1rem; }
-      .mapa-ubicaciones-listado ul {
-        list-style:none; margin:0; padding:0; display:grid;
-        grid-template-columns:minmax(0,1fr); gap:8px;
-      }
-      .mapa-ubicaciones-listado li {
-        display:flex; flex-direction:column; gap:2px; min-width:0;
-        padding:8px 10px; border-radius:8px; background:#fff;
-        border:1px solid #f1e6dc; overflow-wrap:anywhere;
-      }
-      .mapa-ubicaciones-listado li span { color:#626262; font-size:.82rem; }
-    }
-
-
-    /* OLA 3: accesos rápidos táctiles visibles en móvil; Ingresar permanece dentro de M. */
-    @media (max-width:768px) {
-      .header-top { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; }
-      .header-left { flex:1 1 auto; min-width:0; }
-      .header-quick-actions {
-        display:flex !important;
-        flex:0 0 auto;
-        width:auto;
-        min-width:0;
-        order:initial;
-        gap:5px;
-        padding:0;
-        margin:0;
-        justify-content:center;
-      }
-      .header-quick-action {
-        display:inline-flex;
-        align-items:center;
-        justify-content:center;
-        width:34px;
-        min-width:34px;
-        height:34px;
-        min-height:34px;
-        padding:0;
-        border-radius:9px;
-      }
-      .header-quick-action .quick-icon { display:inline; font-size:18px; line-height:1; }
-      .header-quick-action .quick-label { display:none !important; }
-      .header-right-actions { flex:0 0 auto; min-width:0; gap:4px; margin-left:0; }
-      .header-login-btn { display:none !important; }
-      .profile-dropdown .header-login-btn { display:flex !important; }
-    }
-
 
     /* OLA 3 · acciones de cabecera */
     .whatsapp-quick-action,
@@ -605,48 +425,129 @@
     .whatsapp-quick-action .whatsapp-icon { width:20px; height:20px; flex:0 0 20px; display:block; }
     .whatsapp-quick-action .quick-icon { display:none; }
 
+    .native-options-wrap { display:contents; }
+    .native-options-toggle { display:none; }
+    .mobile-header-actions-slot { display:none; }
+    #mapaUbicacionesListado { display:none; }
 
+    /* ============================================================================
+       BLINDAJE RESPONSIVO MÓVIL (max-width: 768px) — CERO SCROLL HORIZONTAL EN iOS
+       ============================================================================ */
     @media (max-width:768px) {
-      /* La causa del desborde era width:100% combinado con padding/borde bajo content-box. */
-      .container,
-      .help-express,
-      .library-header-bar,
-      .categoria-select-container,
-      .main-layout,
-      .biblioteca-section,
-      .cuentos-container,
-      .cuento-card,
-      .cuento-card-topline,
-      .cuento-content,
-      .muro-opiniones,
-      .opiniones-grid,
-      .map-controls-bar,
-      #mapaComunidades,
-      #mapaUbicacionesListado {
-        box-sizing:border-box;
-        min-width:0;
-        max-width:100%;
-      }
-      .container,
-      .map-controls-bar,
-      .help-express,
-      .library-header-bar,
-      .categoria-select-container,
-      .main-layout,
-      .biblioteca-section,
-      .cuentos-container,
-      .muro-opiniones,
-      .opiniones-grid {
-        width:100%;
-      }
-      .cuentos-container,
-      .opiniones-grid { grid-template-columns:minmax(0,1fr); }
-      .map-controls-bar > *,
-      .categoria-select-container > * { min-width:0; max-width:100%; }
-      #mapaComunidades { width:100% !important; }
-    }
+      header { padding:7px 10px; min-height:56px; height:56px; flex-direction:row; text-align:left; width:100vw; max-width:100%; }
+      .header-top { height:42px; min-height:42px; display:flex; flex-wrap:nowrap; align-items:center; gap:5px; width:100%; max-width:100%; }
+      .header-left { min-width:0; flex:1 1 auto; gap:6px; overflow:hidden; }
+      header img { width:34px; height:34px; flex:0 0 34px; }
+      header h1 { min-width:0; max-width:100%; font-size:clamp(1.1rem,4.5vw,1.5rem); line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .header-subtitle { display:none !important; }
+      .header-quick-actions { display:flex !important; flex:0 0 auto; width:auto; min-width:0; gap:4px; padding:0; margin:0; justify-content:center; }
+      .header-quick-action { display:inline-flex; align-items:center; justify-content:center; width:32px; min-width:32px; height:32px; min-height:32px; padding:0; border-radius:8px; }
+      .header-quick-action .quick-icon { display:inline; font-size:16px; line-height:1; }
+      .header-quick-action .quick-label { display:none !important; }
+      .whatsapp-quick-action .whatsapp-icon { width:18px; height:18px; flex:0 0 18px; }
+      .header-right-actions { flex:0 0 auto; min-width:0; gap:3px; margin-left:0; }
+      .lang-switch { gap:1px; white-space:nowrap; }
+      .lang-option { padding:4px 4px; font-size:.74rem; }
+      .header-login-btn { display:none !important; }
+      .user-profile-menu { flex:0 0 34px; }
+      .avatar-btn { width:34px; height:34px; font-size:.9rem; }
+      .profile-dropdown { top:42px; right:0; width:min(300px,calc(100vw - 20px)); max-height:calc(100dvh - 70px); overflow-y:auto; padding:12px; }
+      .profile-dropdown .mobile-header-actions-slot { display:flex; flex-direction:column; gap:8px; padding:4px 0 10px; }
+      .profile-dropdown .header-login-btn { display:flex !important; width:100%; min-height:40px; justify-content:center; }
 
-</style>
+      .help-express { padding: .65rem 12px; width: 100%; max-width: 100%; }
+      .help-express ol { display: block; }
+      .container { padding: .6rem 12px 1.2rem; width: 100%; max-width: 100%; }
+      .library-header-bar { flex-direction: column; align-items: stretch; margin-bottom: .55rem; gap: .65rem; width: 100%; }
+      .section-heading { font-size: 1.75rem; line-height: 1.05; }
+      .categoria-select-container { flex-direction: column; align-items: stretch; width: 100%; gap: 6px; }
+      .categoria-select { width: 100%; max-width: 100%; padding: 8px 10px; font-size: .88rem; }
+      .resena-box-dark { padding: .65rem .85rem; margin-bottom: .75rem; border-left-width: 4px; width: 100%; }
+      .resena-left h4 { font-size: 1.05rem; margin-bottom: 2px; }
+      .resena-left p { font-size: .82rem; line-height: 1.3; }
+      .main-layout { flex-direction: column; width: 100%; }
+      .cuentos-container, .opiniones-grid { grid-template-columns: minmax(0,1fr); gap: 1.1rem; width: 100%; }
+      .cuento-card-topline .card-banner { height:210px; min-height:210px; }
+      .cuento-content { padding:13px 13px 14px; }
+      .cuento-content .card-buttons { gap:8px; }
+      .cuento-content .card-buttons button { min-height:46px; font-size:.9rem; }
+      .muro-opiniones, .mapa-seccion-card { padding: 1rem; margin-top: 1.8rem; width: 100%; }
+      .map-controls-bar { flex-direction: column; align-items: stretch; padding: 10px; width: 100%; }
+      .map-mode-select { width: 100%; }
+      #mapaComunidades { width: 100% !important; height: 320px !important; }
+
+      .mapa-ubicaciones-listado {
+        display:block; margin-top:12px; padding:12px;
+        border:1px solid #eadfd4; border-radius:12px; background:#fffaf5;
+        overflow-wrap:anywhere; width: 100%;
+      }
+      .mapa-ubicaciones-listado h4 { margin:0 0 8px; color:var(--primary); font-size:1rem; }
+      .mapa-ubicaciones-listado ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+      .mapa-ubicaciones-listado li { display:flex; flex-direction:column; gap:2px; min-width:0; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid #f1e6dc; overflow-wrap:anywhere; }
+      .mapa-ubicaciones-listado li span { color:#626262; font-size:.82rem; }
+
+      /* Visor Nativo blindado para Safari iOS: cabecera fija y texto sin recortes */
+      .native-reader {
+        position:fixed; inset:0; width:100vw; max-width:100vw;
+        height:100dvh; padding:0; overflow:hidden;
+      }
+      .native-reader-panel {
+        width:100%; max-width:100%; min-width:0; height:100dvh; max-height:100dvh;
+        padding-bottom:env(safe-area-inset-bottom, 0px);
+        border:0; border-radius:0; display:flex; flex-direction:column;
+      }
+      .native-reader-header {
+        min-height:48px; height:48px; flex:0 0 48px; gap:6px; padding:4px 10px;
+        width:100%; max-width:100%;
+      }
+      .native-reader-cover, .native-reader-cover-fallback, .native-reader-heading p { display:none !important; }
+      .native-reader-heading { min-width:0; flex:1 1 auto; }
+      .native-reader-heading h2 { font-size:1.15rem; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .native-reader-icon-btn {
+        min-width:36px; width:36px; min-height:36px; height:36px; padding:4px;
+        flex:0 0 36px; border-radius:8px; display:inline-flex !important;
+        align-items:center; justify-content:center;
+      }
+      .native-reader-page {
+        width:100%; max-width:100%; min-width:0; min-height:0; flex:1 1 auto;
+        display:flex; flex-direction:column; justify-content:flex-start;
+        gap:8px; padding:10px 14px; overflow:hidden;
+      }
+      .native-reader-page img.native-page-image {
+        width:100%; height:auto; min-height:0; max-height:34dvh; flex:0 1 auto; object-fit:contain;
+      }
+      .native-reader-text {
+        width:100%; max-width:100%; flex:1 1 0; min-height:0; max-height:none;
+        font-size:clamp(.9rem,3.8vw,1.05rem); line-height:1.45;
+        overflow-y:auto; overflow-x:hidden; overflow-wrap:break-word;
+        padding-right:2px;
+      }
+      .native-reader-controls.native-reader-toolbar {
+        position:relative; flex:0 0 auto; display:flex; flex-wrap:nowrap;
+        align-items:center; justify-content:space-between; gap:4px;
+        padding:6px 10px max(6px, env(safe-area-inset-bottom, 0px));
+        min-height:48px; width:100%; max-width:100%;
+      }
+      .native-reader-controls.native-reader-toolbar > button {
+        min-width:0; min-height:36px; width:36px; height:36px; flex:0 0 36px;
+        padding:0; border-radius:8px; font-size:0; line-height:1;
+      }
+      .native-reader-controls.native-reader-toolbar > button::before { font-size:17px; }
+      #nativePrevBtn::before { content:"◀"; }
+      #nativeNextBtn::before { content:"▶"; }
+      #nativeSpeakBtn::before { content:attr(data-mobile-icon); }
+      #nativePauseBtn::before { content:attr(data-mobile-icon); }
+      #nativeStopBtn::before { content:"⏹"; }
+      .native-page-count { min-width:42px; flex:0 0 42px; font-size:.82rem; }
+      .native-options-wrap { position:relative; display:block; flex:0 0 36px; order:7; }
+      .native-options-toggle { display:block; width:36px; height:36px; min-height:36px; padding:0; border:0; border-radius:8px; background:#1e3a8a; color:#fff; font:700 .85rem 'Quicksand',sans-serif; }
+      .native-reading-options { display:none; position:absolute; right:0; bottom:calc(100% + 8px); z-index:5; width:min(310px,calc(100vw - 20px)); padding:9px; gap:6px; justify-content:center; flex-wrap:wrap; background:#fff; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.2); }
+      .native-options-wrap.open .native-reading-options { display:flex; }
+      .native-reading-options button, .native-reading-options select { min-height:36px; padding:7px 9px; }
+      .native-reading-options .native-speed-label { display:inline; font-size:.76rem; }
+      .native-reader-status { flex:0 0 auto; min-height:0; max-height:20px; overflow:hidden; padding:0 10px 3px; font-size:.68rem; line-height:1.2; }
+    }
+  </style>
 </head>
 <body>
 
@@ -656,7 +557,6 @@
         <img src="assets/img/logo.jpeg" alt="Logo Club de Lectura" onerror="this.style.display='none'">
         <h1 id="headerTitle">¡Metidos en el Cuento!</h1>
       </div>
-      <!-- [HITO BLACES: HEADER_QUICK_ACTIONS] Acciones globales en la barra superior; sin flotantes inferiores. -->
       <div id="mobileQuickActionsHome" hidden></div>
       <div class="header-quick-actions" aria-label="Acciones del Club">
         <button type="button" class="header-quick-action video-quick-action" onclick="abrirModalVideo()" title="Ver Presentación" aria-label="Ver Presentación"><span class="quick-icon">🎬</span><span class="quick-label" data-i18n="ver_pres">Ver Presentación</span></button>
@@ -731,7 +631,6 @@
           <p style="text-align: center; width: 100%; grid-column: 1/-1; color: #888;" data-i18n="cargando">Cargando cuentos mágicos...</p>
         </div>
       </div>
-
     </div>
 
     <!-- Muro de Opiniones y Reseñas -->
@@ -744,7 +643,7 @@
     </div>
 
     <!-- Mapa con Selector Claro de Visualización -->
-    <div style="margin-top: 3rem; background: white; border: 2px solid #fae1d2; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+    <div class="mapa-seccion-card">
       <h3 style="font-family: 'Caveat', cursive; color: var(--primary); font-size: 1.8rem; margin-top: 0;" data-i18n="mapa_tit">🗺️ Comunidades y Escuelas Registradas</h3>
       
       <div class="map-controls-bar">
@@ -868,14 +767,17 @@
         <div class="form-group">
           <label data-i18n="reg_pais">País:</label>
           <select id="socioPais" required onchange="actualizarDepartamentos()"></select>
+          <input type="text" id="socioPaisOtro" class="geo-custom-input" placeholder="Escribe el nombre del país" hidden>
         </div>
         <div class="form-group">
           <label data-i18n="reg_depto">Departamento / Estado:</label>
           <select id="socioDepto" required onchange="actualizarCiudades()"></select>
+          <input type="text" id="socioDeptoOtro" class="geo-custom-input" placeholder="Escribe el departamento o estado" hidden>
         </div>
         <div class="form-group">
           <label data-i18n="reg_ciudad">Ciudad / Municipio:</label>
-          <select id="socioCiudad" required></select>
+          <select id="socioCiudad" required onchange="verificarCiudadOtra()"></select>
+          <input type="text" id="socioCiudadOtro" class="geo-custom-input" placeholder="Escribe la ciudad o municipio" hidden>
         </div>
 
         <div class="form-group">
@@ -894,8 +796,6 @@
     </div>
   </div>
 
-  
-
   <!-- [HITO BLACES: VISOR_NATIVO] -->
   <section id="nativeReader" class="native-reader" role="dialog" aria-modal="true" aria-labelledby="nativeReaderTitle" aria-hidden="true">
     <div class="native-reader-panel">
@@ -903,9 +803,8 @@
         <img id="nativeReaderCover" class="native-reader-cover" alt="Portada del cuento" hidden>
         <div id="nativeReaderCoverFallback" class="native-reader-cover-fallback" aria-label="Portada editorial">✦</div>
         <div class="native-reader-heading"><h2 id="nativeReaderTitle">Cuento</h2><p id="nativeReaderMeta">Lectura del Club</p></div>
-        <!-- [HITO BLACES: PRESENTATION_MODE] -->
         <button type="button" class="native-reader-icon-btn" id="nativePresentationBtn" aria-label="Activar modo presentación" title="Modo presentación" onclick="alternarPresentacionNativa()">⛶</button>
-        <button type="button" class="native-reader-icon-btn" aria-label="Cerrar visor" onclick="cerrarVisorNativo()">✕</button>
+        <button type="button" class="native-reader-icon-btn" aria-label="Cerrar visor" title="Cerrar" onclick="cerrarVisorNativo()">✕</button>
       </header>
       <main class="native-reader-page" id="nativeReaderPage" tabindex="0">
         <div class="native-reader-text" id="nativeReaderText" aria-live="polite">Cargando cuento…</div>
@@ -914,12 +813,12 @@
         <div class="native-options-wrap">
           <button type="button" id="nativeOptionsToggle" class="native-options-toggle" aria-label="Abrir opciones de lectura" aria-expanded="false" aria-controls="nativeReadingOptions">Aa</button>
           <div class="native-reading-options" id="nativeReadingOptions" aria-label="Opciones de lectura">
-          <button type="button" id="nativeThemeDay" aria-label="Tema día" title="Día">☀️</button>
-          <button type="button" id="nativeThemeSepia" aria-label="Tema sepia" title="Sepia">📜</button>
-          <button type="button" id="nativeThemeNight" aria-label="Tema noche" title="Noche">🌙</button>
-          <button type="button" id="nativeFontDown" aria-label="Reducir letra">A−</button>
-          <button type="button" id="nativeFontUp" aria-label="Aumentar letra">A+</button>
-          <label class="native-speed-label" for="nativeSpeed">Velocidad</label><select id="nativeSpeed" aria-label="Velocidad de narración"><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option></select>
+            <button type="button" id="nativeThemeDay" aria-label="Tema día" title="Día">☀️</button>
+            <button type="button" id="nativeThemeSepia" aria-label="Tema sepia" title="Sepia">📜</button>
+            <button type="button" id="nativeThemeNight" aria-label="Tema noche" title="Noche">🌙</button>
+            <button type="button" id="nativeFontDown" aria-label="Reducir letra">A−</button>
+            <button type="button" id="nativeFontUp" aria-label="Aumentar letra">A+</button>
+            <label class="native-speed-label" for="nativeSpeed">Velocidad</label><select id="nativeSpeed" aria-label="Velocidad de narración"><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option></select>
           </div>
         </div>
         <button type="button" id="nativePrevBtn" aria-label="Página anterior o salir" onclick="accionAnteriorNativa()">✕ Salir</button>
@@ -936,8 +835,8 @@
   <footer id="footerContainer" aria-label="Pie de página"><div class="footer-brand">© 2026 ¡Metidos en el Cuento!</div><div class="micro-stamp">by BlaCes Project Technologies</div></footer>
 
   <script>
-    // [O2-06: PRODUCCIÓN] Configurar con la URL /exec de la implementación productiva autorizada.
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIQE371oemKiyqG_3QsqhrP53_xGoPE-bvGtcOVv7itSNSb7aDG2LtdE8HPNDAt39F/exec";
+    const GEO_OTRO_VALOR = "__OTRO__";
     
     let cuentosData = [];
     let categoriasData = [];
@@ -952,8 +851,8 @@
     let mapInstance = null;
     let marcadoresLayer = null;
     let sociosGlobalData = [];
+    let savedScrollY = 0;
 
-    // [HITO BLACES: VISOR_NATIVO]
     let cuentoNativoActual = null;
     let paginaNativaActual = 0;
     let speechUtteranceActual = null;
@@ -966,18 +865,26 @@
     let nativeFontScale = 1.0;
     let votoIdCuentoActual = '';
 
-
-    // Diccionario de centroides fijos por ciudad para la vista consolidada
+    // Respaldo de centroides por ciudad cuando no existen coordenadas válidas en la Sheet
     const coordsCiudadesFijas = {
-      "Cali, Valle del Cauca (Colombia)": [3.4516, -76.5320],
-      "El cerrito, Valle del Cauca (Colombia)": [3.5394, -76.3036],
-      "Bogotá, Bogotá D.C. (Colombia)": [4.7110, -74.0721],
-      "Medellín, Antioquia (Colombia)": [6.2476, -75.5658],
-      "Barranquilla, Atlántico (Colombia)": [10.9685, -74.7813],
-      "Cartagena, Bolívar (Colombia)": [10.3910, -75.4794],
-      "Pereira, Risaralda (Colombia)": [4.8133, -75.6961],
-      "Madrid, Comunidad de Madrid (España)": [40.4168, -3.7038],
-      "Barcelona, Cataluña (España)": [41.3851, 2.1734]
+      "cali|valle del cauca|colombia": [3.4516, -76.5320],
+      "palmira|valle del cauca|colombia": [3.5394, -76.3036],
+      "el cerrito|valle del cauca|colombia": [3.6845, -76.3137],
+      "ginebra|valle del cauca|colombia": [3.7244, -76.2661],
+      "buga|valle del cauca|colombia": [3.9009, -76.2978],
+      "tulua|valle del cauca|colombia": [4.0847, -76.1954],
+      "yumbo|valle del cauca|colombia": [3.5823, -76.4915],
+      "jamundi|valle del cauca|colombia": [3.2607, -76.5349],
+      "bogota|bogota d.c.|colombia": [4.7110, -74.0721],
+      "bogota|bogota|colombia": [4.7110, -74.0721],
+      "medellin|antioquia|colombia": [6.2476, -75.5658],
+      "itagui|antioquia|colombia": [6.1846, -75.5991],
+      "barranquilla|atlantico|colombia": [10.9685, -74.7813],
+      "cartagena|bolivar|colombia": [10.3910, -75.4794],
+      "pereira|risaralda|colombia": [4.8133, -75.6961],
+      "madrid|comunidad de madrid|espana": [40.4168, -3.7038],
+      "barcelona|cataluna|espana": [41.3851, 2.1734],
+      "el ejido|andalucia|espana": [36.7746, -2.8145]
     };
 
     const diccionarios = {
@@ -996,7 +903,6 @@
         cargando: "Cargando cuentos mágicos...",
         ranking: "Ranking de Lectura",
         mapa_tit: "🗺️ Comunidades y Escuelas Registradas",
-        mapa_sub: "Ubicaciones consolidadas por País, Departamento y Ciudad desde nuestra base de datos:",
         opiniones_tit: "✨ Opiniones y Reseñas Recientes del Club",
         opiniones_sub: "Lo que dicen nuestros pequeños lectores y familias en Colombia:",
         cargando_op: "Cargando opiniones...",
@@ -1042,7 +948,6 @@
         cargando: "Loading magical stories...",
         ranking: "Reading Ranking",
         mapa_tit: "🗺️ Registered Communities & Schools",
-        mapa_sub: "Consolidated locations by Country, Department, and City from our database:",
         opiniones_tit: "✨ Recent Club Reviews & Opinions",
         opiniones_sub: "What our young readers and families say:",
         cargando_op: "Loading opinions...",
@@ -1075,6 +980,24 @@
       }
     };
 
+    function bloquearScrollFondo(bloquear) {
+      if (bloquear) {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      } else {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+
     function cambiarIdioma(lang) {
       if (!diccionarios[lang]) return;
       idiomaActual = lang;
@@ -1090,25 +1013,33 @@
       document.documentElement.lang = lang;
     }
 
-    // Normalizador de coordenadas de la Sheet (Corrige valores mal formateados)
+    function normalizarTextoGeo(texto) {
+      return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function limpiarCoordenadaSheet(val, isLat = true) {
-      if (val === null || val === undefined || val === "") return isLat ? 3.4516 : -76.5320;
-      let s = val.toString().trim();
+      if (val === null || val === undefined || val === "") return null;
+      let s = val.toString().trim().replace(',', '.');
       let isNeg = s.startsWith('-');
       let num = parseFloat(s.replace(/[^0-9.]/g, ''));
-      if (isNaN(num)) return isLat ? 3.4516 : -76.5320;
-      
-      // Si el número es mayor a 90 (lat) o 180 (lon), ajustamos los decimales
+      if (isNaN(num) || num === 0) return null;
       if (isLat && Math.abs(num) > 90) {
         num = num / Math.pow(10, Math.floor(Math.log10(Math.abs(num))) - 1);
       }
       if (!isLat && Math.abs(num) > 180) {
         num = num / Math.pow(10, Math.floor(Math.log10(Math.abs(num))) - 2);
       }
-      return isNeg ? -Math.abs(num) : num;
+      const res = isNeg ? -Math.abs(num) : num;
+      if (isLat && (res < -90 || res > 90)) return null;
+      if (!isLat && (res < -180 || res > 180)) return null;
+      return res;
     }
 
-    // Respaldo accesible: la lista no depende de que Leaflet o el proveedor de tiles carguen.
     function renderizarListaUbicacionesMapa(socios = []) {
       const list = document.getElementById('mapaUbicacionesItems');
       if (!list) return;
@@ -1118,7 +1049,7 @@
         const ciudad = String(item.ciudad || 'Ciudad no especificada').trim();
         const departamento = String(item.departamento || '').trim();
         const pais = String(item.pais || '').trim();
-        const key = [ciudad, departamento, pais].join('|');
+        const key = [normalizarTextoGeo(ciudad), normalizarTextoGeo(departamento), normalizarTextoGeo(pais)].join('|');
         if (!agrupadas.has(key)) agrupadas.set(key, { ciudad, departamento, pais, instituciones: new Set(), socios: 0 });
         const grupo = agrupadas.get(key);
         grupo.socios += 1;
@@ -1143,17 +1074,12 @@
       });
     }
 
-    // Inicializar Mapa con Vista x Ciudad por Defecto.
-    // Si el mapa no carga, la lista anterior permanece disponible y completa.
     function inicializarMapa(sociosUbicaciones = []) {
       sociosGlobalData = Array.isArray(sociosUbicaciones) ? sociosUbicaciones : [];
       renderizarListaUbicacionesMapa(sociosGlobalData);
       const mapaEl = document.getElementById('mapaComunidades');
       if (!mapaEl || !window.L) {
-        if (mapaEl) {
-          mapaEl.setAttribute('aria-label', 'Mapa no disponible; consulta la lista de ciudades y escuelas registrada debajo');
-          mapaEl.style.display = 'none';
-        }
+        if (mapaEl) mapaEl.style.display = 'none';
         return;
       }
       try {
@@ -1177,128 +1103,193 @@
       renderizarListaUbicacionesMapa(sociosGlobalData);
       if (!marcadoresLayer || !mapInstance) return;
       marcadoresLayer.clearLayers();
+      const bounds = [];
 
       if (modo === 'ciudad') {
-        // MODO 1: VISTA X CIUDAD (Consolidado por País - Departamento - Ciudad)
-        let mapaUnicos = {};
+        // MODO 1: Consolidado dinámico por País - Departamento - Ciudad usando coordenadas reales o centroides
+        const mapaUnicos = {};
         sociosGlobalData.forEach(s => {
-          let clave = `${s.pais}|${s.departamento}|${s.ciudad}`;
-          if (!mapaUnicos[clave]) {
-            mapaUnicos[clave] = {
-              pais: s.pais,
-              departamento: s.departamento,
-              ciudad: s.ciudad,
+          const claveNorm = `${normalizarTextoGeo(s.ciudad)}|${normalizarTextoGeo(s.departamento)}|${normalizarTextoGeo(s.pais)}`;
+          if (!mapaUnicos[claveNorm]) {
+            mapaUnicos[claveNorm] = {
+              pais: s.pais || 'Colombia',
+              departamento: s.departamento || '',
+              ciudad: s.ciudad || 'Cali',
               totalSocios: 0,
-              instituciones: []
+              instituciones: [],
+              lats: [],
+              lons: []
             };
           }
-          mapaUnicos[clave].totalSocios += 1;
-          if (s.institucion && !mapaUnicos[clave].instituciones.includes(s.institucion)) {
-            mapaUnicos[clave].instituciones.push(s.institucion);
+          mapaUnicos[claveNorm].totalSocios += 1;
+          if (s.institucion && !mapaUnicos[claveNorm].instituciones.includes(s.institucion)) {
+            mapaUnicos[claveNorm].instituciones.push(s.institucion);
+          }
+          const latVal = limpiarCoordenadaSheet(s.lat, true);
+          const lonVal = limpiarCoordenadaSheet(s.lon, false);
+          if (latVal !== null && lonVal !== null && String(s.estadoGeo || '').toUpperCase().includes('OK')) {
+            mapaUnicos[claveNorm].lats.push(latVal);
+            mapaUnicos[claveNorm].lons.push(lonVal);
           }
         });
 
-        Object.values(mapaUnicos).forEach(item => {
-          let claveCiudad = `${item.ciudad}, ${item.departamento} (${item.pais})`;
-          let coords = coordsCiudadesFijas[claveCiudad] || [4.5709, -74.2973];
-          let instText = item.instituciones.length > 0 ? item.instituciones.join(', ') : 'Comunidad General';
-
-          let marker = L.marker(coords).bindPopup(
+        Object.keys(mapaUnicos).forEach(claveNorm => {
+          const item = mapaUnicos[claveNorm];
+          let coords = null;
+          if (item.lats.length > 0 && item.lons.length > 0) {
+            const avgLat = item.lats.reduce((a, b) => a + b, 0) / item.lats.length;
+            const avgLon = item.lons.reduce((a, b) => a + b, 0) / item.lons.length;
+            coords = [avgLat, avgLon];
+          } else {
+            coords = coordsCiudadesFijas[claveNorm] || [4.5709, -74.2973];
+          }
+          const instText = item.instituciones.length > 0 ? item.instituciones.join(', ') : 'Comunidad General';
+          const marker = L.marker(coords).bindPopup(
             `<b>📍 ${item.ciudad}, ${item.departamento} (${item.pais})</b><br>👥 Socios en zona: ${item.totalSocios}<br>🏫 Sedes/Inst: ${instText}`
           );
           marcadoresLayer.addLayer(marker);
+          bounds.push(coords);
         });
-
       } else {
-        // MODO 2: VISTA POR LUGAR (Puntos exactos desde la Sheet validados con Estado OK)
-        if (sociosGlobalData && sociosGlobalData.length > 0) {
-          sociosGlobalData.forEach(item => {
-            if (item.estadoGeo && item.estadoGeo.toUpperCase().includes("OK")) {
-              let latFinal = limpiarCoordenadaSheet(item.lat, true);
-              let lonFinal = limpiarCoordenadaSheet(item.lon, false);
-
-              let marker = L.marker([latFinal, lonFinal]).bindPopup(
+        // MODO 2: Puntos exactos desde la Sheet validados con Estado OK
+        sociosGlobalData.forEach(item => {
+          if (item.estadoGeo && item.estadoGeo.toUpperCase().includes("OK")) {
+            const latFinal = limpiarCoordenadaSheet(item.lat, true);
+            const lonFinal = limpiarCoordenadaSheet(item.lon, false);
+            if (latFinal !== null && lonFinal !== null) {
+              const marker = L.marker([latFinal, lonFinal]).bindPopup(
                 `<b>📍 ${item.ciudad}, ${item.departamento} (${item.pais})</b><br>🏫 Inst: ${item.institucion}<br>👤 Socio: ${item.nombres || 'Registrado'}`
               );
               marcadoresLayer.addLayer(marker);
+              bounds.push([latFinal, lonFinal]);
             }
-          });
-        }
+          }
+        });
       }
 
-      mapInstance.setView([4.5709, -74.2973], 6);
+      if (bounds.length > 1) {
+        mapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+      } else if (bounds.length === 1) {
+        mapInstance.setView(bounds[0], 11);
+      } else {
+        mapInstance.setView([4.5709, -74.2973], 6);
+      }
     }
 
     function cambiarModoVisualizacionMapa(modo) {
       dibujarPuntosMapa(modo);
     }
 
+    function agregarOpcionOtro(selectEl) {
+      const opt = document.createElement('option');
+      opt.value = GEO_OTRO_VALOR;
+      opt.textContent = '✍️ Otro / No aparece en la lista';
+      selectEl.appendChild(opt);
+    }
+
     async function cargarPaisesYCiudades() {
       try {
         const res = await fetch('data/paises-ciudades.json');
         const data = await res.json();
-        paisesDataGlobal = data.paises;
-        
-        const selectPais = document.getElementById('socioPais');
-        if (!selectPais) return;
-        selectPais.innerHTML = '';
-        
-        let paisesReg = [...paisesDataGlobal].sort((a, b) => a.nombre.localeCompare(b.nombre));
-        paisesReg.forEach(p => {
-          const opt = document.createElement('option');
-          opt.value = p.nombre;
-          opt.innerText = p.nombre;
-          if (p.nombre === "Colombia") opt.selected = true;
-          selectPais.appendChild(opt);
-        });
-
-        actualizarDepartamentos();
+        paisesDataGlobal = Array.isArray(data.paises) ? data.paises : [];
       } catch (err) {
         console.error("Error al cargar JSON de países/ciudades:", err);
+        paisesDataGlobal = [];
       }
+      const selectPais = document.getElementById('socioPais');
+      if (!selectPais) return;
+      selectPais.replaceChildren();
+      const paisesReg = [...paisesDataGlobal].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      paisesReg.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.nombre;
+        opt.textContent = p.nombre;
+        if (p.nombre === "Colombia") opt.selected = true;
+        selectPais.appendChild(opt);
+      });
+      agregarOpcionOtro(selectPais);
+      actualizarDepartamentos();
     }
 
     function actualizarDepartamentos() {
-      const paisNombre = document.getElementById('socioPais').value;
+      const paisSelect = document.getElementById('socioPais');
+      const paisOtroInput = document.getElementById('socioPaisOtro');
       const selectDepto = document.getElementById('socioDepto');
-      if (!selectDepto) return;
-      selectDepto.innerHTML = '';
+      const deptoOtroInput = document.getElementById('socioDeptoOtro');
+      if (!paisSelect || !selectDepto) return;
 
-      const paisObj = paisesDataGlobal.find(p => p.nombre === paisNombre);
-      if (paisObj && paisObj.departamentos) {
-        let deptosReg = [...paisObj.departamentos].sort((a, b) => a.departamento.localeCompare(b.departamento));
-        deptosReg.forEach(d => {
-          const optD = document.createElement('option');
-          optD.value = d.departamento;
-          optD.innerText = d.departamento;
-          if (paisNombre === "Colombia" && d.departamento === "Valle del Cauca") optD.selected = true;
-          selectDepto.appendChild(optD);
-        });
+      const esPaisOtro = paisSelect.value === GEO_OTRO_VALOR;
+      paisOtroInput.hidden = !esPaisOtro;
+      paisOtroInput.required = esPaisOtro;
+      if (!esPaisOtro) paisOtroInput.value = '';
+
+      selectDepto.replaceChildren();
+      if (!esPaisOtro) {
+        const paisObj = paisesDataGlobal.find(p => p.nombre === paisSelect.value);
+        if (paisObj && Array.isArray(paisObj.departamentos)) {
+          const deptosReg = [...paisObj.departamentos].sort((a, b) => a.departamento.localeCompare(b.departamento, 'es'));
+          deptosReg.forEach(d => {
+            const optD = document.createElement('option');
+            optD.value = d.departamento;
+            optD.textContent = d.departamento;
+            if (paisSelect.value === "Colombia" && d.departamento === "Valle del Cauca") optD.selected = true;
+            selectDepto.appendChild(optD);
+          });
+        }
+      }
+      agregarOpcionOtro(selectDepto);
+      if (esPaisOtro) {
+        selectDepto.value = GEO_OTRO_VALOR;
+        deptoOtroInput.hidden = false;
+        deptoOtroInput.required = true;
       }
       actualizarCiudades();
     }
 
     function actualizarCiudades() {
-      const paisNombre = document.getElementById('socioPais').value;
-      const deptoNombre = document.getElementById('socioDepto').value;
+      const paisSelect = document.getElementById('socioPais');
+      const selectDepto = document.getElementById('socioDepto');
+      const deptoOtroInput = document.getElementById('socioDeptoOtro');
       const selectCiudad = document.getElementById('socioCiudad');
-      if (!selectCiudad) return;
-      selectCiudad.innerHTML = '';
+      if (!selectDepto || !selectCiudad) return;
 
-      const paisObj = paisesDataGlobal.find(p => p.nombre === paisNombre);
-      if (paisObj && paisObj.departamentos) {
-        const deptoObj = paisObj.departamentos.find(d => d.departamento === deptoNombre);
-        if (deptoObj && deptoObj.ciudades) {
-          let ciudsReg = [...deptoObj.ciudades].sort((a, b) => a.localeCompare(b));
-          ciudsReg.forEach(c => {
-            const optC = document.createElement('option');
-            optC.value = c;
-            optC.innerText = c;
-            if (paisNombre === "Colombia" && deptoNombre === "Valle del Cauca" && c === "Cali") optC.selected = true;
-            selectCiudad.appendChild(optC);
-          });
+      const esDeptoOtro = selectDepto.value === GEO_OTRO_VALOR || paisSelect.value === GEO_OTRO_VALOR;
+      deptoOtroInput.hidden = !esDeptoOtro;
+      deptoOtroInput.required = esDeptoOtro;
+      if (!esDeptoOtro) deptoOtroInput.value = '';
+
+      selectCiudad.replaceChildren();
+      if (!esDeptoOtro) {
+        const paisObj = paisesDataGlobal.find(p => p.nombre === paisSelect.value);
+        if (paisObj && Array.isArray(paisObj.departamentos)) {
+          const deptoObj = paisObj.departamentos.find(d => d.departamento === selectDepto.value);
+          if (deptoObj && Array.isArray(deptoObj.ciudades)) {
+            const ciudsReg = [...deptoObj.ciudades].sort((a, b) => a.localeCompare(b, 'es'));
+            ciudsReg.forEach(c => {
+              const optC = document.createElement('option');
+              optC.value = c;
+              optC.textContent = c;
+              if (paisSelect.value === "Colombia" && selectDepto.value === "Valle del Cauca" && c === "Cali") optC.selected = true;
+              selectCiudad.appendChild(optC);
+            });
+          }
         }
       }
+      agregarOpcionOtro(selectCiudad);
+      if (esDeptoOtro) {
+        selectCiudad.value = GEO_OTRO_VALOR;
+      }
+      verificarCiudadOtra();
+    }
+
+    function verificarCiudadOtra() {
+      const selectCiudad = document.getElementById('socioCiudad');
+      const ciudadOtroInput = document.getElementById('socioCiudadOtro');
+      if (!selectCiudad || !ciudadOtroInput) return;
+      const esCiudadOtra = selectCiudad.value === GEO_OTRO_VALOR;
+      ciudadOtroInput.hidden = !esCiudadOtra;
+      ciudadOtroInput.required = esCiudadOtra;
+      if (!esCiudadOtra) ciudadOtroInput.value = '';
     }
 
     function mostrarAlerta(titulo, mensaje) {
@@ -1321,8 +1312,6 @@
       document.getElementById('profileDropdown').classList.remove('active');
     }
 
-
-    // Catálogo público cacheado localmente: render inmediato y actualización en segundo plano.
     const CATALOGO_NATIVO_LOCAL_KEY = 'mc_catalogo_nativo_publico_v1';
     function normalizarCatalogoNativoPublico(items) {
       return (Array.isArray(items) ? items : [])
@@ -1347,7 +1336,6 @@
         renderizarCuentos(cuentosData);
         return true;
       } catch(err) {
-        console.warn('No fue posible restaurar el catálogo local:',err);
         return false;
       }
     }
@@ -1355,7 +1343,6 @@
     async function cargarDatos() {
       const catalogoLocalDisponible=restaurarCatalogoNativoLocal();
       try {
-        // paises-ciudades.json se difiere hasta abrir el modal de registro de socio.
         const anchoViewport = Math.max(0, Number(window.innerWidth) || 0);
         const esTabletPorUA = /iPad|Tablet|PlayBook|Silk/i.test(navigator.userAgent || '');
         const esMovilPorUA = /Mobi|Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent || '');
@@ -1365,7 +1352,6 @@
         } else if (esMovilPorUA || anchoViewport <= 767) {
           dispositivo = 'Movil';
         }
-        // Metadata anónima y minimizada: nunca enviar la URL completa del referente.
         const userAgent = navigator.userAgent || '';
         let so = 'Otro';
         if (/Android/i.test(userAgent)) so = 'Android';
@@ -1400,21 +1386,17 @@
           configGlobal = data.config;
           aplicarConfiguracion(data.config);
         }
-
         if (data && Array.isArray(data.herramientas) && data.herramientas.length > 0) {
           renderizarFooterDinamico(data.herramientas);
         }
-
         if (data && Array.isArray(data.categorias)) {
           categoriasData = data.categorias;
           poblarComboCategorias(categoriasData);
         }
-
         if (data && Array.isArray(data.menu)) {
           renderizarMenu(data.menu);
         }
 
-        // La vitrina pública consume exclusivamente el catálogo NATIVO.
         catalogoNativoDisponible = await cargarCatalogoNativo();
         if (catalogoNativoDisponible) {
           poblarComboAutores(cuentosData);
@@ -1427,10 +1409,7 @@
         if (data && Array.isArray(data.stats)) {
           renderizarGrafico(data.stats);
         }
-
-        // Comentarios públicos deshabilitados: los registros quedan pendientes de revisión editorial.
         renderizarReseñas([]);
-
         inicializarMapa(data.sociosUbicaciones || []);
 
       } catch (err) {
@@ -1465,7 +1444,6 @@
       footer.append(brand, stamp);
     }
 
-
     function poblarComboCategorias(cats) {
       const select = document.getElementById('categoriaSelect');
       select.replaceChildren();
@@ -1482,7 +1460,6 @@
       });
     }
 
-    // Lista cerrada de acciones locales: nunca se ejecuta código procedente de Sheets.
     const actionMap = Object.freeze({
       'abrirmodalvideo()': () => abrirModalVideo(),
       'abrirmodallogin()': () => abrirModalLogin(),
@@ -1492,7 +1469,6 @@
       'abrirmodalsocio': () => abrirModalSocio()
     });
 
-    // Acepta exclusivamente alert('texto') o alert("texto"). No evalúa JavaScript.
     function extraerMensajeAlertSeguro(accion) {
       const source = String(accion || '').trim();
       const start = source.match(/^alert\s*\(\s*(['\"])/i);
@@ -1663,16 +1639,13 @@
       });
     }
 
-
     function renderizarGrafico(stats) {
       const canvas = document.getElementById('statsChart');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const labels = stats.map(s => s.cuento);
       const dataValues = stats.map(s => s.clics);
-
       if (myChart) myChart.destroy();
-
       myChart = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -1731,7 +1704,6 @@
       document.body.appendChild(panel);
     }
 
-    // GOLPE 2: la vitrina opera exclusivamente con cuentos NATIVO publicados.
     async function abrirLibro(id, tituloCuento) {
       const cuento=cuentosData.find(c=>String(c.idCuento)===String(id));
       if(!cuento || !cuento.idCuento){mostrarAlerta(configGlobal.colegio||'Club de Lectura','Este cuento no está disponible en la biblioteca nativa.');return;}
@@ -1746,15 +1718,13 @@
         cuentosData=normalizarCatalogoNativoPublico(payload.datos.cuentos);
         try {
           localStorage.setItem(CATALOGO_NATIVO_LOCAL_KEY,JSON.stringify({savedAt:new Date().toISOString(),cuentos:payload.datos.cuentos}));
-        } catch(storageError) { console.warn('No se pudo actualizar la caché local del catálogo:',storageError); }
+        } catch(storageError) {}
         return true;
       } catch(err) {
-        console.error('Catálogo NATIVO no disponible:',err);
         return cuentosData.length>0;
       }
     }
 
-    // [HITO BLACES: VISOR_NATIVO]
     async function abrirVisorNativo(idCuento) {
       const modal = document.getElementById('nativeReader');
       const text = document.getElementById('nativeReaderText');
@@ -1764,7 +1734,7 @@
       document.getElementById('nativeReaderStatus').textContent = '';
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      bloquearScrollFondo(true);
       try {
         const url = new URL(GOOGLE_SCRIPT_URL);
         url.searchParams.set('accion', 'cuento_nativo');
@@ -1814,16 +1784,13 @@
     function registrarProgresoPaginaNativa(forzar=false) {
       if(!nativeTelemetryState||!cuentoNativoActual)return;
       const total=(cuentoNativoActual.paginas||[]).length;if(!total)return;
-      // La carga inicial no equivale por sí sola a lectura; se registra al avanzar o finalizar.
       if(!forzar&&paginaNativaActual===0)return;
       if(!nativeTelemetryState.half&&(paginaNativaActual+1)/total>=0.5){nativeTelemetryState.half=true;enviarEventoLecturaNativa('lectura_50');}
       if(!nativeTelemetryState.finished&&(paginaNativaActual>=total-1||forzar)){nativeTelemetryState.finished=true;enviarEventoLecturaNativa('lectura_fin');}
     }
 
-    // [HITO BLACES: DRIVE_IMAGE_PREVIEW] Thumbnail oficial de Drive y fallback directo si falla la carga.
     function asignarImagenDrive(img,url,fallback){const primary=String(url||'').trim(),secondary=String(fallback||'').trim();img.onerror=null;img.dataset.primary=primary;img.dataset.fallback=secondary;img.dataset.fallbackUsed='0';img.hidden=false;img.style.visibility='visible';img.style.display='block';img.onerror=()=>{if(img.dataset.fallback&&img.dataset.fallbackUsed!=='1'){img.dataset.fallbackUsed='1';img.src=img.dataset.fallback;}else{img.hidden=true;img.style.display='none';img.dispatchEvent(new CustomEvent('driveimageerror',{bubbles:true}));}};img.onload=()=>{img.hidden=false;img.style.display='block';img.style.visibility='visible';};img.src=primary||secondary||'';}
 
-    // [HITO BLACES: VISOR_NATIVO_O2_05_2]
     function ajustarTextoNativo(){
       const el=document.getElementById('nativeReaderText'); if(!el)return;
       const mobile=window.matchMedia('(max-width:768px)').matches;
@@ -1871,7 +1838,6 @@
       if(next<0||next>=cuentoNativoActual.paginas.length)return;
       paginaNativaActual=next;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');pintarPaginaNativa();setTimeout(()=>page.classList.remove('native-page-transition'),280);
     }
-    // [HITO BLACES: SPEECH_SYNTHESIS_CONTINUA]
     function narrarPaginaNativa(continuacion=false) {
       if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){document.getElementById('nativeReaderStatus').textContent='La narración por voz no está disponible en este navegador.';return;}
       if(!cuentoNativoActual)return;
@@ -1889,7 +1855,6 @@
     function pausarNarracionNativa(){if(!('speechSynthesis' in window)||!nativeVoiceAuto)return;if(nativeVoicePaused){nativeVoicePaused=false;window.speechSynthesis.resume();document.getElementById('nativePauseBtn').textContent='⏸ Pausar';document.getElementById('nativePauseBtn').dataset.mobileIcon='⏸';document.getElementById('nativePauseBtn').setAttribute('aria-label','Pausar narración');if(!speechUtteranceActual&&!nativeVoiceTimer){nativeVoiceTimer=setTimeout(()=>{nativeVoiceTimer=null;if(!nativeVoiceAuto||nativeVoicePaused)return;const page=document.getElementById('nativeReaderPage');page.classList.add('native-page-transition');nativeTransitionTimer=setTimeout(()=>{nativeTransitionTimer=null;page.classList.remove('native-page-transition');if(!nativeVoiceAuto||nativeVoicePaused)return;paginaNativaActual++;pintarPaginaNativa(true);narrarPaginaNativa(true);},260);},1500);}}else{nativeVoicePaused=true;window.speechSynthesis.pause();if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;document.getElementById('nativeReaderPage').classList.remove('native-page-transition');}document.getElementById('nativePauseBtn').textContent='▶ Reanudar';document.getElementById('nativePauseBtn').dataset.mobileIcon='▶';document.getElementById('nativePauseBtn').setAttribute('aria-label','Reanudar narración');}}
     function detenerNarracionNativa(){nativeVoiceAuto=false;nativeVoicePaused=false;if(nativeVoiceTimer){clearTimeout(nativeVoiceTimer);nativeVoiceTimer=null;}if(nativeTransitionTimer){clearTimeout(nativeTransitionTimer);nativeTransitionTimer=null;}if('speechSynthesis' in window)window.speechSynthesis.cancel();speechUtteranceActual=null;const pause=document.getElementById('nativePauseBtn'),stop=document.getElementById('nativeStopBtn');if(pause){pause.hidden=true;pause.textContent='⏸ Pausar';pause.dataset.mobileIcon='⏸';pause.setAttribute('aria-label','Pausar narración');}if(stop)stop.hidden=true;const speak=document.getElementById('nativeSpeakBtn');if(speak)speak.textContent='🔊 Escuchar todo';}
 
-    // [HITO BLACES: PRESENTATION_MODE]
     async function alternarPresentacionNativa() {
       const modal = document.getElementById('nativeReader');
       const btn = document.getElementById('nativePresentationBtn');
@@ -1904,28 +1869,23 @@
           throw new Error('Fullscreen no soportado');
         }
       } catch (_) {
-        // Fallback visual compatible con Safari/iOS: visor fijo a toda la pantalla.
         modal.classList.add('presentation-fallback'); btn.textContent = '⤢';
-        document.getElementById('nativeReaderStatus').textContent = 'Modo presentación activo (vista ampliada compatible).';
+        document.getElementById('nativeReaderStatus').textContent = 'Modo presentación activo.';
       }
     }
 
-    // [HITO BLACES: READER_FEEDBACK] Invita a calificar una sola vez al terminar o cerrar el cuento NATIVO.
-    function invitarOpinionLecturaNativa(){if(!cuentoNativoActual||nativeOpinionPrompted)return;nativeOpinionPrompted=true;const t=cuentoNativoActual.titulo||'nuestro cuento',id=cuentoNativoActual.idCuento||'';detenerNarracionNativa();mostrarInvitacionOpinion(t,id);}
-
-    // [HITO BLACES: VISOR_NATIVO]
     function cerrarVisorNativo(suprimirOpinion=false) {
       const tituloLeido=cuentoNativoActual&&cuentoNativoActual.titulo, idLeido=cuentoNativoActual&&cuentoNativoActual.idCuento||'';
       detenerNarracionNativa();
       const modal = document.getElementById('nativeReader');
       if (document.fullscreenElement === modal && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       modal.classList.remove('active','presentation-fallback'); modal.setAttribute('aria-hidden','true');
-      document.body.style.overflow = ''; cuentoNativoActual = null; paginaNativaActual = 0; nativeTelemetryState=null;
+      bloquearScrollFondo(false);
+      cuentoNativoActual = null; paginaNativaActual = 0; nativeTelemetryState=null;
       document.getElementById('nativePresentationBtn').textContent = '⛶';
       if(!suprimirOpinion&&tituloLeido&&!nativeOpinionPrompted){nativeOpinionPrompted=true;setTimeout(()=>mostrarInvitacionOpinion(tituloLeido,idLeido),180); }
     }
 
-    // [HITO BLACES: VISOR_NATIVO]
     document.addEventListener('keydown', event => {
       const modal = document.getElementById('nativeReader');
       if (!modal || !modal.classList.contains('active')) return;
@@ -1952,7 +1912,6 @@
       event.preventDefault();
       const token = document.getElementById('loginTokenInput').value.trim();
       let emisor = configGlobal.colegio || "Club de Lectura";
-      
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
@@ -2011,15 +1970,31 @@
       event.preventDefault();
       let emisor = configGlobal.colegio || "Club de Lectura";
       const correoIngresado = document.getElementById('socioCorreo').value.trim();
+
+      const paisSelectVal = document.getElementById('socioPais').value;
+      const paisFinal = paisSelectVal === GEO_OTRO_VALOR
+        ? document.getElementById('socioPaisOtro').value.trim()
+        : paisSelectVal;
+
+      const deptoSelectVal = document.getElementById('socioDepto').value;
+      const deptoFinal = (deptoSelectVal === GEO_OTRO_VALOR || paisSelectVal === GEO_OTRO_VALOR)
+        ? document.getElementById('socioDeptoOtro').value.trim()
+        : deptoSelectVal;
+
+      const ciudadSelectVal = document.getElementById('socioCiudad').value;
+      const ciudadFinal = ciudadSelectVal === GEO_OTRO_VALOR
+        ? document.getElementById('socioCiudadOtro').value.trim()
+        : ciudadSelectVal;
+
       const payload = {
         accion: 'registro_socio',
         nombres: document.getElementById('socioNombres').value.trim(),
         apellidos: document.getElementById('socioApellidos').value.trim(),
         correo: correoIngresado,
         telefono: document.getElementById('socioTelefono').value.trim(),
-        pais: document.getElementById('socioPais').value,
-        departamento: document.getElementById('socioDepto').value,
-        ciudad: document.getElementById('socioCiudad').value,
+        pais: paisFinal || 'Colombia',
+        departamento: deptoFinal || 'Valle del Cauca',
+        ciudad: ciudadFinal || 'Cali',
         direccion: document.getElementById('socioDireccion').value.trim(),
         institucion: document.getElementById('socioInstitucion').value.trim() || 'Independiente'
       };
@@ -2036,17 +2011,17 @@
         } else {
           mostrarAlerta(emisor, `¡Registro exitoso! Tu token de socio exclusivo es tu correo: ${correoIngresado}. Guárdalo bien; te otorgará acceso prioritario a eventos y beneficios.`);
           document.getElementById('formSocio').reset();
+          cargarPaisesYCiudades();
           cerrarModalSocio();
         }
       } catch (err) { 
         mostrarAlerta(emisor, `¡Registro exitoso! Tu token de socio exclusivo es tu correo: ${correoIngresado}.`);
         document.getElementById('formSocio').reset();
+        cargarPaisesYCiudades();
         cerrarModalSocio();
       }
     }
 
-
-    // OLA 3: temas, tipografía, velocidad y navegación táctil del libro.
     (function setupOla3Reader(){
       const page=document.getElementById('nativeReaderPage'),panel=document.querySelector('.native-reader-panel');if(!page||!panel)return;
       const setTheme=t=>{page.classList.remove('ola3-day','ola3-sepia','ola3-night');page.classList.add('ola3-'+t);};
@@ -2061,14 +2036,12 @@
       setTheme('day');
     })();
 
-    // AJUSTE MÓVIL: mover acciones secundarias al menú M sin alterar el DOM de escritorio.
     (function setupResponsiveHeaderAndReaderOptions(){
       const quick=document.querySelector('.header-quick-actions');
       const login=document.getElementById('headerLoginBtn');
       const slot=document.getElementById('mobileHeaderActionsSlot');
       const quickHome=document.getElementById('mobileQuickActionsHome');
       const loginHome=document.getElementById('mobileLoginHome');
-      const menu=document.getElementById('profileDropdown');
       const toggle=document.getElementById('nativeOptionsToggle');
       const optionsWrap=document.querySelector('.native-options-wrap');
       const mq=window.matchMedia('(max-width:768px)');
