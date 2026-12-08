@@ -437,6 +437,8 @@
     .native-options-wrap { display:contents; }
     .native-options-toggle { display:none; }
     .mobile-header-actions-slot { display:none; }
+    /* El respaldo cartográfico se activa solo en móvil; escritorio conserva su mapa original. */
+    #mapaUbicacionesListado { display:none; }
     @media (max-width:768px) {
       /* Cabecera pública compacta; las acciones secundarias viven dentro del menú M. */
       header { padding:7px 10px; min-height:60px; height:60px; flex-direction:row; text-align:left; }
@@ -485,6 +487,75 @@
       .native-reading-options button, .native-reading-options select { min-height:36px; padding:7px 9px; }
       .native-reading-options .native-speed-label { display:inline; font-size:.76rem; }
       .native-reader-status { min-height:0; max-height:20px; overflow:hidden; padding:0 8px 3px; font-size:.68rem; line-height:1.2; }
+    }
+
+
+    /* EM-01: correcciones quirúrgicas exclusivas para móvil; escritorio permanece intacto. */
+    @media (max-width:768px) {
+      html, body { width:100%; max-width:100%; overflow-x:hidden; }
+      body { position:relative; }
+      header, .header-top, .header-left, .header-right-actions,
+      .container, .library-header-bar, .categoria-select-container,
+      .main-layout, .cuento-card, .cuento-card-topline, .cuento-content,
+      .card-banner, .card-buttons, .muro-opiniones, .opiniones-grid,
+      .map-controls-bar, #mapaComunidades, .mapa-ubicaciones-listado {
+        box-sizing:border-box; min-width:0; max-width:100%;
+      }
+      .container, .library-header-bar, .categoria-select-container,
+      .main-layout, .cuento-card, .cuento-content, .muro-opiniones,
+      .opiniones-grid, .map-controls-bar { width:100%; }
+      .categoria-select-container { flex-wrap:wrap; }
+      .categoria-select { min-width:0; max-width:100%; }
+      .cuento-card-topline .card-banner,
+      .cuento-card-topline .card-banner img { max-width:100%; }
+      .cuento-content, .cuento-content * { overflow-wrap:anywhere; }
+      .modal-voto, .modal-voto-content {
+        box-sizing:border-box; width:min(100%, 100vw); max-width:100vw;
+      }
+      .modal-voto { padding:10px; overflow-x:hidden; }
+      .modal-voto-content { width:100%; max-width:480px; min-width:0; padding:clamp(14px,4vw,24px); }
+      .modal-voto-content input, .modal-voto-content select, .modal-voto-content textarea {
+        box-sizing:border-box; width:100%; max-width:100%;
+      }
+      .native-reader {
+        position:fixed; inset:0; width:100%; max-width:100vw;
+        height:100dvh; padding:0; overflow:hidden; box-sizing:border-box;
+      }
+      .native-reader-panel {
+        width:100%; max-width:100%; min-width:0; height:100dvh; max-height:100dvh;
+        padding-bottom:env(safe-area-inset-bottom, 0px); box-sizing:border-box;
+        border:0; border-radius:0;
+      }
+      .native-reader-header { min-height:44px; height:44px; flex:0 0 44px; box-sizing:border-box; }
+      .native-reader-header button[aria-label="Cerrar visor"] {
+        display:inline-flex !important; align-items:center; justify-content:center;
+        visibility:visible; opacity:1; position:relative; z-index:3;
+        flex:0 0 36px; width:36px; min-width:36px; height:36px; min-height:36px;
+      }
+      .native-reader-page { width:100%; max-width:100%; min-width:0; box-sizing:border-box; overflow:hidden; }
+      .native-reader-page img.native-page-image { max-width:100%; }
+      .native-reader-text { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+      .native-reader-controls.native-reader-toolbar {
+        width:100%; max-width:100%; box-sizing:border-box; flex-wrap:nowrap;
+        justify-content:space-between; padding-bottom:max(5px, env(safe-area-inset-bottom, 0px));
+      }
+      .native-reader-status { flex:0 0 auto; }
+      .mapa-ubicaciones-listado {
+        display:block; margin-top:12px; padding:12px 14px;
+        border:1px solid #eadfd4; border-radius:12px; background:#fffaf5;
+        overflow-wrap:anywhere;
+      }
+      .mapa-ubicaciones-listado h4 { margin:0 0 8px; color:var(--primary); font-size:1rem; }
+      .mapa-ubicaciones-listado ul {
+        list-style:none; margin:0; padding:0; display:grid;
+        grid-template-columns:minmax(0,1fr); gap:8px;
+      }
+      .mapa-ubicaciones-listado li {
+        display:flex; flex-direction:column; gap:2px; min-width:0;
+        padding:8px 10px; border-radius:8px; background:#fff;
+        border:1px solid #f1e6dc; overflow-wrap:anywhere;
+      }
+      .mapa-ubicaciones-listado li span { color:#626262; font-size:.82rem; }
     }
 
 </style>
@@ -597,6 +668,10 @@
       </div>
 
       <div id="mapaComunidades" style="width: 100%; height: 380px; border-radius: 12px; border: 2px solid var(--primary);"></div>
+      <section id="mapaUbicacionesListado" class="mapa-ubicaciones-listado" aria-live="polite" aria-label="Ciudades y escuelas registradas">
+        <h4>📍 Ciudades y escuelas registradas</h4>
+        <ul id="mapaUbicacionesItems"><li>Consultando ubicaciones registradas…</li></ul>
+      </section>
     </div>
 
   </div>
@@ -945,27 +1020,74 @@
       return isNeg ? -Math.abs(num) : num;
     }
 
-    // Inicializar Mapa con Vista x Ciudad por Defecto
-    function inicializarMapa(sociosUbicaciones = []) {
-      sociosGlobalData = sociosUbicaciones;
-      const mapaEl = document.getElementById('mapaComunidades');
-      if (!mapaEl) return;
-
-      if (!mapInstance) {
-        mapInstance = L.map('mapaComunidades').setView([4.5709, -74.2973], 6);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap &copy; CARTO',
-          subdomains: 'abcd',
-          maxZoom: 19
-        }).addTo(mapInstance);
-        marcadoresLayer = L.layerGroup().addTo(mapInstance);
+    // Respaldo accesible: la lista no depende de que Leaflet o el proveedor de tiles carguen.
+    function renderizarListaUbicacionesMapa(socios = []) {
+      const list = document.getElementById('mapaUbicacionesItems');
+      if (!list) return;
+      list.replaceChildren();
+      const agrupadas = new Map();
+      (Array.isArray(socios) ? socios : []).forEach(item => {
+        const ciudad = String(item.ciudad || 'Ciudad no especificada').trim();
+        const departamento = String(item.departamento || '').trim();
+        const pais = String(item.pais || '').trim();
+        const key = [ciudad, departamento, pais].join('|');
+        if (!agrupadas.has(key)) agrupadas.set(key, { ciudad, departamento, pais, instituciones: new Set(), socios: 0 });
+        const grupo = agrupadas.get(key);
+        grupo.socios += 1;
+        const institucion = String(item.institucion || '').trim();
+        if (institucion) grupo.instituciones.add(institucion);
+      });
+      if (!agrupadas.size) {
+        const li = document.createElement('li');
+        li.textContent = 'Aún no hay ciudades o escuelas registradas para mostrar.';
+        list.appendChild(li);
+        return;
       }
+      [...agrupadas.values()].sort((a,b) => a.ciudad.localeCompare(b.ciudad, 'es')).forEach(grupo => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = [grupo.ciudad, grupo.departamento, grupo.pais].filter(Boolean).join(', ');
+        const detail = document.createElement('span');
+        const sedes = [...grupo.instituciones].sort((a,b) => a.localeCompare(b, 'es'));
+        detail.textContent = `${grupo.socios} ${grupo.socios === 1 ? 'registro' : 'registros'} · ${sedes.length ? sedes.join(' · ') : 'Comunidad general'}`;
+        li.append(strong, detail);
+        list.appendChild(li);
+      });
+    }
 
-      dibujarPuntosMapa('ciudad');
+    // Inicializar Mapa con Vista x Ciudad por Defecto.
+    // Si el mapa no carga, la lista anterior permanece disponible y completa.
+    function inicializarMapa(sociosUbicaciones = []) {
+      sociosGlobalData = Array.isArray(sociosUbicaciones) ? sociosUbicaciones : [];
+      renderizarListaUbicacionesMapa(sociosGlobalData);
+      const mapaEl = document.getElementById('mapaComunidades');
+      if (!mapaEl || !window.L) {
+        if (mapaEl) {
+          mapaEl.setAttribute('aria-label', 'Mapa no disponible; consulta la lista de ciudades y escuelas registrada debajo');
+          mapaEl.style.display = 'none';
+        }
+        return;
+      }
+      try {
+        if (!mapInstance) {
+          mapInstance = L.map('mapaComunidades').setView([4.5709, -74.2973], 6);
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+          }).addTo(mapInstance);
+          marcadoresLayer = L.layerGroup().addTo(mapInstance);
+        }
+        dibujarPuntosMapa('ciudad');
+      } catch (error) {
+        console.warn('Mapa no disponible; se conserva la lista de ubicaciones.', error);
+        mapaEl.style.display = 'none';
+      }
     }
 
     function dibujarPuntosMapa(modo) {
-      if (!marcadoresLayer) return;
+      renderizarListaUbicacionesMapa(sociosGlobalData);
+      if (!marcadoresLayer || !mapInstance) return;
       marcadoresLayer.clearLayers();
 
       if (modo === 'ciudad') {
