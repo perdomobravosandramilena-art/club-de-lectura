@@ -592,6 +592,60 @@
       .profile-dropdown .header-login-btn { display:flex !important; }
     }
 
+
+    /* OLA 3 · acciones de cabecera */
+    .whatsapp-quick-action,
+    .whatsapp-quick-action:visited,
+    .whatsapp-quick-action:hover,
+    .whatsapp-quick-action:focus {
+      background:#25D366 !important;
+      color:#fff !important;
+      border-color:#25D366 !important;
+    }
+    .whatsapp-quick-action .whatsapp-icon { width:20px; height:20px; flex:0 0 20px; display:block; }
+    .whatsapp-quick-action .quick-icon { display:none; }
+
+
+    @media (max-width:768px) {
+      /* La causa del desborde era width:100% combinado con padding/borde bajo content-box. */
+      .container,
+      .help-express,
+      .library-header-bar,
+      .categoria-select-container,
+      .main-layout,
+      .biblioteca-section,
+      .cuentos-container,
+      .cuento-card,
+      .cuento-card-topline,
+      .cuento-content,
+      .muro-opiniones,
+      .opiniones-grid,
+      .map-controls-bar,
+      #mapaComunidades,
+      #mapaUbicacionesListado {
+        box-sizing:border-box;
+        min-width:0;
+        max-width:100%;
+      }
+      .container,
+      .map-controls-bar,
+      .help-express,
+      .library-header-bar,
+      .categoria-select-container,
+      .main-layout,
+      .biblioteca-section,
+      .cuentos-container,
+      .muro-opiniones,
+      .opiniones-grid {
+        width:100%;
+      }
+      .cuentos-container,
+      .opiniones-grid { grid-template-columns:minmax(0,1fr); }
+      .map-controls-bar > *,
+      .categoria-select-container > * { min-width:0; max-width:100%; }
+      #mapaComunidades { width:100% !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -605,8 +659,8 @@
       <!-- [HITO BLACES: HEADER_QUICK_ACTIONS] Acciones globales en la barra superior; sin flotantes inferiores. -->
       <div id="mobileQuickActionsHome" hidden></div>
       <div class="header-quick-actions" aria-label="Acciones del Club">
-        <button type="button" class="header-quick-action video-quick-action" onclick="abrirModalVideo()" title="Ver Presentación" aria-label="Ver Presentación"><span class="quick-icon">🎥</span><span class="quick-label" data-i18n="ver_pres">Ver Presentación</span></button>
-        <a id="whatsappBtn" href="#" class="header-quick-action whatsapp-quick-action" target="_blank" rel="noopener" title="Charla con Nosotros" aria-label="Charla con Nosotros"><span class="quick-icon">💬</span><span class="quick-label" data-i18n="charla">Charla con Nosotros</span></a>
+        <button type="button" class="header-quick-action video-quick-action" onclick="abrirModalVideo()" title="Ver Presentación" aria-label="Ver Presentación"><span class="quick-icon">🎬</span><span class="quick-label" data-i18n="ver_pres">Ver Presentación</span></button>
+        <a id="whatsappBtn" href="#" class="header-quick-action whatsapp-quick-action" target="_blank" rel="noopener" title="Charla con Nosotros" aria-label="Charla con Nosotros"><svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.08 22.34L3.4 28.8l6.62-1.73A12.7 12.7 0 1 0 16.02 3.2Zm0 22.98c-1.98 0-3.91-.53-5.6-1.54l-.4-.24-3.93 1.03 1.05-3.83-.26-.42a10.54 10.54 0 1 1 9.14 5Zm5.79-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg><span class="quick-label" data-i18n="charla">Charla con Nosotros</span></a>
       </div>
       <div class="header-right-actions">
         <div class="lang-switch" role="group" aria-label="Language selector">
@@ -1267,10 +1321,41 @@
       document.getElementById('profileDropdown').classList.remove('active');
     }
 
-    async function cargarDatos() {
-      try {
-        await cargarPaisesYCiudades();
 
+    // Catálogo público cacheado localmente: render inmediato y actualización en segundo plano.
+    const CATALOGO_NATIVO_LOCAL_KEY = 'mc_catalogo_nativo_publico_v1';
+    function normalizarCatalogoNativoPublico(items) {
+      return (Array.isArray(items) ? items : [])
+        .filter(c => c && c.idCuento && c.titulo)
+        .map(c => ({
+          id:String(c.idCuento), idCuento:String(c.idCuento),
+          titulo:String(c.titulo), categoria:c.categoria||'Sin categoría',
+          autores:c.autores||'Autor del Club', descripcion:c.descripcion||'',
+          tipoContenido:'NATIVO', estadoContenido:'PUBLICADO',
+          portadaUrl:c.portadaUrl||'', portadaFallbackUrl:c.portadaFallbackUrl||''
+        }));
+    }
+    function restaurarCatalogoNativoLocal() {
+      try {
+        const raw=localStorage.getItem(CATALOGO_NATIVO_LOCAL_KEY);
+        if(!raw) return false;
+        const saved=JSON.parse(raw);
+        if(!saved || !Array.isArray(saved.cuentos) || !saved.cuentos.length) return false;
+        cuentosData=normalizarCatalogoNativoPublico(saved.cuentos);
+        if(!cuentosData.length) return false;
+        catalogoNativoDisponible=true;
+        renderizarCuentos(cuentosData);
+        return true;
+      } catch(err) {
+        console.warn('No fue posible restaurar el catálogo local:',err);
+        return false;
+      }
+    }
+
+    async function cargarDatos() {
+      const catalogoLocalDisponible=restaurarCatalogoNativoLocal();
+      try {
+        // paises-ciudades.json se difiere hasta abrir el modal de registro de socio.
         const anchoViewport = Math.max(0, Number(window.innerWidth) || 0);
         const esTabletPorUA = /iPad|Tablet|PlayBook|Silk/i.test(navigator.userAgent || '');
         const esMovilPorUA = /Mobi|Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent || '');
@@ -1350,7 +1435,7 @@
 
       } catch (err) {
         console.error("Error al cargar datos:", err);
-        mostrarErrorCatalogoNativo('No fue posible conectar con el servicio del Club.');
+        if(!catalogoLocalDisponible) mostrarErrorCatalogoNativo('No fue posible conectar con el servicio del Club.');
       }
     }
 
@@ -1658,9 +1743,15 @@
         const url=new URL(GOOGLE_SCRIPT_URL);url.searchParams.set('accion','catalogo_nativo');
         const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
         const payload=await response.json();if(!payload||payload.ok!==true||!payload.datos||!Array.isArray(payload.datos.cuentos))throw new Error((payload&&payload.mensaje)||'Catálogo NATIVO no disponible.');
-        cuentosData=payload.datos.cuentos.filter(c=>c&&c.idCuento&&c.titulo).map(c=>({id:String(c.idCuento),idCuento:String(c.idCuento),titulo:c.titulo,categoria:c.categoria||'Sin categoría',autores:c.autores||'Autor del Club',descripcion:c.descripcion||'',tipoContenido:'NATIVO',estadoContenido:'PUBLICADO',portadaUrl:c.portadaUrl||'',portadaFallbackUrl:c.portadaFallbackUrl||''}));
+        cuentosData=normalizarCatalogoNativoPublico(payload.datos.cuentos);
+        try {
+          localStorage.setItem(CATALOGO_NATIVO_LOCAL_KEY,JSON.stringify({savedAt:new Date().toISOString(),cuentos:payload.datos.cuentos}));
+        } catch(storageError) { console.warn('No se pudo actualizar la caché local del catálogo:',storageError); }
         return true;
-      } catch(err) { console.error('Catálogo NATIVO no disponible:',err); cuentosData=[]; return false; }
+      } catch(err) {
+        console.error('Catálogo NATIVO no disponible:',err);
+        return cuentosData.length>0;
+      }
     }
 
     // [HITO BLACES: VISOR_NATIVO]
@@ -1985,15 +2076,13 @@
         if(!quick||!login||!slot||!quickHome||!loginHome)return;
         const headerTop=document.querySelector('.header-top');
         const right=document.querySelector('.header-right-actions');
+        const profile=right&&right.querySelector('.user-profile-menu');
         if(mq.matches){
-          // En móvil, 🎥 y 💬 quedan visibles en la fila superior; el ingreso permanece en M.
           if(headerTop&&right&&quick.parentElement!==headerTop)headerTop.insertBefore(quick,right);
           if(login.parentElement!==slot)slot.appendChild(login);
         }else{
-          if(quick.parentElement!==quickHome)quickHome.appendChild(quick);
-          if(login.parentElement!==loginHome)loginHome.appendChild(login);
-          if(headerTop&&right&&quickHome.parentElement===headerTop)headerTop.insertBefore(quick, right);
-          if(right&&loginHome.parentElement===right)right.insertBefore(login, right.querySelector('.user-profile-menu'));
+          if(headerTop&&right&&quick.parentElement!==headerTop)headerTop.insertBefore(quick,right);
+          if(right&&login.parentElement!==right)right.insertBefore(login,profile);
         }
       }
       placeHeaderActions();
