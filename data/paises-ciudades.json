@@ -10,10 +10,21 @@
             "Cali",
             "Palmira",
             "El Cerrito",
+            "Ginebra",
+            "Guacarí",
             "Buga",
             "Tuluá",
+            "Yumbo",
+            "Jamundí",
+            "Candelaria",
+            "Pradera",
+            "Florida",
             "Buenaventura",
-            "Cartago"
+            "Cartago",
+            "Zarzal",
+            "Roldanillo",
+            "Sevilla",
+            "Caicedonia"
           ]
         },
         {
@@ -29,8 +40,11 @@
             "Envigado",
             "Bello",
             "Itagüí",
+            "Sabaneta",
+            "La Estrella",
             "Rionegro",
-            "Apartadó"
+            "Apartadó",
+            "Turbo"
           ]
         },
         {
@@ -41,7 +55,11 @@
             "Facatativá",
             "Soacha",
             "Girardot",
-            "Fusagasugá"
+            "Fusagasugá",
+            "Mosquera",
+            "Madrid",
+            "Funza",
+            "Cajicá"
           ]
         },
         {
@@ -50,7 +68,8 @@
             "Barranquilla",
             "Soledad",
             "Malambo",
-            "Puerto Colombia"
+            "Puerto Colombia",
+            "Sabanalarga"
           ]
         },
         {
@@ -58,7 +77,8 @@
           "ciudades": [
             "Cartagena",
             "Magangué",
-            "Turbaco"
+            "Turbaco",
+            "Arjona"
           ]
         },
         {
@@ -68,7 +88,8 @@
             "Floridablanca",
             "Girón",
             "Piedecuesta",
-            "Barrancabermeja"
+            "Barrancabermeja",
+            "San Gil"
           ]
         },
         {
@@ -76,7 +97,8 @@
           "ciudades": [
             "Pereira",
             "Dosquebradas",
-            "Santa Rosa de Cabal"
+            "Santa Rosa de Cabal",
+            "La Virginia"
           ]
         },
         {
@@ -84,7 +106,9 @@
           "ciudades": [
             "Armenia",
             "Calarcá",
-            "Circasia"
+            "Circasia",
+            "Montenegro",
+            "Quimbaya"
           ]
         },
         {
@@ -92,7 +116,8 @@
           "ciudades": [
             "Manizales",
             "Villamaría",
-            "Chinchiná"
+            "Chinchiná",
+            "La Dorada"
           ]
         },
         {
@@ -101,7 +126,8 @@
             "Ibagué",
             "Espinal",
             "Melgar",
-            "Honda"
+            "Honda",
+            "Líbano"
           ]
         },
         {
@@ -109,7 +135,8 @@
           "ciudades": [
             "Villavicencio",
             "Acacías",
-            "Granada"
+            "Granada",
+            "Puerto López"
           ]
         },
         {
@@ -117,14 +144,17 @@
           "ciudades": [
             "Pasto",
             "Ipiales",
-            "Tumaco"
+            "Tumaco",
+            "Túquerres"
           ]
         },
         {
           "departamento": "Cauca",
           "ciudades": [
             "Popayán",
-            "Santander de Quilichao"
+            "Santander de Quilichao",
+            "Puerto Tejada",
+            "Patía"
           ]
         },
         {
@@ -132,7 +162,8 @@
           "ciudades": [
             "Neiva",
             "Pitalito",
-            "Garzón"
+            "Garzón",
+            "La Plata"
           ]
         },
         {
@@ -140,21 +171,24 @@
           "ciudades": [
             "Montería",
             "Cereté",
-            "Sahagún"
+            "Sahagún",
+            "Lorica"
           ]
         },
         {
           "departamento": "Sucre",
           "ciudades": [
             "Sincelejo",
-            "Corozal"
+            "Corozal",
+            "Tolú"
           ]
         },
         {
           "departamento": "Cesar",
           "ciudades": [
             "Valledupar",
-            "Aguachica"
+            "Aguachica",
+            "Agustín Codazzi"
           ]
         },
         {
@@ -171,7 +205,8 @@
             "Tunja",
             "Duitama",
             "Sogamoso",
-            "Chiquinquirá"
+            "Chiquinquirá",
+            "Paipa"
           ]
         },
         {
@@ -180,7 +215,8 @@
             "Cúcuta",
             "Ocaña",
             "Villa del Rosario",
-            "Los Patios"
+            "Los Patios",
+            "Pamplona"
           ]
         }
       ]
@@ -195,7 +231,8 @@
             "Madrid",
             "Alcalá de Henares",
             "Móstoles",
-            "Fuenlabrada"
+            "Fuenlabrada",
+            "Leganés"
           ]
         },
         {
@@ -204,7 +241,8 @@
             "Barcelona",
             "L'Hospitalet de Llobregat",
             "Badalona",
-            "Girona"
+            "Girona",
+            "Tarragona"
           ]
         },
         {
@@ -223,7 +261,8 @@
             "Málaga",
             "Córdoba",
             "Granada",
-            "Almería"
+            "Almería",
+            "El Ejido"
           ]
         }
       ]
@@ -258,7 +297,7 @@
     },
     {
       "codigo": "US",
-      "nombre": "Estados Unidos / United States",
+      "nombre": "Estados Unidos",
       "departamentos": [
         {
           "departamento": "Florida",
@@ -278,12 +317,100 @@
           ]
         },
         {
+          "departamento": "New Jersey",
+          "ciudades": [
+            "Newark",
+            "Jersey City",
+            "Elizabeth",
+            "Paterson"
+          ]
+        },
+        {
           "departamento": "California",
           "ciudades": [
             "Los Angeles",
             "San Francisco",
             "San Diego",
             "San Jose"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "AR",
+      "nombre": "Argentina",
+      "departamentos": [
+        {
+          "departamento": "Buenos Aires",
+          "ciudades": [
+            "Buenos Aires",
+            "La Plata",
+            "Mar del Plata"
+          ]
+        },
+        {
+          "departamento": "Córdoba",
+          "ciudades": [
+            "Córdoba",
+            "Villa Carlos Paz"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CL",
+      "nombre": "Chile",
+      "departamentos": [
+        {
+          "departamento": "Región Metropolitana",
+          "ciudades": [
+            "Santiago",
+            "Puente Alto",
+            "Maipú"
+          ]
+        },
+        {
+          "departamento": "Valparaíso",
+          "ciudades": [
+            "Valparaíso",
+            "Viña del Mar"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "PE",
+      "nombre": "Perú",
+      "departamentos": [
+        {
+          "departamento": "Lima",
+          "ciudades": [
+            "Lima",
+            "Callao"
+          ]
+        },
+        {
+          "departamento": "Cusco",
+          "ciudades": [
+            "Cusco"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "EC",
+      "nombre": "Ecuador",
+      "departamentos": [
+        {
+          "departamento": "Pichincha",
+          "ciudades": [
+            "Quito"
+          ]
+        },
+        {
+          "departamento": "Guayas",
+          "ciudades": [
+            "Guayaquil"
           ]
         }
       ]
